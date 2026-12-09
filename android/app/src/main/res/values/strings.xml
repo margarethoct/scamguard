@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">ScamGuard</string>
+    <string name="service_title">Backend connection</string>
+    <string name="check">Check connection</string>
+    <string name="idle">Check whether the ScamGuard service is reachable.</string>
+    <string name="checking">Contacting the service…</string>
+    <string name="online">Connected to the ScamGuard service.</string>
+    <string name="unavailable">Service unavailable. Check your connection and try again.</string>
+    <string name="unconfigured">A service address has not been configured for this build.</string>
+    <string name="local_access_denied">Allow nearby device access to reach the local development server. You can enable it in app permissions.</string>
+</resources>
