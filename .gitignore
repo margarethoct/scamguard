@@ -1,0 +1,25 @@
+# Editors and local configuration
+.idea/
+.vscode/
+.DS_Store
+local.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+key.properties
+keystore.properties
+# Build output and local caches
+.gradle/
+.gradle-cache/
+.kotlin/
+build/
+node_modules/
+dist/
+coverage/
+*.log
+*.iml
+captures/
