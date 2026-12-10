@@ -72,3 +72,15 @@ Commit Phase 5 yang terverifikasi adalah b0f3581 untuk backend dan 8ab0442 untuk
 Google Cloud CLI terautentikasi lewat sesi OAuth baru. Safe Browsing API diaktifkan pada project khusus ScamGuard dan key dibatasi ke API itu. Nilai key hanya berada di backend/.env lokal dengan izin 0600. Tidak ada billing yang ditautkan.
 
 Respons live ternyata memakai protobuf. Decoder berbasis skema resmi ditambahkan dan 16 tes backend lulus. Backend mengonfirmasi NO_MATCH untuk example.org dan SOCIAL_ENGINEERING pada fixture resmi Google. Pixel 7 mengonfirmasi lookup hybrid serta penyimpanan coverage COMPLETE. Phase 6 belum dimulai.
+
+## Phase 6 — QA sedang berjalan
+Baseline Phase 5 berada di 1b8d4de. Integrasi langsung Safe Browsing, RDAP, dan Pwned Passwords sudah tercatat. QA akan memeriksa ulang build, regresi, alur pengguna, privasi, konfigurasi release, aksesibilitas, dan artefak akademik. Konfigurasi JVM lokal yang belum dilacak tetap dikeluarkan dari perubahan.
+
+Audit awal menemukan pencarian History memakai skor lokal saat layar menampilkan skor gabungan. Pencarian diselaraskan dengan skor yang tampil. Riwayat Domain Inspector kini menampilkan status RDAP, karena lookup registrasi tidak menghasilkan indeks risiko. Aturan Android 12+ secara eksplisit mengecualikan database dan DataStore dari ekstraksi backup serta transfer.
+
+Regresi final build menghasilkan APK debug dan release unsigned. Suite Android mencatat 28 unit lulus dan 17 perangkat lulus dengan satu tes khusus offline dilewati pada putaran online. Tes tersebut lulus ketika backend dihentikan. Mode pesawat lulus 10/10 dan pengambilan bukti lulus 8/8. Backend 17/17 termasuk SIGTERM. Audit npm 0 kerentanan dan OSV tidak melaporkan advisori untuk 135 modul Maven runtime release.
+
+## Phase 6 — regresi lulus, verifikasi perangkat masih tertunda
+Hasil tercatat di QA_REPORT.md, ACADEMIC_REQUIREMENTS.md dan docs/evidence/. Total 81 eksekusi tes lulus, 0 gagal, 1 dilewati pada putaran online dan diluluskan pada putaran offline. APK debug dapat dipasang pada Pixel 7, release unsigned dihasilkan untuk verifikasi. Cold start emulator 754–808 ms dan empat request hybrid loopback 267–501 ms. Audit arsip APK tidak menemukan key aktif. JDWP mencapai breakpoint LocalAnalysis.url. Preview dan pelepasan kamera terverifikasi. Decoding kamera langsung, torch fisik, perangkat tanpa kamera dan sesi penuh TalkBack masih tertunda. Build debug tersedia di android/app/build/outputs/apk/debug/app-debug.apk. Phase 7 belum dimulai.
+
+Perbaikan Android dan tes terkait dicatat pada `02cf984`. Tes penghentian backend dicatat pada `b8f8ac9`.

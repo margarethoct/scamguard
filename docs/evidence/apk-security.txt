@@ -1,0 +1,27 @@
+E: network-security-config (line=1)
+    E: base-config (line=2)
+      A: cleartextTrafficPermitted=false
+    E: domain-config (line=3)
+      A: cleartextTrafficPermitted=true
+        E: domain (line=4)
+          A: includeSubdomains=false
+            T: '10.0.2.2'
+E: network-security-config (line=1)
+    E: base-config (line=2)
+      A: cleartextTrafficPermitted=false
+E: data-extraction-rules (line=1)
+    E: cloud-backup (line=2)
+        E: exclude (line=3)
+          A: domain="database" (Raw: "database")
+          A: path="." (Raw: ".")
+        E: exclude (line=4)
+          A: domain="file" (Raw: "file")
+          A: path="datastore/" (Raw: "datastore/")
+    E: device-transfer (line=6)
+        E: exclude (line=7)
+          A: domain="database" (Raw: "database")
+          A: path="." (Raw: ".")
+        E: exclude (line=8)
+          A: domain="file" (Raw: "file")
+          A: path="datastore/" (Raw: "datastore/")
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug

@@ -1,0 +1,40 @@
+# Subtest: health returns the expected service and status without caching
+ok 1 - health returns the expected service and status without caching
+# Subtest: unknown routes return a JSON error
+ok 2 - unknown routes return a JSON error
+# Subtest: repeated requests are throttled
+ok 3 - repeated requests are throttled
+# Subtest: port permits valid values and rejects ambiguous configuration
+ok 4 - port permits valid values and rejects ambiguous configuration
+# Subtest: URL validation rejects schemes, credentials and malformed authorities
+ok 5 - URL validation rejects schemes, credentials and malformed authorities
+# Subtest: registrable domain is normalized with the public suffix list
+ok 6 - registrable domain is normalized with the public suffix list
+# Subtest: hash expressions include normalized path and query and exclude fragment
+ok 7 - hash expressions include normalized path and query and exclude fragment
+# Subtest: reputation sends only 4-byte prefixes, matches full hash and caches misses and hits
+ok 8 - reputation sends only 4-byte prefixes, matches full hash and caches misses and hits
+# Subtest: reputation never returns a clean match status for missing key, quota, auth or malformed response
+ok 9 - reputation never returns a clean match status for missing key, quota, auth or malformed response
+# Subtest: prefix collision does not produce a threat and negative responses are cached
+ok 10 - prefix collision does not produce a threat and negative responses are cached
+# Subtest: provider deadlines expire even when the response stalls
+ok 11 - provider deadlines expire even when the response stalls
+# Subtest: outbound public address policy blocks internal and reserved networks
+ok 12 - outbound public address policy blocks internal and reserved networks
+# Subtest: RDAP parser excludes contacts and handles missing fields
+ok 13 - RDAP parser excludes contacts and handles missing fields
+# Subtest: RDAP uses only bootstrap HTTPS authority and rejects redirected responses
+ok 14 - RDAP uses only bootstrap HTTPS authority and rejects redirected responses
+# Subtest: real HTTP routes separate provider status from request errors and redact raw input
+ok 15 - real HTTP routes separate provider status from request errors and redact raw input
+# Subtest: protobuf response preserves full-hash matching and cache duration
+ok 16 - protobuf response preserves full-hash matching and cache duration
+# Subtest: backend handles SIGTERM after serving a health request
+ok 17 - backend handles SIGTERM after serving a health request
+# tests 17
+# pass 17
+# fail 0
+# skipped 0
+# duration_ms 2366.467
+found 0 vulnerabilities

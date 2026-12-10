@@ -1,0 +1,6 @@
+Example hybrid {"rdap": "AVAILABLE", "registration": true, "ageDays": 11424, "expiresAvailable": true, "reputation": "NO_MATCH", "threatTypes": []}
+Official Google fixture {"rdap": "AVAILABLE", "registration": true, "ageDays": 7945, "expiresAvailable": true, "reputation": "THREAT_FOUND", "threatTypes": ["SOCIAL_ENGINEERING"]}
+RDAP example {"rdap": "AVAILABLE", "registration": true, "ageDays": 11424, "expiresAvailable": true}
+RDAP reserved suffix {"rdap": "UNSUPPORTED", "registration": false}
+RDAP unregistered fixture {"rdap": "NOT_FOUND", "registration": false}
+Pwned Passwords: padded HTTPS range returned a match for the public demo fixture (Pixel 7).

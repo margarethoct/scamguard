@@ -1,0 +1,14 @@
+APK artifacts from the verified Phase 6 Gradle build (local; ignored by Git)
+android/app/build/outputs/apk/debug/app-debug.apk
+  Bytes: 33453026
+  SHA-256: b0cea31342cecd7211c4b207ff71f0707fe2b22b0060fc8c56d8c9ddac5f87b2
+android/app/build/outputs/apk/release/app-release-unsigned.apk
+  Bytes: 29739903
+  SHA-256: b72090cca72ff65ba0fa06852d8487768e20b08fb31961f75420b64a105057fc
+> Task :app:assembleDebug
+> Task :app:assembleRelease
+> Task :app:testDebugUnitTest
+> Task :app:lintDebug
+> Task :app:connectedDebugAndroidTest
+BUILD SUCCESSFUL in 4m 17s
+0 errors, 72 warnings

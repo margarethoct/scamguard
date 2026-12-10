@@ -1,0 +1,75 @@
+ScamGuard Phase 6 — Android unit and instrumented test results
+
+JUnit
+com.scamguard.app.data.ExternalAnalysisTest: tests=5 failures=0 errors=0 skipped=0 time_s=0.287
+  PASSED knownPublicDemoPasswordHasFiveCharacterPrefix
+  PASSED providerThreatCannotBeHiddenByLowLocalScore
+  PASSED repositoryDistinguishesMissingServiceInvalidPayloadAndNetworkFailure
+  PASSED noMatchPreservesLocalSignalsAndUnknownHasNoCombinedScore
+  PASSED matchesRangeSuffixAndIgnoresPadding
+com.scamguard.app.data.HealthRepositoryTest: tests=4 failures=0 errors=0 skipped=0 time_s=0.015
+  PASSED handlesMissingEndpoint
+  PASSED handlesConnectionFailure
+  PASSED rejectsUnrelatedService
+  PASSED recognizesHealthyService
+com.scamguard.app.domain.IncomingTextTest: tests=5 failures=0 errors=0 skipped=0 time_s=0.028
+  PASSED shareIsBuiltFromAssessmentMetadataOnly
+  PASSED standaloneUrlAndWwwOpenUrlReview
+  PASSED oneCapturePerLiveSessionAndUniqueCodesPerFrame
+  PASSED rejectsEmptyOversizeAndControlCharacters
+  PASSED mixedMessageStaysTextAndProvidesLinks
+com.scamguard.app.domain.LocalAnalysisTest: tests=11 failures=0 errors=0 skipped=0 time_s=0.041
+  PASSED rejectsMalformedOrUnsupportedUrls
+  PASSED noMessageEvidenceIsInconclusive
+  PASSED identifiesNetworkAndStructureIndicators
+  PASSED recognizesIdnAndSuffixBoundary
+  PASSED acceptsOrdinaryHttps
+  PASSED generatorProducesStrongVariedValues
+  PASSED ratesCommonAndRepeatedPasswords
+  PASSED classificationBoundaries
+  PASSED scoresEnglishMessageAndExtractsDistinctLinks
+  PASSED distinguishesShortenerFromSimilarHost
+  PASSED scoresIndonesianMessageAndCapsAtHundred
+com.scamguard.app.ui.HistoryFilterTest: tests=3 failures=0 errors=0 skipped=0 time_s=0.005
+  PASSED ascendingOrderPreservesRecords
+  PASSED searchesTheCombinedScoreShownInHistory
+  PASSED typeRiskAndIndicatorFiltersCombine
+
+Espresso/AndroidX
+com.scamguard.app.data.ScanRepositoryTest: tests=1 failures=0 errors=0 skipped=0 time_s=0.701
+  PASSED storesOnlySummariesAndPersistsUpdatesAcrossReopen
+com.scamguard.app.ui.AdvancedFeaturesTest: tests=4 failures=0 errors=0 skipped=0 time_s=27.335
+  PASSED bundledDecoderReadsLargeImagesWithMultipleCodesAndRejectsBlank
+  PASSED invalidSharedContentIsRejectedAndMessageProvidesLinkReview
+  PASSED pickerResultIsDecodedAndReviewedWithoutOpeningUrl
+  PASSED sharedUrlCanBeReviewedThenSharesOnlySanitizedSummary
+com.scamguard.app.ui.ConnectionTest: tests=1 failures=0 errors=0 skipped=0 time_s=2.431
+  PASSED reachesLocalBackendAndRetainsStatusAfterRecreation
+com.scamguard.app.ui.LocalFlowTest: tests=1 failures=0 errors=0 skipped=0 time_s=6.86
+  PASSED messageLinkContinuesToUrlScannerAndHistoryUsesSummaries
+com.scamguard.app.ui.OnlinePhaseTest: tests=4 failures=0 errors=0 skipped=1 time_s=8.453
+  PASSED migrationPreservesExistingRowAndNewProviderFields
+  SKIPPED absentBackendKeepsLocalResultAndShowsLimitedRetry
+  PASSED pwnedPasswordsUsesLivePaddedRange
+  PASSED emulatorUsesRealBackendForDomainAndUrlChecks
+com.scamguard.app.ui.QualityFlowsTest: tests=2 failures=0 errors=0 skipped=0 time_s=12.138
+  PASSED historySearchFiltersSortsAndRequiresConfirmationBeforeClearing
+  PASSED passwordGeneratorVisibilityAndOnlineBreachUsePublicFixture
+com.scamguard.app.ui.WorkspaceTest: tests=5 failures=0 errors=0 skipped=0 time_s=103.142
+  PASSED preferencesSurviveRecreation
+  PASSED darkModeWalkthrough
+  PASSED lightModeWalkthrough
+  PASSED validatesInputsAndDoesNotSaveScanResults
+  PASSED passwordClearsOnLeavingAndHistoryRemainsEmpty
+
+Backend stopped
+Time: 4.192
+OK (1 test)
+
+Airplane mode
+Time: 55.482
+OK (10 tests)
+
+Evidence rerun
+Time: 64.168
+OK (8 tests)

@@ -1,0 +1,11 @@
+Breakpoint hit: "thread=main", com.scamguard.app.domain.LocalAnalysis.url(), line=74 bci=7
+
+main[1]   [1] com.scamguard.app.domain.LocalAnalysis.url (LocalAnalysis.kt:74)
+  [2] com.scamguard.app.domain.IncomingText$Companion.parse (IncomingText.kt:12)
+  [3] com.scamguard.app.ui.ShareReceiverActivity.reviewPage (ShareReceiverActivity.kt:27)
+  [4] com.scamguard.app.ui.ShareReceiverActivity.initialPage (ShareReceiverActivity.kt:19)
+  [5] com.scamguard.app.ui.DetailActivity.onCreate (DetailActivity.kt:33)
+  [6] android.app.Activity.performCreate (Activity.java:9.356)
+  [7] android.app.Activity.performCreate (Activity.java:9.334)
+  [8] android.app.Instrumentation.callActivityOnCreate (Instrumentation.java:1.566)
+  [9] android.app.ActivityThread.performLaunchActivity (ActivityThread.java:4.763)

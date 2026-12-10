@@ -1,0 +1,16 @@
+Cold launch 1 LaunchState: COLD, TotalTime: 808, WaitTime: 813
+Cold launch 2 LaunchState: COLD, TotalTime: 804, WaitTime: 813
+Cold launch 3 LaunchState: COLD, TotalTime: 754, WaitTime: 756
+Dashboard TOTAL PSS:    70524            TOTAL RSS:   206512      TOTAL SWAP (KB):        0
+Startup Total frames rendered: 26
+Startup Janky frames: 4 (15.38%)
+Idle CPU sample 3033 u0_a236      10 -10  14G 199M 110M S  0.0   1.2   0:01.64 com.scamguard.app
+Loopback hybrid request 1: 501 ms (AVAILABLE, NO_MATCH)
+Loopback hybrid request 2: 286 ms (AVAILABLE, NO_MATCH)
+Loopback hybrid request 3: 291 ms (AVAILABLE, NO_MATCH)
+Loopback hybrid request 4: 267 ms (AVAILABLE, NO_MATCH)
+Camera permission denial showed gallery fallback
+CameraX preview verified; virtual-scene QR could not be decoded
+Camera preview TOTAL PSS:    88423            TOTAL RSS:   231584      TOTAL SWAP (KB):        0
+Camera released after navigation
+12-10 20:46:45 : DISCONNECT device 10 client for package com.scamguard.app

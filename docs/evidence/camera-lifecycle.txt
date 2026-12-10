@@ -1,0 +1,1 @@
+12-10 20:46:45 : DISCONNECT device 10 client for package com.scamguard.app

@@ -1,0 +1,4 @@
+OSV Maven release runtime modules checked: 135
+{}
+found 0 vulnerabilities
+Active default network: none
