@@ -33,3 +33,11 @@ Reputasi eksternal URL, RDAP dan pemeriksaan kebocoran password tetap dijadwalka
 Build debug dan APK instrumentasi berhasil. Dua puluh unit test, dua belas tes instrumentasi Pixel 7, dan empat tes backend lulus. Lint menghasilkan 0 error dan 68 peringatan. APK debug sekitar 32 MiB setelah menambahkan CameraX dan model bundled. Fixture emulator memakai example.org dan teks sintetis.
 
 Tes perangkat memverifikasi dua kode dalam satu gambar besar, gambar tanpa kode, callback picker dan navigasi URL, pemulihan Activity, penolakan share kosong dan terlalu panjang, serta isi Intent outgoing. Pada putaran pertama ActivityScenario tidak mengenali transisi receiver karena identitas Intent turut dibersihkan. Mempertahankan action dan MIME type sambil membuang payload menyelesaikan kegagalan. Putaran penuh berikutnya lulus 12/12.
+
+## Kamera, offline, dan aksesibilitas pada perangkat
+
+Perintah implicit ACTION_SEND membuka layar review dari cold start dan mengirim input baru ke Activity aktif melalui singleTop. Penolakan izin kamera menampilkan alasan dan pilihan gambar. Setelah pemberian izin pada emulator, preview mencapai status scanning. Camera service mencatat CONNECT ketika preview aktif dan DISCONNECT setelah kembali ke dashboard. Pengaturan izin sementara dipulihkan.
+
+Empat tes QR dan Share Intent juga lulus saat emulator melaporkan tidak ada jaringan default aktif. Mode pesawat dipulihkan. Pada skala teks 150%, judul QR Scanner serta tombol kamera dan pemilih gambar terlihat dan aktif. Walkthrough tema terang dan gelap lulus. Pengujian kamera fisik, pembacaan QR secara langsung melalui lensa, torch fisik, serta sesi TalkBack penuh belum dilakukan. Alur foto diuji dengan callback picker terkontrol dan decoding ML Kit sungguhan pada Pixel 7.
+
+Pemindaian index dan riwayat Git tidak menemukan berkas terlarang atau pola kredensial yang diperiksa.

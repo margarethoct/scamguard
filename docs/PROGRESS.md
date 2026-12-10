@@ -48,3 +48,6 @@ Build debug dan APK tes berhasil, 20 unit test lulus, Lint 0 error dan 68 pering
 Empat tes perangkat baru lulus setelah perbaikan identitas Intent. Cakupan meliputi decoding multi-QR, picker dan pemulihan halaman, validasi share, serta isi Sharesheet tanpa token fixture. Regresi backend 4/4. Pengujian kamera dan mode pesawat masih menunggu hasil.
 
 Regresi lengkap lulus 12/12 pada Pixel 7. Build akhir dan unit test lulus. Laporan Phase 4 mencatat arsitektur, pembatasan data, dan perbaikan ActivityScenario. Verifikasi tambahan kamera dan offline belum selesai saat milestone ini dicatat.
+
+## Status akhir Phase 4
+Phase 4 selesai dan sudah diverifikasi. Build berhasil, 20 unit test Android, 12 tes perangkat, dan 4 tes backend lulus. Empat tes Phase 4 juga lulus tanpa jaringan default. Lint 0 error, 68 peringatan. Uji langsung memverifikasi cold/warm share, izin kamera ditolak, preview aktif, dan kamera dilepas saat kembali. Kontrol QR diperiksa pada font 150%. Kamera dan torch fisik serta TalkBack penuh belum diperiksa. Detail di phase-4.md. Implementasi tersedia di commit 6eb8843 pada main privat. Phase 5 siap menjadi tahap berikutnya.
