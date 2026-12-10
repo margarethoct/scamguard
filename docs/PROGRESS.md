@@ -51,3 +51,19 @@ Regresi lengkap lulus 12/12 pada Pixel 7. Build akhir dan unit test lulus. Lapor
 
 ## Status akhir Phase 4
 Phase 4 selesai dan sudah diverifikasi. Build berhasil, 20 unit test Android, 12 tes perangkat, dan 4 tes backend lulus. Empat tes Phase 4 juga lulus tanpa jaringan default. Lint 0 error, 68 peringatan. Uji langsung memverifikasi cold/warm share, izin kamera ditolak, preview aktif, dan kamera dilepas saat kembali. Kontrol QR diperiksa pada font 150%. Kamera dan torch fisik serta TalkBack penuh belum diperiksa. Detail di phase-4.md. Implementasi tersedia di commit 6eb8843 pada main privat. Phase 5 siap menjadi tahap berikutnya.
+
+## Phase 5 — dalam pengerjaan
+Kelanjutan dimulai dari c13389c. Phase 5 sebelumnya baru mencapai pembacaan brief dan dokumentasi penyedia. Safe Browsing v5 hashes.search akan mencocokkan hash penuh secara lokal di backend. RDAP memakai bootstrap IANA serta koneksi HTTPS dengan DNS yang dipatok. Pwned Passwords memakai range API di Android. Tidak ada key Safe Browsing lokal yang terdeteksi.
+
+Backend menambahkan POST /api/v1/scan/url dan /inspect/domain, validasi JSON, cache prefix sementara, serta parsing RDAP dari sumber bootstrap IANA. Registrable domain memakai Public Suffix List. DNS outbound divalidasi lalu alamat IP dipatok ke koneksi HTTPS. Redirect ditolak dan request tidak ditujukan ke URL input.
+
+Android menambahkan Retrofit untuk URL dan domain, persetujuan online dari layar hasil, dan pemeriksaan Pwned Passwords opt-in langsung melalui HTTPS. Migrasi Room 1→2 menyimpan status dan agregat ancaman tanpa data mentah. Integrasi Android sedang dikompilasi dan diuji.
+
+Live RDAP berhasil untuk example.org dari backend lokal. Respons hybrid melaporkan RDAP AVAILABLE dan Safe Browsing NOT_CONFIGURED. Lima belas tes backend dan 25 unit Android lulus. Audit npm melaporkan 0 kerentanan. Putaran emulator sedang memverifikasi kedua endpoint dari Android, range Pwned Passwords langsung, serta migrasi Room.
+
+Putaran online Pixel 7 lulus 15/15, termasuk panggilan URL dan Domain Inspector ke backend hidup, hasil RDAP example.org, migrasi Room, dan range Pwned Passwords langsung dari emulator. Verifikasi Safe Browsing dengan key valid masih tertunda. Putaran tanpa backend dan mode pesawat sedang berlangsung.
+
+## Status akhir pengerjaan Phase 5 — parsial
+Backend TypeScript dan APK debug/instrumentasi berhasil dibangun. Tes backend 15/15 dan audit npm 0 kerentanan. Unit Android 25/25, Pixel 7 online 15/15, fallback tanpa backend 1/1, dan mode pesawat 10/10. Android Lint 0 error dan 72 peringatan. Integrasi RDAP dan Pwned Passwords terverifikasi secara live. Safe Browsing lulus fixture, tetapi verifikasi live menunggu key valid di backend/.env. Lihat phase-5.md untuk kontrak API, metodologi skor, petunjuk konfigurasi, pengujian dan keterbatasan. Phase 6 belum dimulai.
+
+Commit Phase 5 yang terverifikasi adalah b0f3581 untuk backend dan 8ab0442 untuk Android. Audit index dan riwayat tidak menemukan file terlarang atau pola kredensial setelah fixture userinfo memakai username contoh tanpa password.
