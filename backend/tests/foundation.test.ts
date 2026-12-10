@@ -17,7 +17,10 @@ test("health returns the expected service and status without caching", async t =
   const res = await fetch(await endpoint(t) + "/health");
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("cache-control"), "no-store");
-  assert.deepEqual(await res.json(), { service: "scamguard", status: "ok" });
+  const health = await res.json();
+  assert.equal(health.service, "scamguard");
+  assert.equal(health.status, "ok");
+  assert.equal(health.providers.rdap, "CONFIGURED");
 });
 test("unknown routes return a JSON error", async t => {
   const res = await fetch(await endpoint(t) + "/missing");

@@ -2,7 +2,7 @@ import { createApp } from "./app.js";
 import { readPort } from "./config.js";
 
 const port = readPort();
-const server = createApp().listen(port, "127.0.0.1", () => {
+const server = createApp(120, undefined, event => console.log(JSON.stringify(event))).listen(port, "127.0.0.1", () => {
   console.log(JSON.stringify({ event: "listening", host: "127.0.0.1", port }));
 });
 server.requestTimeout = 15_000;
@@ -12,5 +12,9 @@ server.on("error", (err: NodeJS.ErrnoException) => {
   process.exitCode = 1;
 });
 for (const signal of ["SIGINT", "SIGTERM"]) {
-  process.once(signal, () => server.close());
+  process.once(signal, () => {
+    const deadline = setTimeout(() => server.closeAllConnections(), 10_000);
+    deadline.unref();
+    server.close(() => clearTimeout(deadline));
+  });
 }

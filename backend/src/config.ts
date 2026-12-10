@@ -5,3 +5,7 @@ export function readPort(value = process.env.PORT): number {
   }
   return Number(value);
 }
+
+export function readSafeBrowsingKey(value = process.env.GOOGLE_SAFE_BROWSING_API_KEY): string | undefined {
+  return value?.trim() || undefined;
+}

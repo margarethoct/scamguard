@@ -6,6 +6,8 @@ local.properties
 .env
 .env.*
 !.env.example
+credentials.json
+service-account*.json
 *.jks
 *.keystore
 *.p12
