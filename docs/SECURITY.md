@@ -1,0 +1,15 @@
+# Security and privacy controls
+
+| Boundary | Implemented behavior |
+| --- | --- |
+| API credentials | Backend loads the Safe Browsing key from its runtime environment or ignored `backend/.env`. Restrict the key to Safe Browsing. Keep the local file owner-readable and writable only. Runtime sends the key in the provider header. |
+| Android permissions | Internet and connectivity state support online features and offline status. Camera permission is runtime, with optional hardware and a system image picker. Debug on Android API 37+ may request local network permission. |
+| Transport | Release rejects cleartext and accepts an HTTPS origin only. Debug cleartext is limited to the emulator host. OkHttp uses standard TLS and hostname verification. |
+| Input and intents | Tools limit length and validate formats. `ShareReceiverActivity` accepts ACTION_SEND text/plain, validates input and clears payload extras. Internal detail screens are kept private. The preview requires user action. Outbound summaries omit raw inputs. |
+| Passwords | No History writes. Input is cleared on leaving, masked by default, and sensitive input uses screen-capture protection. Pwned Passwords uses local SHA-1, sends a five-character range prefix with padding, and compares suffix locally. |
+| Backup | Backup is disabled in the manifest. Older backup and Android 12+ extraction policies exclude databases and DataStore. |
+| Backend | Strict JSON shape, size and validation limits, controlled 4xx/5xx JSON, rate limiter, no-store and defensive response headers. Structured logs contain an allowlisted route label, status and elapsed time. |
+| Outbound requests | The backend does not open submitted sites. Provider transport rejects redirects and nonpublic addresses, restricts HTTPS targets and validates and pins DNS answers for the connection. |
+| Dependencies | Phase 6 npm audit reported zero advisories. OSV returned none for 135 resolved Maven runtime modules reviewed. This was a point-in-time check. |
+
+See [privacy policy](PRIVACY_POLICY.md) for data handling and [QA evidence](evidence/final-build-and-apk.txt) for inspection of both variants, including the absence of the active key in APK and Git. Report a security issue privately to the project maintainer without including secrets or real scan input.

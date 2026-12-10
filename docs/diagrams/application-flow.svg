@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="ScamGuard application flow">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
+<rect width="1280" height="720" fill="#f8fafc"/>
+<path d="M0 0H1280V122H0Z" fill="#0f172a"/>
+<text x="48" y="60" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="700">ScamGuard application flow</text>
+<text x="50" y="96" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400">From an input or Android intent to a local assessment and optional online enrichment.</text>
+<rect x="42" y="162" width="344" height="105" rx="13" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M58 174v81" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<text x="74" y="198" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700">Launch</text>
+<text x="74" y="227" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400">Splash → onboarding → dashboard</text>
+<rect x="470" y="162" width="344" height="105" rx="13" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M486 174v81" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<text x="502" y="198" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700">QR or Share Intent</text>
+<text x="502" y="227" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400">Decode/validate, then review text</text>
+<rect x="900" y="162" width="338" height="105" rx="13" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M916 174v81" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<text x="932" y="198" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700">History · Learn · Settings</text>
+<text x="932" y="227" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400">Manage records and preferences</text>
+<rect x="42" y="347" width="344" height="123" rx="13" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M58 359v99" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<text x="74" y="383" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700">Review on-device</text>
+<text x="74" y="412" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400">URL · message · password · domain</text>
+<text x="74" y="438" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400">Local signals or domain review</text>
+<rect x="470" y="347" width="344" height="123" rx="13" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M486 359v99" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<text x="502" y="383" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700">Ask for online consent</text>
+<text x="502" y="412" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400">URL reputation or RDAP lookup</text>
+<text x="502" y="438" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400">Password breach lookup</text>
+<rect x="900" y="347" width="338" height="123" rx="13" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M916 359v99" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<text x="932" y="383" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700">Show online result</text>
+<text x="932" y="412" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400">Provider status and coverage</text>
+<text x="932" y="438" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400">Combined score where available</text>
+<rect x="42" y="554" width="344" height="105" rx="13" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M58 566v81" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<text x="74" y="590" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700">Keep local result visible</text>
+<text x="74" y="619" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400">Offline, declined or provider failure</text>
+<rect x="470" y="554" width="344" height="105" rx="13" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M486 566v81" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<text x="502" y="590" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700">Save eligible summary</text>
+<text x="502" y="619" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400">If enabled, excludes passwords</text>
+<rect x="900" y="554" width="338" height="105" rx="13" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M916 566v81" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<text x="932" y="590" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700">Share selected summary</text>
+<text x="932" y="619" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="400">Preview → Android Sharesheet</text>
+<polyline points="214,267 214,347" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="386,213 470,213" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="214,162 214,142 1069,142 1069,162" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="642,267 642,308 300,308 300,347" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="386,406 470,406" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="814,406 900,406" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="214,470 214,554" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="386,605 470,605" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1069,470 1069,554" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="980,470 980,511 642,511 642,554" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="214,659 214,688 1069,688 1069,659" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+</svg>

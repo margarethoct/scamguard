@@ -1,4 +1,4 @@
-# Quality Assurance Report — ScamGuard Phase 6
+# Quality Assurance Report — ScamGuard
 
 ## Lingkungan dan metode
 
@@ -8,7 +8,7 @@
 - Fixture memakai domain publik contoh, URL uji resmi Google, QR sintetis, dan password demo. Mock hanya dipakai dalam tes. Hasil provider langsung tercatat terpisah.
 - Build Android melalui assembleDebug, assembleRelease, testDebugUnitTest, lintDebug dan connectedDebugAndroidTest. Backend melalui npm test, npm audit, proses server nyata, serta permintaan loopback.
 
-## Hasil pengujian
+## Hasil pengujian baseline Phase 6
 
 | Putaran | Dipilih | Lulus | Gagal | Dilewati |
 | --- | ---: | ---: | ---: | ---: |
@@ -20,7 +20,7 @@
 | Pengambilan bukti Espresso | 8 | 8 | 0 | 0 |
 | **Total eksekusi yang dipilih** | **82** | **81** | **0** | **1** |
 
-Perhitungan ini mencakup pengulangan. Tes fallback dilewati pada putaran online dan lulus pada putaran tersendiri dengan backend dihentikan serta mode pesawat. Tidak ada kasus otomatis yang terblokir pada rangkaian akhir. Skenario manual terbatas dicatat di bagian akhir. Cakupan baris kode belum diukur. Android Lint pada baseline melaporkan **0 error dan 72 warning**, terutama sumber daya, versi dependensi, dan lokalisasi.
+Baseline memiliki 63 kasus otomatis unik: 28 unit Android, 17 backend, dan 18 instrumentasi. Tabel mencatat 82 eksekusi terpilih karena kasus instrumentasi diulang pada beberapa kondisi. Tes fallback dilewati pada putaran online dan lulus pada putaran tersendiri dengan backend dihentikan serta mode pesawat. Tidak ada kasus otomatis yang terblokir pada rangkaian akhir. Skenario manual terbatas dicatat di bagian akhir. Cakupan baris kode belum diukur. Android Lint pada baseline melaporkan **0 error dan 72 warning**, terutama sumber daya, versi dependensi, dan lokalisasi.
 
 - [JUnit, AndroidX, Espresso, dan rerun perangkat](evidence/android-tests.txt)
 - [TAP backend dan audit npm](evidence/backend-tests.txt)
@@ -110,3 +110,17 @@ Audit memeriksa pola credential, file sensitif, dan kecocokan persis dengan key 
 Tiga tes UI untuk History serta tema terang dan gelap lulus. Tes hybrid pertama dilewati karena opt-in belum diberikan. Dua percobaan berikutnya gagal pada pemilihan root dialog persetujuan Espresso. Setelah matcher mengarah langsung ke dialog, tes hybrid dengan integrasi langsung RDAP dan Safe Browsing lulus. [Regresi akhir](evidence/final-targeted-tests.txt)
 
 **Phase 6 completed with documented limitations.** Pemeriksaan akhir tidak menemukan masalah aplikasi kritis atau credential yang cocok dengan pola audit. Cakupan fisik dan TalkBack penuh tetap terbuka sebagai keterbatasan verifikasi. APK debug siap untuk demo di emulator. Phase 7 siap dimulai setelah instruksi pengguna.
+
+## Verifikasi serah terima Phase 7
+
+| Pemeriksaan | Status | Catatan |
+| --- | --- | --- |
+| APK debug untuk distribusi lokal | Passed | SHA-256 sama dengan APK Phase 6 terverifikasi. Perubahan Android hanya hook screenshot dalam APK instrumentasi. |
+| Build instrumentasi | Passed | `assembleDebugAndroidTest` berhasil untuk hook bukti QR gambar. |
+| QR dari gambar | Passed | Satu kasus Espresso yang sudah ada lulus pada Pixel 7. Callback Photo Picker dikendalikan, dan gambar sintetis didekode oleh aplikasi. |
+| Pemilihan fixture lewat Photo Picker asli | Blocked | Picker emulator tidak mengekspos nama file yang bisa diidentifikasi secara andal. |
+| Password breach | Passed | Tes yang sudah ada dijalankan dua kali untuk mengambil bukti. Screenshot kedua memperlihatkan respons Pwned Passwords untuk fixture publik. |
+| Backend helper | Passed | Kompilasi TypeScript dan health HTTP 200 pada port loopback sementara. Health port demo 3000 juga mengembalikan status OK dan Safe Browsing CONFIGURED. |
+| Splash, alat, History, Share dan offline | Captured | Tangkapan layar aktual berdasarkan input aman. Satu percobaan banner offline belum terlihat karena jaringan masih tersedia, lalu screenshot berhasil setelah Wi-Fi dinonaktifkan bersama mode pesawat. |
+
+Rerun Phase 7 di atas terpisah dari baseline. Tidak ada kasus otomatis unik baru. Laporan baseline, keterbatasan Phase 6, dan audit dependensi tetap berlaku untuk sumber aplikasi yang sama. [Verifikasi serah terima](evidence/phase-7-verification.txt) · [Indeks screenshot](screenshots/README.md)

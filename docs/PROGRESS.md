@@ -106,3 +106,23 @@ CameraService mencatat DISCONNECT setelah decode dan daftar klien aktif kosong. 
 Build debug, release unsigned, dan APK instrumentasi berhasil. Unit 28/28, tiga tes UI terarah lulus, dan regresi hybrid live lulus setelah perbaikan matcher dialog. Lint 0 error dan 63 warning dari 72 pada baseline. Audit ZIP dan Git tidak menemukan key aktif atau credential yang cocok. Frontend mencakup aturan backup untuk Android 8–11 dan resource label yang ditandai lint. Commit implementasi `0f76a2c` dan perbaikan tes `12cbc90`.
 
 Pixel 7 menyelesaikan decode dari kamera virtual, review URL, pengecekan klien kamera setelah decode, penolakan izin, dan fallback kamera atau torch yang tidak tersedia pada konfigurasi virtual yang diuji. TalkBack terverifikasi sampai fokus Back. Urutan fokus penuh dan audio, pengujian kamera serta torch fisik, dan verifikasi cadangan pada Android 8–11 masih terbuka. Laporan dan bukti ada di QA_REPORT.md, ACADEMIC_REQUIREMENTS.md, dan docs/evidence/. Phase 7 siap menjadi tahap berikutnya dan belum dimulai.
+
+## Phase 7 — dokumentasi dan serah terima
+
+Baseline `a8d3f02` diperiksa bersama source, skema Room dan bukti QA. APK debug Phase 6 dipakai kembali karena finalisasi berfokus pada dokumentasi. README, arsitektur, dan data model mulai diperbarui. Pengambilan bukti layar tambahan sedang berjalan.
+
+Kontrak REST, flow pengguna dan aturan skor dicocokkan dengan route Express, repository serta source Kotlin. Diagram dan materi demo sedang disiapkan.
+
+Panduan instalasi, kebijakan privasi dan dokumentasi kontrol keamanan telah ditambahkan. Helper backend lolos pemeriksaan sintaks.
+
+Diagram SVG arsitektur, alur aplikasi dan skema Room tersedia untuk dipakai pada slide.
+
+Splash, Share Intent, riwayat, detail riwayat, hasil breach dan status offline sudah ditangkap. Picker emulator belum mengidentifikasi fixture aman. Satu hook screenshot ditambahkan ke tes Espresso QR gambar yang sudah ada agar layar hasil dapat direkam secara akurat.
+
+Panduan pengguna, bahan akademik, rencana demo maksimal 15 menit dan dokumen handover telah ditambahkan.
+
+Suite penuh tidak diulang. APK instrumentasi dan tes bukti QR gambar lulus, tes breach untuk screenshot lulus, helper server lulus health lokal. Seluruh layar yang diminta sudah tersedia dengan keterangan sumber bukti.
+
+## Phase 7 — finalisasi dokumentasi selesai
+
+README Inggris, dokumentasi teknis, panduan Indonesia, materi ujian, 19 tangkapan layar, diagram SVG/PNG dan handover tersedia. APK debug yang sudah terverifikasi dipakai kembali dengan hash yang sama. Paket lokal memiliki manifest per file. Kamera dan torch fisik, TalkBack menyeluruh, restore backup Android 8–11, serta TLS produksi tetap menjadi keterbatasan terdokumentasi. PPT dan video menunggu tahap berikutnya.

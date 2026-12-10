@@ -1,14 +1,49 @@
 # ScamGuard
 
-Aplikasi Android native untuk membantu pengguna menilai risiko penipuan digital. Pada Phase 1, aplikasi menyediakan pemeriksaan koneksi ke backend lokal. Status di layar berasal dari respons layanan. Fitur analisis keamanan dimulai pada fase berikutnya.
+![Android 8.0 and later](https://img.shields.io/badge/Android-API%2026%2B-2563EB)
+![Kotlin and XML](https://img.shields.io/badge/Client-Kotlin%20%2B%20XML-0F172A)
+![Node.js 20.19+](https://img.shields.io/badge/Backend-Node.js%2020.19%2B-0F172A)
 
-## Membuka proyek
+ScamGuard is a native Android app that helps users assess suspicious links, messages, QR codes, passwords, and domains. Phishing often combines a convincing message with a link that hides its destination. The project aims to make those signals visible, keep core checks available offline, and let users choose when to consult external services.
 
-Buka subfolder `android/` di Android Studio untuk memuat modul aplikasi dan menjalankan Gradle Sync. Di VS Code, buka root `ScamGuard/` untuk mengakses backend, Android, dan dokumentasi dalam satu workspace.
+ScamGuard supports digital security risk assessment. It cannot guarantee safety. Its index is a heuristic and a provider may miss a new threat. Verify sensitive requests through a trusted channel.
 
-## Menjalankan backend
+## Features
 
-Dari root proyek, gunakan Node.js 20.19 atau lebih baru dengan dukungan `--env-file-if-exists` (lingkungan teruji tercatat di `docs/phase-1.md`).
+- **Dashboard and education** with saved scan activity and practical security guidance.
+- **URL Scanner** with local signals and optional Safe Browsing v5 and RDAP checks.
+- **Message Analyzer** with English and Indonesian patterns and links the user can review individually.
+- **QR Scanner** with CameraX preview and image selection. ML Kit decodes on the device and presents the text for review.
+- **Password Analyzer** with a local assessment, a 24-character generator, and an optional Pwned Passwords lookup.
+- **Domain Inspector** with optional RDAP registration lookup, including explicit unavailable states.
+- **Private scan history** with opt-out, search, filters, stars, and deletion. Android sharing accepts plain text and can send a sanitized result summary.
+- **Light, dark, and system themes** and local analysis when network services are unavailable.
+
+## Screenshots
+
+| Dashboard | Hybrid result | Dark mode |
+| --- | --- | --- |
+| ![Dashboard](docs/evidence/light-dashboard.png) | ![Hybrid result for example.org](docs/evidence/hybrid-result.png) | ![Dark mode dashboard](docs/evidence/dark-dashboard.png) |
+
+[Application screenshot index](docs/screenshots/README.md)
+
+## Stack and layout
+
+Kotlin, XML and View Binding are used for the Android UI. AndroidX ViewModels expose state to Activities and Fragments. CameraX and bundled ML Kit power QR scanning. Room and DataStore handle local persistence. Retrofit and OkHttp make network requests. The backend is a TypeScript and Express modular monolith. JUnit, Espresso, and the Node test runner cover the application and backend.
+
+| Path | Contents |
+| --- | --- |
+| `android/app/src/main/` | Android UI, domain rules, repositories and resources |
+| `android/app/{schemas,src/test,src/androidTest}/` | Room schema snapshots, JVM tests and device tests |
+| `backend/src/` | Express middleware, routes, validation and provider clients |
+| `backend/tests/` | HTTP, provider and server lifecycle tests |
+| `docs/` | Architecture, user guides, screenshots, QA and academic material |
+
+The Android app handles input and local scoring. With consent it sends a URL or domain to the backend, which retrieves only the related provider data. Pwned Passwords is contacted directly from the app using a hash prefix. [System architecture](docs/ARCHITECTURE.md) · [API contract](docs/API.md)
+
+## Run locally
+
+Requirements are Node.js 20.19+, an Android Studio setup with SDK 37 and a Pixel 7 emulator, and a compatible JDK for the checked-in Gradle wrapper. Java source compatibility is 17. The build environment is recorded in the [installation guide](docs/INSTALLATION.md).
 
 ```sh
 cd backend
@@ -17,34 +52,18 @@ npm run build
 npm start
 ```
 
-Backend mendengarkan di `127.0.0.1:3000`. Port bawaan dapat diatur melalui `PORT` pada file lokal `.env` sesuai `.env.example`. Build debug Android memakai port 3000. Jalankan `npm run dev` untuk memuat ulang backend saat mengembangkan TypeScript.
+The server listens on `127.0.0.1:3000`. Copy `.env.example` to `.env` only if you need local configuration. `PORT` defaults to 3000. Set `GOOGLE_SAFE_BROWSING_API_KEY` in the ignored backend file to enable Google reputation checks. Use a key restricted to Safe Browsing. Local tools and RDAP can run without it.
 
-## Menjalankan aplikasi
+Open `android/` in Android Studio, sync Gradle, select Pixel 7, and run the debug variant. The Android emulator reaches the Mac at `http://10.0.2.2:3000/`. Allow local network access if Android asks. Check backend status from Settings. Release requires a configured HTTPS origin for backend features and the verified release artifact is unsigned.
 
-Pilih perangkat virtual Pixel 7 di Android Studio. Jalankan konfigurasi modul `app` dengan varian debug. Pada Android 17 ke atas, izinkan akses perangkat sekitar ketika build debug meminta akses ke jaringan lokal. Tekan **Check connection** untuk memanggil backend melalui alamat host emulator `10.0.2.2:3000`.
+## Testing, security, and limitations
 
-Untuk menjalankan pemeriksaan dari terminal baru di root proyek pada Mac ini, gunakan JDK bawaan Android Studio.
+The final QA baseline includes 28 Android JVM cases, 18 Android device cases, and 17 backend cases. Targeted reruns verified the updated consent dialog and live hybrid flow. The final lint result was 0 errors and 63 reviewed warnings. [QA report](docs/QA_REPORT.md) · [Evidence](docs/evidence/README.md)
 
-```sh
-cd android
-export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
-```
+Passwords are processed locally and excluded from History. An explicit Pwned Passwords check sends a five-character SHA-1 prefix. An optional online URL check sends the URL, including any query, to the backend. Avoid private links. Provider requests use HTTPS, and the backend keeps the Google key server-side. [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY_POLICY.md)
 
-APK tersedia pada `android/app/build/outputs/apk/debug/app-debug.apk`. Jalankan `./gradlew :app:connectedDebugAndroidTest` dengan emulator aktif dan backend berjalan pada port 3000 untuk menguji alur koneksi dari UI. Tes backend dapat diulang dari `backend/` dengan `npm test`.
+Live camera QR was verified with a Pixel 7 virtual camera. Physical camera and torch, full TalkBack focus order and audio, backup restore on Android 8–11, and production TLS deployment remain unverified. Provider availability, quota, and data coverage can affect online results.
 
-## Arsitektur dan konfigurasi
+## Academic project
 
-- `android/app/` memuat Activity berbasis XML dan View Binding. ViewModel menyimpan status koneksi dalam StateFlow. Repository memanggil endpoint melalui Retrofit dan OkHttp dengan batas waktu delapan detik.
-- `backend/src/` memisahkan konfigurasi port, proses server, aplikasi Express, dan route health. `backend/tests/` menguji aplikasi melalui HTTP di loopback.
-- `docs/phase-1.md` mencatat konfigurasi yang terdeteksi, hasil verifikasi, dan batas cakupan.
-- Build debug mengizinkan HTTP khusus host emulator. Build release memakai konfigurasi HTTPS dan menampilkan status belum dikonfigurasi sampai properti Gradle `scamguardApiBaseUrl` diisi dengan origin HTTPS berakhiran `/`.
-- Phase 1 dapat dijalankan tanpa kredensial maupun penyedia API eksternal.
-
-## API health
-
-```sh
-curl -i http://127.0.0.1:3000/api/v1/health
-```
-
-`GET /api/v1/health` memeriksa ketersediaan proses API. Respons HTTP 200 berisi `{"service":"scamguard","status":"ok"}`. Respons ini tidak menilai reputasi URL atau ketersediaan penyedia eksternal. Batas lokal adalah 120 permintaan per menit per IP pada `/api/v1`. Permintaan berlebih menerima HTTP 429 dengan `RATE_LIMITED`. Rute yang tidak dikenal mengembalikan HTTP 404 dengan `NOT_FOUND`. Kesalahan internal menggunakan HTTP 500 dengan `INTERNAL_ERROR`. Semua respons menggunakan `Cache-Control: no-store`.
+Built for **Pemrograman Berbasis Perangkat Bergerak**. See the [academic mapping](docs/ACADEMIC_REQUIREMENTS.md), [presentation materials](docs/PRESENTATION_MATERIALS.md), [demo guide](docs/DEMO_GUIDE.md), [project handover](docs/PROJECT_HANDOVER.md), and [final deliverables](docs/DELIVERABLES.md).
