@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_panel" android:padding="10dp">
+<RadioGroup android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/themes"><com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/follow" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/follow"/>
+<com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/light" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/light"/>
+<com.google.android.material.radiobutton.MaterialRadioButton android:id="@+id/dark" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/dark"/></RadioGroup>
+</LinearLayout>

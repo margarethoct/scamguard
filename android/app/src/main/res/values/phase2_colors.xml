@@ -1,0 +1,9 @@
+<resources><color name="sg_canvas">#F8FAFC</color>
+<color name="sg_surface">#FFFFFF</color>
+<color name="sg_ink">#0F172A</color>
+<color name="sg_muted">#475569</color>
+<color name="sg_line">#D6E0EB</color>
+<color name="sg_action">#2563EB</color>
+<color name="sg_tint">#EAF1FF</color>
+<color name="sg_inset">#F0F6FA</color>
+<color name="sg_teal_text">#076474</color></resources>
