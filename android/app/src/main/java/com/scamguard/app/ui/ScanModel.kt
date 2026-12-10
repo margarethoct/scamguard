@@ -26,7 +26,7 @@ data class HistoryFilter(
         val filtered = records.filter { record ->
             (type == null || type.name == record.type) &&
                 (risk == null || risk.name == record.risk) &&
-                (search.isBlank() || listOf(record.type, record.risk, record.score.toString(),
+                (search.isBlank() || listOf(record.type, record.risk, (record.combined ?: record.score).toString(),
                     Risk.entries.find { it.name == record.risk }?.label.orEmpty())
                     .plus(record.signals().map { it.explanation }).any { it.contains(search.trim(), ignoreCase = true) })
         }

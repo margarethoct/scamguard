@@ -14,8 +14,13 @@ fun ScanRecord.displayTitle(context: Context): String {
     return if (starred) "★ $title" else title
 }
 
-fun ScanRecord.displaySummary(): String =
-    "${Risk.valueOf(risk).label} · ${combined ?: score}/100 · ${DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(createdAt))}"
+fun ScanRecord.displaySummary(): String {
+    val date = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(createdAt))
+    if (type == Tool.DOMAIN.name) return "RDAP · " + statusLabel(rdap) + " · " + date
+    val level = Risk.valueOf(risk).label
+    val index = combined ?: score
+    return "${level} · $index/100 · $date"
+}
 
 fun confirmHistoryClear(context: Context, onConfirm: () -> Unit) {
     MaterialAlertDialogBuilder(context)

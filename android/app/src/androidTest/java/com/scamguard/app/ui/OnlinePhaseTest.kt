@@ -88,7 +88,10 @@ class OnlinePhaseTest {
                     if (tool == Tool.URL) {
                         awaitText(if (requireSafeBrowsing) "Google Safe Browsing · No known threat match"
                             else "Google Safe Browsing · Not configured")
-                        if (requireSafeBrowsing) awaitText("Combined risk index · 0/100 · Low risk")
+                        if (requireSafeBrowsing) {
+                            awaitText("Combined risk index · 0/100 · Low risk")
+                            QaEvidence.capture("hybrid-result")
+                        }
                     }
                 }
             }
