@@ -11,6 +11,7 @@ import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.NoMatchingViewException
 import androidx.test.espresso.action.ViewActions.*
 import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.RootMatchers.isDialog
 import androidx.test.espresso.matcher.ViewMatchers.*
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -83,7 +84,7 @@ class OnlinePhaseTest {
                         closeSoftKeyboard())
                     onView(withId(R.id.submit)).perform(scrollTo(), click())
                     onView(withText(if (tool == Tool.DOMAIN) "Look up domain" else "Check online reputation")).perform(scrollTo(), click())
-                    onView(withText("Check")).perform(click())
+                    onView(withText("Check")).inRoot(isDialog()).perform(click())
                     awaitText("RDAP · Available")
                     if (tool == Tool.URL) {
                         awaitText(if (requireSafeBrowsing) "Google Safe Browsing · No known threat match"
