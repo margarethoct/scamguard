@@ -1,6 +1,20 @@
 package com.scamguard.app.ui
 
 import android.os.Bundle
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import android.net.Uri
+import android.widget.LinearLayout
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import com.scamguard.app.BuildConfig
+import com.scamguard.app.data.BreachQuery
+import com.scamguard.app.data.ExternalResult
+import com.scamguard.app.domain.HybridRisk
+import com.scamguard.app.databinding.BodyTextBinding
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import com.google.android.material.snackbar.Snackbar
@@ -25,13 +39,25 @@ class ScanSession : ViewModel() {
     var links: List<String> = emptyList()
     var nextInput: String? = null
     var incoming: IncomingText? = null
+    var online: OnlineInput? = null
+    var breach: BreachQuery? = null
 }
 
 class LocalResultPage : UiPage() {
     private val model by lazy { ViewModelProvider(requireActivity())[ScanModel::class.java] }
     private val session by lazy { ViewModelProvider(requireActivity())[ScanSession::class.java] }
 
+    private val remote by lazy { ViewModelProvider(this)[ExternalCheckModel::class.java] }
+    private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) remote.runOnline(model::saveExternal)
+        else view?.let { Snackbar.make(it, "Allow nearby device access or use local analysis.", Snackbar.LENGTH_LONG).show() }
+    }
+
     override fun render() {
+        session.online?.let { remote.input = it }
+        session.online = null
+        session.breach?.let(remote::runBreach)
+        session.breach = null
         heading(R.string.result)
         if (requireArguments().containsKey("record")) {
             body("Loading saved assessment…")
@@ -71,22 +97,34 @@ class LocalResultPage : UiPage() {
                 else -> "Strong"
             }
             body("Estimated strength: $strength · ${100 - score}/100")
-            body("This estimate is based on length, variety and predictable patterns. Breach check not performed.")
-        } else {
-            body("${risk.label} risk · $score/100")
+            body("This estimate is based on length, variety and predictable patterns.")
+        } else if (result.type != ScanType.DOMAIN) {
+            if (result.type == ScanType.URL) body("Local risk index · $score/100 · ${result.risk.label} risk")
+            else body("${risk.label} risk · $score/100")
             body("This score is a local indicator index. It does not estimate the probability of phishing.")
             if (result.type == ScanType.URL) {
                 val transport = if (Signal.HTTP in result.signals) "HTTP" else "HTTPS"
-                body("$transport · External reputation not checked.")
+                body("$transport · Local transport assessment")
             }
         }
-        if (result.signals.isEmpty()) body("No configured warning indicators matched.")
+        if (result.type != ScanType.DOMAIN && result.signals.isEmpty()) body("No configured warning indicators matched.")
         else result.signals.forEach { body("+${it.points} · ${it.explanation}") }
 
         body(ShareSummary.recommendation(result.type))
+        if (result.type in setOf(ScanType.URL, ScanType.DOMAIN, ScanType.PASSWORD)) showExternal(result, record)
         val time = record?.createdAt ?: requireArguments().getLong("time")
         if (time > 0) {
-            action(R.string.safe_share_title) { previewShare(ShareSummary(result.type, score, risk, result.signals, time)) }
+            action(R.string.safe_share_title) {
+                val latest = (remote.state.value as? CheckState.UrlOrDomain)?.result
+                val data = (latest as? ExternalResult.Checked)?.data
+                val reputation = data?.reputation?.status ?: record?.reputation
+                val hybrid = HybridRisk.evaluate(result.score, reputation, data?.rdap?.status ?: record?.rdap)
+                val summaryScore = if (result.type == ScanType.URL) hybrid.combined ?: result.score else score
+                val summaryRisk = if (result.type == ScanType.URL && reputation != null && reputation != "NOT_PERFORMED")
+                    hybrid.risk else risk
+                previewShare(ShareSummary(result.type, summaryScore, summaryRisk, result.signals, time,
+                    reputation, data?.reputation?.threats ?: record?.threats.orEmpty().split(',').filter(String::isNotBlank)))
+            }
         }
         if (record == null) {
             if (result.type == ScanType.MESSAGE) {
@@ -124,6 +162,71 @@ class LocalResultPage : UiPage() {
                     }.show()
             }
         }
+    }
+
+    private fun showExternal(result: Assessment, record: ScanRecord?) {
+        val panel = LinearLayout(requireContext()).apply { orientation = LinearLayout.VERTICAL }
+        add(panel, 8)
+        fun line(text: String) {
+            val label = BodyTextBinding.inflate(layoutInflater, panel, false).root
+            label.text = text
+            label.accessibilityLiveRegion = android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE
+            add(label, 6, panel)
+        }
+        fun advisory() {
+            val button = com.scamguard.app.databinding.ActionButtonBinding.inflate(layoutInflater, panel, false).root
+            button.text = "Advisory provided by Google"
+            button.setOnClickListener {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://developers.google.com/safe-browsing/v4/advisory")))
+                } catch (_: ActivityNotFoundException) {
+                    Snackbar.make(panel, R.string.no_browser, Snackbar.LENGTH_SHORT).show()
+                }
+            }
+            add(button, 4, panel)
+        }
+        if (record != null) {
+            if (result.type == ScanType.URL) {
+                line("Google Safe Browsing · " + statusLabel(record.reputation))
+                if (record.threats.isNotBlank()) line("Threat types: " + record.threats.replace(',', ' '))
+                if (record.reputation == "THREAT_FOUND") advisory()
+            }
+            line("RDAP · " + statusLabel(record.rdap))
+            line("Coverage · " + statusLabel(record.completeness))
+            record.combined?.let { line("Combined risk index · $it/100") }
+            return
+        }
+        val domain = result.type == ScanType.DOMAIN
+        val password = result.type == ScanType.PASSWORD
+        val online = if (!password && remote.input != null)
+            action(if (domain) "Look up domain" else "Check online reputation") { askOnline(domain) }
+        else null
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                remote.state.collect { state ->
+                    panel.removeAllViews()
+                    online?.isEnabled = state != CheckState.Loading && remote.attempts < 2
+                    if (state is CheckState.UrlOrDomain) online?.text = "Retry online check"
+                    externalLines(state, result.score, password, domain).forEach(::line)
+                    val checked = (state as? CheckState.UrlOrDomain)?.result as? ExternalResult.Checked
+                    if (checked?.data?.reputation?.status == "THREAT_FOUND") advisory()
+                }
+            }
+        }
+    }
+
+    private fun askOnline(domain: Boolean) {
+        val details = if (domain)
+            "ScamGuard sends the domain to its backend and the authoritative RDAP provider. Registration details do not establish website safety."
+        else "The ScamGuard backend receives this URL including its query string. Google receives hash prefixes only, and RDAP receives only the registrable domain. Avoid URLs containing private tokens."
+        MaterialAlertDialogBuilder(requireContext()).setTitle("Run online check?")
+            .setMessage(details).setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton("Check") { _, _ ->
+                val needsLocalPermission = BuildConfig.DEBUG && Build.VERSION.SDK_INT >= 37 &&
+                    ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED
+                if (needsLocalPermission) permission.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
+                else remote.runOnline(model::saveExternal)
+            }.show()
     }
 
     private fun previewShare(summary: ShareSummary) {

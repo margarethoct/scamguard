@@ -13,6 +13,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.async
+import com.scamguard.app.data.ExternalResult
 
 data class HistoryFilter(
     val search: String = "",
@@ -45,9 +47,20 @@ class ScanModel(app: Application) : AndroidViewModel(app) {
         ScanType.URL -> LocalAnalysis.url(input)
         ScanType.MESSAGE -> LocalAnalysis.message(input)
         ScanType.PASSWORD -> LocalAnalysis.password(input)
+        ScanType.DOMAIN -> Assessment(type, emptyList())
     }
 
-    fun save(result: Assessment) = execute { repository.save(result) }
+    fun save(result: Assessment) = viewModelScope.async {
+        try { repository.save(result) }
+        catch (cancelled: CancellationException) { throw cancelled }
+        catch (_: Exception) { errors.trySend(Unit); null }
+    }
+
+    suspend fun saveExternal(id: Long, result: ExternalResult) {
+        try { repository.updateExternal(id, result) }
+        catch (cancelled: CancellationException) { throw cancelled }
+        catch (_: Exception) { errors.trySend(Unit) }
+    }
     fun clear() = execute { repository.clear() }
     suspend fun delete(id: Long) = repository.delete(id)
     fun star(id: Long, value: Boolean) = execute { repository.star(id, value) }

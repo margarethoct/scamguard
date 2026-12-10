@@ -13,6 +13,10 @@ import androidx.room.RoomDatabase
 import com.scamguard.app.domain.Assessment
 import com.scamguard.app.domain.ScanType
 import com.scamguard.app.domain.Signal
+import com.scamguard.app.domain.HybridRisk
+import androidx.room.ColumnInfo
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -25,7 +29,12 @@ data class ScanRecord(
     val risk: String,
     val score: Int,
     val indicators: String,
-    val starred: Boolean = false
+    val starred: Boolean = false,
+    @ColumnInfo(defaultValue = "'NOT_PERFORMED'") val reputation: String = "NOT_PERFORMED",
+    @ColumnInfo(defaultValue = "'NOT_PERFORMED'") val rdap: String = "NOT_PERFORMED",
+    @ColumnInfo(defaultValue = "'LOCAL_ONLY'") val completeness: String = "LOCAL_ONLY",
+    @ColumnInfo(defaultValue = "''") val threats: String = "",
+    val combined: Int? = null
 ) {
     fun signals() = indicators.split(',').mapNotNull { name -> Signal.entries.find { it.name == name } }
 }
@@ -39,25 +48,53 @@ interface ScanDao {
     suspend fun get(id: Long): ScanRecord?
     @Query("UPDATE scans SET starred = :starred WHERE id = :id")
     suspend fun star(id: Long, starred: Boolean)
+    @Query("UPDATE scans SET risk = :risk, reputation = :reputation, rdap = :rdap, completeness = :completeness, threats = :threats, combined = :combined WHERE id = :id")
+    suspend fun updateExternal(id: Long, risk: String, reputation: String, rdap: String,
+        completeness: String, threats: String, combined: Int?)
     @Query("DELETE FROM scans WHERE id = :id")
     suspend fun delete(id: Long)
     @Query("DELETE FROM scans")
     suspend fun clear()
 }
 
-@Database(entities = [ScanRecord::class], version = 1, exportSchema = true)
+@Database(entities = [ScanRecord::class], version = 2, exportSchema = true)
 abstract class ScanDatabase : RoomDatabase() {
     abstract fun scans(): ScanDao
+    companion object {
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE scans ADD COLUMN reputation TEXT NOT NULL DEFAULT 'NOT_PERFORMED'")
+                db.execSQL("ALTER TABLE scans ADD COLUMN rdap TEXT NOT NULL DEFAULT 'NOT_PERFORMED'")
+                db.execSQL("ALTER TABLE scans ADD COLUMN completeness TEXT NOT NULL DEFAULT 'LOCAL_ONLY'")
+                db.execSQL("ALTER TABLE scans ADD COLUMN threats TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE scans ADD COLUMN combined INTEGER")
+            }
+        }
+    }
 }
 
 class ScanRepository(private val dao: ScanDao, private val preferences: PreferenceRepository) {
     private val writes = Mutex()
     val records = dao.observe()
-    suspend fun save(result: Assessment) = writes.withLock {
-        if (!preferences.values.first().history || result.type == ScanType.PASSWORD) return@withLock
+    suspend fun save(result: Assessment): Long? = writes.withLock {
+        if (!preferences.values.first().history || result.type == ScanType.PASSWORD) return@withLock null
         dao.insert(ScanRecord(createdAt = System.currentTimeMillis(), type = result.type.name,
             risk = result.risk.name, score = result.score, indicators = result.signals.joinToString(",") { it.name }))
     }
+    suspend fun updateExternal(id: Long, result: ExternalResult) = writes.withLock {
+        if (!preferences.values.first().history) return@withLock
+        val record = dao.get(id) ?: return@withLock
+        val data = (result as? ExternalResult.Checked)?.data
+        val failure = (result as? ExternalResult.Failed)?.status ?: "NOT_PERFORMED"
+        val domain = record.type == ScanType.DOMAIN.name
+        val reputation = if (domain) "NOT_PERFORMED" else data?.reputation?.status ?: failure
+        val rdap = data?.rdap?.status ?: failure
+        val hybrid = HybridRisk.evaluate(record.score, reputation, rdap)
+        dao.updateExternal(id, if (domain) record.risk else hybrid.risk.name, reputation, rdap,
+            if (domain && rdap == "AVAILABLE") "COMPLETE" else hybrid.completeness,
+            data?.reputation?.threats.orEmpty().joinToString(","), hybrid.combined)
+    }
+
     suspend fun setEnabled(enabled: Boolean) = writes.withLock { preferences.history(enabled) }
     suspend fun get(id: Long) = dao.get(id)
     suspend fun star(id: Long, value: Boolean) = writes.withLock { dao.star(id, value) }
@@ -70,7 +107,7 @@ class ScanRepository(private val dao: ScanDao, private val preferences: Preferen
         fun from(context: Context): ScanRepository = instance ?: synchronized(this) {
             val app = context.applicationContext
             instance ?: ScanRepository(
-                Room.databaseBuilder(app, ScanDatabase::class.java, "scan-history.db").build().scans(),
+                Room.databaseBuilder(app, ScanDatabase::class.java, "scan-history.db").addMigrations(ScanDatabase.MIGRATION_1_2).build().scans(),
                 PreferenceRepository(app)
             ).also { instance = it }
         }

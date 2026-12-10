@@ -1,6 +1,6 @@
 package com.scamguard.app.ui
 
-import android.util.Patterns
+import java.net.IDN
 import com.scamguard.app.R
 import com.scamguard.app.domain.LocalAnalysis
 
@@ -13,8 +13,11 @@ enum class Tool(val title: Int, val description: Int, val short: Int, val icon: 
 
     fun validationError(value: String): Int? = when (this) {
         URL -> if (LocalAnalysis.url(value) != null) null else R.string.url_invalid
-        DOMAIN -> if (Patterns.DOMAIN_NAME.matcher(value.trim()).matches() &&
-            value.trim().contains('.') && !Patterns.IP_ADDRESS.matcher(value.trim()).matches()) null else R.string.domain_invalid
+        DOMAIN -> if (runCatching {
+            val host = IDN.toASCII(value.trim().removeSuffix("."), IDN.USE_STD3_ASCII_RULES)
+            host.length <= 253 && host.contains('.') && host.substringAfterLast('.').any(Char::isLetter) &&
+                host.split('.').all { it.matches(Regex("[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?")) }
+        }.getOrDefault(false)) null else R.string.domain_invalid
         MESSAGE -> if (value.isBlank()) R.string.message_invalid else null
         PASSWORD -> if (value.isEmpty()) R.string.password_invalid else null
         QR -> null

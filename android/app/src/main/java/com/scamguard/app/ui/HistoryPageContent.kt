@@ -15,7 +15,7 @@ fun ScanRecord.displayTitle(context: Context): String {
 }
 
 fun ScanRecord.displaySummary(): String =
-    "${Risk.valueOf(risk).label} · $score/100 · ${DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(createdAt))}"
+    "${Risk.valueOf(risk).label} · ${combined ?: score}/100 · ${DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(createdAt))}"
 
 fun confirmHistoryClear(context: Context, onConfirm: () -> Unit) {
     MaterialAlertDialogBuilder(context)

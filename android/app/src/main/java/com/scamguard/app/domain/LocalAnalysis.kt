@@ -5,7 +5,7 @@ import java.net.URI
 import java.security.SecureRandom
 import java.util.Locale
 
-enum class ScanType { URL, MESSAGE, PASSWORD }
+enum class ScanType { URL, MESSAGE, PASSWORD, DOMAIN }
 
 enum class Risk(val label: String) {
     LOW("Low"), MEDIUM("Medium"), HIGH("High"), UNKNOWN("Inconclusive");
@@ -47,7 +47,7 @@ enum class Signal(val points: Int, val explanation: String) {
 
 data class Assessment(val type: ScanType, val signals: List<Signal>) {
     val score: Int get() = signals.sumOf(Signal::points).coerceAtMost(100)
-    val risk: Risk get() = if (type == ScanType.MESSAGE && signals.isEmpty()) Risk.UNKNOWN else Risk.classify(score)
+    val risk: Risk get() = if (type == ScanType.DOMAIN || type == ScanType.MESSAGE && signals.isEmpty()) Risk.UNKNOWN else Risk.classify(score)
 }
 
 object LocalAnalysis {
