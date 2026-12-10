@@ -34,3 +34,7 @@ Baseline terdiri dari 28 kasus unit Android, 18 kasus perangkat dan 17 kasus bac
 ## E. Kesimpulan
 
 ScamGuard memberi cara praktis untuk meninjau sinyal risiko dengan penjelasan dan persetujuan saat online. Pengujian fisik kamera/torch, TalkBack menyeluruh dan restore backup pada Android lama masih terbuka. Riset lanjutan dapat mengukur false positives dan false negatives dengan dataset berlabel, serta menguji variasi perangkat fisik. [Panduan demo maksimal 15 menit](DEMO_GUIDE.md)
+
+## Distribusi Phase 8
+
+Untuk demo dengan APK release, gunakan HTTPS Cloudflare Workers dan fixture `https://example.com/`. APK release sudah diverifikasi dengan server lokal dimatikan. APK debug dari Phase 7 tetap berguna untuk demo pengembangan lokal. Pilih versi sebelum demo karena sertifikat debug dan release berbeda. [Cara instalasi](INSTALLATION.md) · [Bukti QA](QA_REPORT.md)

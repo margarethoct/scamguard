@@ -12,3 +12,7 @@ The local output folder is `outputs/ScamGuard-Final/` in the task workspace. Its
 | Developer and user documentation | [Installation](INSTALLATION.md), [user guide](USER_GUIDE.md), [handover](PROJECT_HANDOVER.md) |
 
 The APK is signed with the Android debug certificate. The emulator debug base URL points to the local backend and is needed for live URL and domain provider checks. Local tools can run without the server. Release is unsigned and outside this package. Source lives in the private GitHub repository.
+
+## Phase 8 distribution
+
+`outputs/ScamGuard-Distribution/` contains the signed cloud release APK, SHA-256 and Indonesian user documentation. The Phase 7 folder remains the local development and academic handover archive. [Installation](INSTALLATION.md)

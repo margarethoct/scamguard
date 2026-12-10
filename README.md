@@ -54,7 +54,7 @@ npm start
 
 The server listens on `127.0.0.1:3000`. Copy `.env.example` to `.env` only if you need local configuration. `PORT` defaults to 3000. Set `GOOGLE_SAFE_BROWSING_API_KEY` in the ignored backend file to enable Google reputation checks. Use a key restricted to Safe Browsing. Local tools and RDAP can run without it.
 
-Open `android/` in Android Studio, sync Gradle, select Pixel 7, and run the debug variant. The Android emulator reaches the Mac at `http://10.0.2.2:3000/`. Allow local network access if Android asks. Check backend status from Settings. Release requires a configured HTTPS origin for backend features and the verified release artifact is unsigned.
+Open `android/` in Android Studio, sync Gradle, select Pixel 7, and run the debug variant. The Android emulator reaches the Mac at `http://10.0.2.2:3000/`. Allow local network access if Android asks. Check backend status from Settings. The signed release APK uses the Cloudflare Workers HTTPS backend by default. The debug variant keeps the local development address. [Deployment and distribution](docs/DEPLOYMENT.md)
 
 ## Testing, security, and limitations
 

@@ -12,6 +12,7 @@ import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.scamguard.app.BuildConfig
 import com.scamguard.app.R
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -21,9 +22,9 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class ConnectionTest {
-    // Run the local backend on port 3000 before starting this emulator test.
+    // The debug variant needs the local backend on port 3000.
     @Test fun reachesLocalBackendAndRetainsStatusAfterRecreation() {
-        if (Build.VERSION.SDK_INT >= 37) {
+        if (BuildConfig.DEBUG && Build.VERSION.SDK_INT >= 37) {
             val instrumentation = InstrumentationRegistry.getInstrumentation()
             instrumentation.uiAutomation.grantRuntimePermission(
                 instrumentation.targetContext.packageName, Manifest.permission.ACCESS_LOCAL_NETWORK

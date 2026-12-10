@@ -14,3 +14,5 @@ This project is an educational Android app. This notice describes the implemente
 | Backend operations | Temporary provider cache stays in memory. The backend records route label, HTTP status and duration. The app does not implement a backend database or user account. |
 
 Turn off **Save scan history** to prevent future writes. Delete individual entries or use **Clear all history** with confirmation to remove existing summaries. The app's backup exclusions cover Room and DataStore. Provider services can receive ordinary network metadata and apply their own policies. This document makes no compliance certification. See [security](SECURITY.md) for transport and backup details.
+
+The distribution APK sends approved online URL and domain checks to the backend hosted on Cloudflare Workers. Cloudflare processes network requests. The shared provider budget stores time buckets and counts, without storing the submitted URLs or passwords. The debug app still uses the local host. Provider and network availability remain variable.

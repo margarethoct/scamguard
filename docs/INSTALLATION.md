@@ -1,5 +1,11 @@
 # Instalasi ScamGuard
 
+## Memasang APK distribusi
+
+Gunakan `ScamGuard-release.apk` dari folder `ScamGuard-Distribution` di Android 8.0 atau lebih baru. Cocokkan SHA-256 dengan file checksum, buka APK, lalu izinkan pemasangan untuk aplikasi yang membuka file bila Android meminta. Setelah terpasang, buka ScamGuard. Pemeriksaan online menggunakan HTTPS Cloudflare melalui Wi-Fi atau data seluler. Analisis lokal tetap tersedia saat offline.
+
+Jika versi debug ScamGuard sudah terpasang, Android akan menolak APK release karena tanda tangannya berbeda. Simpan informasi yang diperlukan sebelum menghapus versi debug, karena penghapusan juga menghapus data aplikasi lama. Pengguna baru dapat langsung memasang release. Bagian berikut khusus pengembangan lokal.
+
 ## Persiapan
 
 Gunakan Node.js 20.19 atau lebih baru, npm, Android Studio dengan SDK 37, platform-tools, emulator ARM64 Pixel 7 pada Apple Silicon, dan JDK yang kompatibel dengan Gradle Wrapper. Mac yang diuji memakai JBR bawaan Android Studio. Aplikasi dapat dipasang mulai API 26, sedangkan pengujian perangkat memakai Android 17 di Pixel 7. [Versi lingkungan teruji](phase-1.md)

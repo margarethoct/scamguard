@@ -187,9 +187,9 @@ class LocalResultPage : UiPage() {
         }
         if (record != null) {
             if (result.type == ScanType.URL) {
-                line("Google Safe Browsing · " + statusLabel(record.reputation))
+                line("Saved Google Safe Browsing result · " + statusLabel(record.reputation))
                 if (record.threats.isNotBlank()) line("Threat types: " + record.threats.replace(',', ' '))
-                if (record.reputation == "THREAT_FOUND") advisory()
+                if (record.reputation == "THREAT_FOUND") line("Historical result. Run a new scan to check current reputation.")
             }
             line("RDAP · " + statusLabel(record.rdap))
             line("Coverage · " + statusLabel(record.completeness))
@@ -218,7 +218,7 @@ class LocalResultPage : UiPage() {
     private fun askOnline(domain: Boolean) {
         val details = if (domain)
             "ScamGuard sends the domain to its backend and the authoritative RDAP provider. Registration details do not establish website safety."
-        else "The ScamGuard backend receives this URL including its query string. Google receives hash prefixes only, and RDAP receives only the registrable domain. Avoid URLs containing private tokens."
+        else "The ScamGuard backend receives this URL including its query string. Google Safe Browsing receives hash prefixes only, and RDAP receives only the registrable domain. Safe Browsing can miss threats or flag legitimate sites. Avoid URLs containing private tokens."
         MaterialAlertDialogBuilder(requireContext()).setTitle("Run online check?")
             .setMessage(details).setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton("Check") { _, _ ->

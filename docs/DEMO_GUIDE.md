@@ -19,3 +19,7 @@
 | 13:30–15:00 | Kesimpulan, batas pemeriksaan, privasi dan persiapan pengujian fisik. Sisakan waktu jika provider offline. |
 
 Jika waktu cukup, gunakan **Look up domain** untuk menunjukkan RDAP sendiri atau buka Password Analyzer dan jelaskan persetujuan breach. Jika backend atau jaringan gagal, tunjukkan bahwa hasil lokal tetap tersedia, kemudian tampilkan [rekaman hasil hybrid yang sudah diverifikasi](evidence/hybrid-result.png) dan beri konteks bahwa itu bukti dari pengujian sebelumnya. Hindari mencoba mengulang permintaan berkali-kali saat merekam.
+
+## Opsi demo release
+
+APK release dapat dipasang pada perangkat atau emulator terpisah dan langsung memakai Worker melalui HTTPS. Untuk alur hazard rendah gunakan `https://example.com/`. Backend lokal hanya diperlukan untuk langkah yang memakai APK debug. Bila registry atau reputasi tidak tersedia, tampilkan analisis lokal dan status provider dari aplikasi.

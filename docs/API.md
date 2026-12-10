@@ -1,6 +1,6 @@
 # Backend and provider APIs
 
-Root on the Mac is `http://127.0.0.1:3000/api/v1`. Android debug uses `http://10.0.2.2:3000/` and resolves the same REST paths. A release build may set `-PscamguardApiBaseUrl=https://your-host.example/`. A configured HTTPS endpoint and production deployment are separate from the local demo.
+Root on the Mac is `http://127.0.0.1:3000/api/v1`. Android debug uses `http://10.0.2.2:3000/` and resolves the same REST paths. The release uses `https://scamguard.scamguard-app.workers.dev/` by default. Maintainers can override it via the Gradle property `scamguardApiBaseUrl` for a different validated HTTPS origin. Cloudflare applies per-client limits at the edge and a shared lookup budget. Error 429 can occur at the edge; exhaustion of provider capacity appears in the provider result as RATE_LIMITED. [Cloud architecture and limits](DEPLOYMENT.md)
 
 | Method and path | Request | HTTP 200 |
 | --- | --- | --- |

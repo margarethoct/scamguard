@@ -132,3 +132,15 @@ README Inggris, dokumentasi teknis, panduan Indonesia, materi ujian, 19 tangkapa
 Dokumentasi resmi Workers Free telah diperiksa. Wrangler terpasang dan akun belum terautentikasi. Adapter backend mempertahankan route dan provider yang ada, dengan rate limiter edge serta kuota global melalui SQLite Durable Object. Pengujian lokal dan otorisasi Cloudflare masih berlangsung.
 
 Worker lolos dry run Wrangler, backend 17/17, dan runtime lokal memverifikasi health, RDAP, validasi, batas body, HTTP 429 serta kuota global. Deployment publik dan APK release menunggu otorisasi Cloudflare.
+
+Otorisasi Wrangler diterima dan akun tidak memiliki langganan berbayar. Subdomain workers.dev dibuat. Build release kini memakai origin cloud sebagai default dan development tetap memakai loopback emulator.
+
+Worker berhasil di-deploy dan secret Safe Browsing dipasang. Uji HTTPS menemukan decoder reflektif protobuf gagal dengan EvalError di workerd dan registry .org mengembalikan HTTP 429. Decoder kini membaca format wire tanpa evaluasi dinamis. Regresi backend 17/17. Uji cloud menggunakan example.com melalui RDAP .com yang tersedia.
+
+Pixel 7 menjalankan APK release bertanda tangan dengan backend lokal dihentikan. Tiga tes online dan satu tes offline lulus. Pemeriksaan ketentuan Google memicu pembatasan umur cache positif dan klarifikasi peringatan sebelum build final.
+
+## Phase 8 — deployment dan distribusi selesai
+
+Worker Free aktif di `https://scamguard.scamguard-app.workers.dev/`. Tidak ada langganan berbayar yang dilaporkan sebelum deployment dan tidak ada aktivasi billing. Safe Browsing v5, RDAP, HTTPS dan kuota global terverifikasi langsung. Pixel 7 menjalankan release bertanda tangan saat backend lokal berhenti. Tiga tes online, satu tes offline, 28 unit Android dan 17 tes backend lulus. Local backend development dan emulator utama dipulihkan.
+
+Paket `outputs/ScamGuard-Distribution/` berisi APK, checksum, petunjuk pemasangan, panduan penggunaan, dan batasan. Kunci release terenkripsi tersimpan di luar repo dengan passphrase di macOS Keychain. Keterbatasan pengujian dan perbedaan antara limiter edge lokal dan kuota global yang diuji di cloud tercatat dalam laporan QA.

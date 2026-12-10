@@ -7,6 +7,7 @@ plugins {
 
 android {
     namespace = "com.scamguard.app"
+    testBuildType = providers.gradleProperty("scamguardTestBuildType").orElse("debug").get()
     compileSdk { version = release(37) { minorApiLevel = 0 } }
 
     defaultConfig {
@@ -26,7 +27,7 @@ android {
             buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:3000/\"")
         }
         release {
-            val endpoint = providers.gradleProperty("scamguardApiBaseUrl").orElse("").get()
+            val endpoint = providers.gradleProperty("scamguardApiBaseUrl").orElse("https://scamguard.scamguard-app.workers.dev/").get()
             if (endpoint.isNotEmpty()) {
                 val uri = URI.create(endpoint)
                 require(uri.scheme == "https" && uri.host != null && uri.rawUserInfo == null &&

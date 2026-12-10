@@ -124,3 +124,9 @@ Tiga tes UI untuk History serta tema terang dan gelap lulus. Tes hybrid pertama 
 | Splash, alat, History, Share dan offline | Captured | Tangkapan layar aktual berdasarkan input aman. Satu percobaan banner offline belum terlihat karena jaringan masih tersedia, lalu screenshot berhasil setelah Wi-Fi dinonaktifkan bersama mode pesawat. |
 
 Rerun Phase 7 di atas terpisah dari baseline. Tidak ada kasus otomatis unik baru. Laporan baseline, keterbatasan Phase 6, dan audit dependensi tetap berlaku untuk sumber aplikasi yang sama. [Verifikasi serah terima](evidence/phase-7-verification.txt) · [Indeks screenshot](screenshots/README.md)
+
+## Phase 8 — release cloud
+
+Build release final berhasil dan signature v2/v3 terverifikasi. Sebanyak 28 unit test Android dan 17 tes backend lulus. Pixel 7 dengan APK release menuntaskan tiga tes online dan satu tes offline dengan backend lokal dihentikan. Kasus online mencakup koneksi HTTPS, Domain Inspector, hybrid Safe Browsing dan RDAP, penyimpanan hasil gabungan ke Room, serta Pwned Passwords langsung dari perangkat.
+
+Endpoint publik mengembalikan HTTP 400 dan 413 secara tepat. Kuota global terverifikasi di cloud dengan fixture .invalid. Percobaan publik terbatas belum menampilkan HTTP 429 dari limiter edge. HTTP 429 terverifikasi di workerd lokal. Registry .org sempat memberi rate limit dan kasus .com berhasil. Angka CPU dan memori adalah sampel agregat awal. [Bukti Phase 8](evidence/phase-8-verification.txt) · [Metrik Cloudflare](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/)

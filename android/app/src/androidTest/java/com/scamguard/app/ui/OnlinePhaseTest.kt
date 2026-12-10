@@ -15,6 +15,7 @@ import androidx.test.espresso.matcher.RootMatchers.isDialog
 import androidx.test.espresso.matcher.ViewMatchers.*
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.scamguard.app.BuildConfig
 import com.scamguard.app.R
 import com.scamguard.app.data.BreachQuery
 import com.scamguard.app.data.BreachRepository
@@ -67,7 +68,7 @@ class OnlinePhaseTest {
     @Test fun emulatorUsesRealBackendForDomainAndUrlChecks() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("verifyOnline") == "true")
         val requireSafeBrowsing = InstrumentationRegistry.getArguments().getString("verifySafeBrowsing") == "true"
-        if (Build.VERSION.SDK_INT >= 37) {
+        if (BuildConfig.DEBUG && Build.VERSION.SDK_INT >= 37) {
             instrumentation.uiAutomation.grantRuntimePermission(context.packageName, Manifest.permission.ACCESS_LOCAL_NETWORK)
         }
         val repository = ScanRepository.from(context)
@@ -76,7 +77,7 @@ class OnlinePhaseTest {
         val before = runBlocking { repository.records.first().map { it.id }.toSet() }
         try {
             runBlocking { repository.setEnabled(true) }
-            val fixture = "example.org"
+            val fixture = InstrumentationRegistry.getArguments().getString("verifyDomain") ?: "example.org"
             for (tool in listOf(Tool.DOMAIN, Tool.URL)) {
                 val intent = Intent(context, DetailActivity::class.java).putExtra("page", "tool").putExtra("item", tool.name)
                 ActivityScenario.launch<DetailActivity>(intent).use {
@@ -126,7 +127,7 @@ class OnlinePhaseTest {
 
     @Test fun absentBackendKeepsLocalResultAndShowsLimitedRetry() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("verifyOffline") == "true")
-        if (Build.VERSION.SDK_INT >= 37) {
+        if (BuildConfig.DEBUG && Build.VERSION.SDK_INT >= 37) {
             instrumentation.uiAutomation.grantRuntimePermission(context.packageName, Manifest.permission.ACCESS_LOCAL_NETWORK)
         }
         val repository = ScanRepository.from(context)
@@ -141,7 +142,7 @@ class OnlinePhaseTest {
                 awaitText("Local risk index")
                 repeat(2) { attempt ->
                     onView(withText(if (attempt == 0) "Check online reputation" else "Retry online check")).perform(scrollTo(), click())
-                    onView(withText("Check")).perform(click())
+                    onView(withText("Check")).inRoot(isDialog()).perform(click())
                     awaitText("Local assessment remains available")
                 }
                 onView(withText("Retry online check")).check(matches(org.hamcrest.Matchers.not(isEnabled())))

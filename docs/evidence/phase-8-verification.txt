@@ -1,0 +1,22 @@
+Phase 8 — Cloudflare Workers Free and signed Android release
+
+Worker: https://scamguard.scamguard-app.workers.dev/
+Worker version: 35598812-62a9-4af2-9a59-191bffe9e5fc
+Cloudflare account subscriptions API reported no paid subscriptions before deployment. No billing or upgrade action was performed.
+Cloudflare reported startup 71 ms and upload 418.86 KiB gzip for this version.
+Earlier rollout aggregate: 16 sampled requests, 0 errors, 65 subrequests; CPU P50 11287 µs, P99 54714 µs; memory P50 8021480 B, P99 8993066 B. The aggregate includes earlier deployment attempts. Cloudflare documents CPU rollover and occasional quantiles over the nominal 10 ms limit without invocation errors. This is a limited sample, not sustained-load evidence.
+
+Public HTTPS health: 200, Safe Browsing CONFIGURED and RDAP CONFIGURED.
+Safe Browsing v5: example.com NO_MATCH; official Google test fixture THREAT_FOUND SOCIAL_ENGINEERING. The fixture was submitted for hash lookup only.
+RDAP: example.com AVAILABLE; example.org returned a provider RATE_LIMITED during troubleshooting.
+Invalid input: HTTP 400 INVALID_DOMAIN. Over-limit body: HTTP 413 BODY_TOO_LARGE.
+Shared cloud quota: 20 synthetic example.invalid requests returned UNSUPPORTED; the next returned RATE_LIMITED in HTTP 200. These examples did not query a registry.
+Per-location limiter: HTTP 429 verified in local workerd. A bounded public probe of malformed requests did not reproduce edge HTTP 429. Public provider protection was independently verified by the strict shared limiter.
+
+Android release: assembleRelease, assembleReleaseAndroidTest, testReleaseUnitTest completed.
+Release unit tests: 28 passed. Express and provider suite: 17 passed.
+Pixel 7 release: 3 online cases passed (health, domain/URL hybrid with Room persistence, and direct Pwned Passwords). One offline case passed (local result preserved and two-attempt bound). Local backend port 3000 was closed during device checks.
+Certificate: v2/v3, SHA-256 9787ab625483ad419917b70c5b886e06d91b08bca5d9f7bb3135b3399f2dce3b.
+APK SHA-256: e82fa2d978dad0cd5b3fe3520957281caae5e4de3b600ece83ddb1adee15656b
+Manifest: minSdk 26, target 37, cleartext disabled, no debug local network permission.
+APK entries include the public HTTPS origin and no match for the active Safe Browsing key or signing secrets.

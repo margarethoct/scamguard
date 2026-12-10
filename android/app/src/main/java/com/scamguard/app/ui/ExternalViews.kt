@@ -37,7 +37,7 @@ fun externalLines(state: CheckState, localScore: Int, password: Boolean, domain:
                 add("Combined risk index · " + (hybrid.combined?.let { "$it/100 · ${hybrid.risk.label} risk" }
                     ?: "Unavailable · ${hybrid.risk.label}"))
                 add("Coverage · " + statusLabel(hybrid.completeness))
-                if (reputation.status == "THREAT_FOUND") add("This address may be harmful. Avoid opening it. " +
+                if (reputation.status == "THREAT_FOUND") add("Google Safe Browsing flagged this address. Avoid opening it. The service can miss threats or flag legitimate sites. " +
                     reputation.threats.orEmpty().joinToString { statusLabel(it) })
                 if (reputation.status == "NO_MATCH") add("No known match does not guarantee safety.")
             }

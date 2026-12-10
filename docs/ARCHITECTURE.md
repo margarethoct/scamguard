@@ -34,3 +34,7 @@ flowchart LR
 URL checks send a user-approved URL with its query to Express. Android strips the fragment. The backend derives the four-byte SHA-256 prefixes for Google and the registrable domain for RDAP. It does not fetch the submitted site. Direct password checks send a five-character prefix and compare the suffix on-device. Room stores assessment summaries only. Debug HTTP is scoped to the emulator host. The release configuration requires HTTPS. [Security controls](SECURITY.md) · [Privacy policy](PRIVACY_POLICY.md)
 
 When the backend, provider or internet connection is unavailable, the local assessment remains visible. Hybrid coverage and provider status explain the missing inputs. Users can still analyze local input and decode a QR without network access.
+
+## Distribution deployment
+
+A signed release uses the Cloudflare public HTTPS route. A Wrangler adapter passes requests into the existing Express app. Workers edge bindings apply per-client limits before Express, and a SQLite Durable Object enforces a shared provider budget across locations. Workerd-compatible protobuf wire decoding avoids runtime evaluation. The debug app continues to use local Express and the original DNS-pinned transport. [Cloud deployment](DEPLOYMENT.md)

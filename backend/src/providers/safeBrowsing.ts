@@ -54,11 +54,13 @@ export class SafeBrowsing {
       });
       return { hash: canonical, threats };
     });
-    const expires = Date.now() + Math.min(duration, 86400) * 1000;
+    const now = Date.now();
     for (const prefix of prefixes) {
+      const prefixMatches = matches.filter(match =>
+        Buffer.from(match.hash, "base64").subarray(0, 4).toString("base64") === prefix);
+      const maxAge = prefixMatches.some(match => match.threats.length > 0) ? 1800 : 86400;
       this.cache.delete(prefix);
-      this.cache.set(prefix, { expires, matches: matches.filter(match =>
-        Buffer.from(match.hash, "base64").subarray(0, 4).toString("base64") === prefix) });
+      this.cache.set(prefix, { expires: now + Math.min(duration, maxAge) * 1000, matches: prefixMatches });
     }
     while (this.cache.size > 1024) this.cache.delete(this.cache.keys().next().value!);
     return matches;

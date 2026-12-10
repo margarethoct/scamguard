@@ -13,3 +13,7 @@
 | Dependencies | Phase 6 npm audit reported zero advisories. OSV returned none for 135 resolved Maven runtime modules reviewed. This was a point-in-time check. |
 
 See [privacy policy](PRIVACY_POLICY.md) for data handling and [QA evidence](evidence/final-build-and-apk.txt) for inspection of both variants, including the absence of the active key in APK and Git. Report a security issue privately to the project maintainer without including secrets or real scan input.
+
+## Cloud release
+
+The release defaults to Workers HTTPS and excludes the debug local network permission. Cloudflare holds the Safe Browsing key as a Worker secret. Edge throttling is per client and per location. The shared global cap is stored as counters in a Durable Object. The Worker opens only fixed or IANA-provided destinations, checks for public DNS answers and rejects redirects. Its fetch connection is managed by Cloudflare. Invocation logging is disabled in the Worker configuration. The APK certificate verifies with v2/v3 signing. The encrypted keystore and its Keychain passphrase are stored outside Git and the distribution folder.
