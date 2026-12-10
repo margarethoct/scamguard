@@ -60,7 +60,14 @@ export const jsonGet: JsonGet = async (url, signal, headers = {}) => {
       });
       response.on("error", reject);
       response.on("end", () => {
-        try { resolve({ status, body: JSON.parse(Buffer.concat(chunks).toString("utf8")) as unknown }); }
+        try {
+          const payload = Buffer.concat(chunks);
+          const contentType = response.headers["content-type"]?.split(";")[0].trim();
+          const expectsProto = headers.Accept === "application/x-protobuf";
+          const isProto = contentType === "application/x-protobuf" || contentType === "application/protobuf";
+          const body: unknown = expectsProto && isProto ? payload : JSON.parse(payload.toString("utf8"));
+          resolve({ status, body });
+        }
         catch { reject(new ProviderError("INVALID_RESPONSE")); }
       });
     });

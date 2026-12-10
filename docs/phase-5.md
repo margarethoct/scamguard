@@ -1,6 +1,6 @@
 # Phase 5 — Backend & API Integration
 
-Status **parsial**. Backend, Android, live RDAP, dan live Pwned Passwords telah diverifikasi. Akses Google Safe Browsing dengan key valid masih menunggu konfigurasi lokal. Skenario Safe Browsing di suite backend menggunakan fixture yang hanya tersedia pada tes.
+Status **selesai dan terverifikasi**. Safe Browsing v5, RDAP, dan Pwned Passwords telah dikonfirmasi melalui layanan langsung. Fixture regresi provider tetap terbatas pada suite tes.
 
 ## Menjalankan secara lokal
 
@@ -42,9 +42,9 @@ Pwned Passwords memakai HTTPS langsung dari Android, header Add-Padding dan penc
 
 ## Verifikasi
 
-- Backend TypeScript berhasil dibangun, 15 tes lulus dan audit npm melaporkan 0 kerentanan. Fixture menguji otorisasi, kuota, timeout, parsing, cache, redaksi, pembatasan outbound dan redirect.
+- Backend TypeScript berhasil dibangun, 16 tes lulus dan audit npm melaporkan 0 kerentanan. Fixture menguji otorisasi, kuota, timeout, parsing, cache, redaksi, pembatasan outbound dan redirect.
 - APK debug dan APK instrumentasi berhasil. 25 unit test Android lulus. Android Lint menghasilkan 0 error dan 72 peringatan.
-- Putaran online Pixel 7 lulus 15 tes. Domain Inspector dan URL Scanner memanggil backend nyata untuk `example.org`. RDAP memberi data registrasi dari registry .org. Status Google tetap `NOT_CONFIGURED`. Migrasi Room mempertahankan baris schema v1.
+- Putaran awal Pixel 7 lulus 15 tes sebelum key Safe Browsing dipasang. Domain Inspector dan URL Scanner memanggil backend nyata untuk `example.org`. RDAP memberi data registrasi dari registry .org. Skenario tanpa key memverifikasi status awal `NOT_CONFIGURED`. Migrasi Room mempertahankan baris schema v1.
 - Pwned Passwords memberi kecocokan pada fixture password publik melalui range API asli dari Pixel 7. Tes provider Safe Browsing memakai fixture dan tidak mengonsumsi kuota Google.
 
 ## Dokumentasi penyedia
@@ -58,4 +58,14 @@ Pwned Passwords memakai HTTPS langsung dari Android, header Add-Padding dan penc
 
 Dengan backend dihentikan, Pixel 7 tetap menampilkan skor lokal. Tes memverifikasi dua percobaan online, status gagal yang jelas, dan tombol retry kemudian dinonaktifkan. Tes itu lulus 1/1. Pada uji mode pesawat, ADB mengonfirmasi tidak ada jaringan default. Sepuluh tes lulus, mencakup QR, share, analisis lokal, pengaturan dan fallback online. Pengaturan mode pesawat dipulihkan.
 
-Perbaikan yang ditemukan selama pengerjaan mencakup opsi lookup yang tidak kompatibel dengan tipe Node dan ekspresi prefix path yang sebelumnya dapat memasukkan slash tambahan. Suite backend mengunci normalisasi tersebut dengan fixture. Phase 6 baru dapat dimulai setelah verifikasi live Safe Browsing memenuhi syarat kelulusan Phase 5.
+Perbaikan yang ditemukan selama pengerjaan mencakup opsi lookup yang tidak kompatibel dengan tipe Node dan ekspresi prefix path yang sebelumnya dapat memasukkan slash tambahan. Suite backend mengunci normalisasi tersebut dengan fixture. Verifikasi live Safe Browsing yang menutup Phase 5 dicatat di bawah.
+
+## Penutupan Phase 5
+
+Sesi OAuth kedua berhasil setelah URL baru dari Google Cloud CLI diteruskan ke Chrome sebagai satu argumen. Project ScamGuard dibuat dan Safe Browsing API diaktifkan tanpa menautkan billing. API key dibatasi hanya ke safebrowsing.googleapis.com. Key tersimpan di backend/.env dengan izin 0600. Git mengabaikan file itu dan riwayat tidak memuatnya.
+
+Uji langsung pertama menemukan bahwa hashes.search mengembalikan application/x-protobuf, meskipun permintaan memakai Accept JSON. Backend kini mendekode respons biner menggunakan nomor field skema resmi. Tes tambahan mencakup hasil positif, hasil kosong, dan pesan protobuf terpotong. Cache tetap mengikuti durasi penyedia dengan batas lokal.
+
+Panggilan backend ke Google untuk example.org menghasilkan NO_MATCH dengan RDAP AVAILABLE. Fixture phishing resmi Google menghasilkan THREAT_FOUND dengan jenis SOCIAL_ENGINEERING. Pengujian hanya melakukan pencocokan hash dan lookup RDAP. Halaman fixture tidak dibuka.
+
+Tes terarah di Pixel 7 memverifikasi RDAP pada Domain Inspector, respons Safe Browsing nyata, skor gabungan 0/100 Low pada example.org, dan penyimpanan status NO_MATCH dengan coverage COMPLETE di Room. Build APK instrumentasi lulus. Phase 6 belum dimulai.

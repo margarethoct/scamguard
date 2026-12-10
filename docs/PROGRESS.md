@@ -67,3 +67,8 @@ Putaran online Pixel 7 lulus 15/15, termasuk panggilan URL dan Domain Inspector 
 Backend TypeScript dan APK debug/instrumentasi berhasil dibangun. Tes backend 15/15 dan audit npm 0 kerentanan. Unit Android 25/25, Pixel 7 online 15/15, fallback tanpa backend 1/1, dan mode pesawat 10/10. Android Lint 0 error dan 72 peringatan. Integrasi RDAP dan Pwned Passwords terverifikasi secara live. Safe Browsing lulus fixture, tetapi verifikasi live menunggu key valid di backend/.env. Lihat phase-5.md untuk kontrak API, metodologi skor, petunjuk konfigurasi, pengujian dan keterbatasan. Phase 6 belum dimulai.
 
 Commit Phase 5 yang terverifikasi adalah b0f3581 untuk backend dan 8ab0442 untuk Android. Audit index dan riwayat tidak menemukan file terlarang atau pola kredensial setelah fixture userinfo memakai username contoh tanpa password.
+
+## Phase 5 selesai setelah verifikasi live
+Google Cloud CLI terautentikasi lewat sesi OAuth baru. Safe Browsing API diaktifkan pada project khusus ScamGuard dan key dibatasi ke API itu. Nilai key hanya berada di backend/.env lokal dengan izin 0600. Tidak ada billing yang ditautkan.
+
+Respons live ternyata memakai protobuf. Decoder berbasis skema resmi ditambahkan dan 16 tes backend lulus. Backend mengonfirmasi NO_MATCH untuk example.org dan SOCIAL_ENGINEERING pada fixture resmi Google. Pixel 7 mengonfirmasi lookup hybrid serta penyimpanan coverage COMPLETE. Phase 6 belum dimulai.

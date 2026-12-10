@@ -65,6 +65,7 @@ class OnlinePhaseTest {
 
     @Test fun emulatorUsesRealBackendForDomainAndUrlChecks() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("verifyOnline") == "true")
+        val requireSafeBrowsing = InstrumentationRegistry.getArguments().getString("verifySafeBrowsing") == "true"
         if (Build.VERSION.SDK_INT >= 37) {
             instrumentation.uiAutomation.grantRuntimePermission(context.packageName, Manifest.permission.ACCESS_LOCAL_NETWORK)
         }
@@ -84,16 +85,27 @@ class OnlinePhaseTest {
                     onView(withText(if (tool == Tool.DOMAIN) "Look up domain" else "Check online reputation")).perform(scrollTo(), click())
                     onView(withText("Check")).perform(click())
                     awaitText("RDAP · Available")
-                    if (tool == Tool.URL) awaitText("Google Safe Browsing · Not configured")
+                    if (tool == Tool.URL) {
+                        awaitText(if (requireSafeBrowsing) "Google Safe Browsing · No known threat match"
+                            else "Google Safe Browsing · Not configured")
+                        if (requireSafeBrowsing) awaitText("Combined risk index · 0/100 · Low risk")
+                    }
                 }
             }
             val records = runBlocking { withTimeout(10_000) {
                 repository.records.first { rows -> rows.count { it.id !in before && it.rdap == "AVAILABLE" } == 2 }
             } }
             val url = records.first { it.type == "URL" && it.id !in before }
-            assertEquals("PARTIAL", url.completeness)
-            assertNull(url.combined)
-            assertEquals("UNKNOWN", url.risk)
+            if (requireSafeBrowsing) {
+                assertEquals("NO_MATCH", url.reputation)
+                assertEquals("COMPLETE", url.completeness)
+                assertEquals(0, url.combined)
+                assertEquals("LOW", url.risk)
+            } else {
+                assertEquals("PARTIAL", url.completeness)
+                assertNull(url.combined)
+                assertEquals("UNKNOWN", url.risk)
+            }
         } finally {
             runBlocking {
                 repository.records.first().filter { it.id !in before }.forEach { repository.delete(it.id) }

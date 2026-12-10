@@ -148,3 +148,22 @@ test("real HTTP routes separate provider status from request errors and redact r
   });
   assert.deepEqual(await malformed.json(), { error: "INVALID_JSON" });
 });
+
+test("protobuf response preserves full-hash matching and cache duration", async () => {
+  const url = validUrl("https://example.org/")!;
+  const fullHash = urlHashes(url)[0];
+  const match = Buffer.concat([Buffer.from([10, 32]), fullHash, Buffer.from([18, 2, 8, 2])]);
+  const duration = Buffer.from([18, 2, 8, 60]);
+  const encoded = Buffer.concat([Buffer.from([10, match.length]), match, duration]);
+  const client = new SafeBrowsing("test-fixture", async (_url, _signal, headers) => {
+    assert.equal(headers?.Accept, "application/x-protobuf");
+    return { status: 200, body: encoded };
+  });
+  assert.deepEqual(await client.check(url), { status: "THREAT_FOUND", threats: ["SOCIAL_ENGINEERING"] });
+  assert.equal((await new SafeBrowsing("test-fixture", async () => ({
+    status: 200, body: duration
+  })).check(url)).status, "NO_MATCH");
+  assert.equal((await new SafeBrowsing("test-fixture", async () => ({
+    status: 200, body: Buffer.from([18, 2, 8])
+  })).check(url)).status, "INVALID_RESPONSE");
+});

@@ -1,3 +1,4 @@
+import { decodeHashResponse } from "./safeBrowsingWire.js";
 import { urlHashes } from "../validation.js";
 import { bounded, checkedStatus, jsonGet, object, ProviderError, type JsonGet } from "./transport.js";
 
@@ -30,10 +31,10 @@ export class SafeBrowsing {
   private async lookup(prefixes: string[], signal: AbortSignal): Promise<Match[]> {
     const url = new URL("https://safebrowsing.googleapis.com/v5/hashes:search");
     prefixes.forEach(prefix => url.searchParams.append("hashPrefixes", prefix));
-    const reply = await this.get(url, signal, { "X-Goog-Api-Key": this.key! });
+    const reply = await this.get(url, signal, { "X-Goog-Api-Key": this.key!, Accept: "application/x-protobuf" });
     if ([400, 401, 403].includes(reply.status)) throw new ProviderError("AUTH_ERROR");
     checkedStatus(reply.status);
-    const body = object(reply.body);
+    const body = object(Buffer.isBuffer(reply.body) ? decodeHashResponse(reply.body) : reply.body);
     const duration = typeof body?.cacheDuration === "string" && /^(\d{1,12})(\.\d{1,9})?s$/.test(body.cacheDuration)
       ? Number(body.cacheDuration.slice(0, -1)) : undefined;
     const rows = body?.fullHashes ?? [];
