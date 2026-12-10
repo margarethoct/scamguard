@@ -1,6 +1,13 @@
 package com.scamguard.app.ui
 
 import android.os.Bundle
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import com.google.android.material.snackbar.Snackbar
+import java.text.DateFormat
+import java.util.Date
+import com.scamguard.app.domain.IncomingText
+import com.scamguard.app.domain.ShareSummary
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -16,7 +23,8 @@ import kotlinx.coroutines.launch
 
 class ScanSession : ViewModel() {
     var links: List<String> = emptyList()
-    var nextUrl: String? = null
+    var nextInput: String? = null
+    var incoming: IncomingText? = null
 }
 
 class LocalResultPage : UiPage() {
@@ -75,19 +83,16 @@ class LocalResultPage : UiPage() {
         if (result.signals.isEmpty()) body("No configured warning indicators matched.")
         else result.signals.forEach { body("+${it.points} · ${it.explanation}") }
 
-        body(when (result.type) {
-            ScanType.URL -> "Verify the domain through a trusted source before opening the address or entering information."
-            ScanType.MESSAGE -> "Verify the request through a separate trusted channel. Keep passwords and verification codes private."
-            ScanType.PASSWORD -> "Use a unique password for each account. Save generated passwords in a trusted password manager."
-        })
+        body(ShareSummary.recommendation(result.type))
+        val time = record?.createdAt ?: requireArguments().getLong("time")
+        if (time > 0) {
+            action(R.string.safe_share_title) { previewShare(ShareSummary(result.type, score, risk, result.signals, time)) }
+        }
         if (record == null) {
             if (result.type == ScanType.MESSAGE) {
                 session.links.forEachIndexed { index, link ->
                     action(getString(R.string.inspect_extracted_link, index + 1)) {
-                        session.nextUrl = link
-                        (requireActivity() as DetailActivity).push(ToolPage().apply {
-                            arguments = Bundle().apply { putString("item", Tool.URL.name); putBoolean("extracted", true) }
-                        })
+                        (requireActivity() as DetailActivity).review(ScanType.URL, link)
                     }
                 }
             }
@@ -121,12 +126,30 @@ class LocalResultPage : UiPage() {
         }
     }
 
+    private fun previewShare(summary: ShareSummary) {
+        val time = DateFormat.getDateTimeInstance().format(Date(summary.timeMillis))
+        val preview = summary.format(time)
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.safe_share_title)
+            .setMessage(preview)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.safe_share_continue) { _, _ ->
+                val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, preview)
+                try {
+                    startActivity(Intent.createChooser(send, getString(R.string.safe_share_title)))
+                } catch (_: ActivityNotFoundException) {
+                    Snackbar.make(column, R.string.safe_share_unavailable, Snackbar.LENGTH_LONG).show()
+                }
+            }.show()
+    }
+
     private fun ScanRecord.result() = Assessment(ScanType.valueOf(type), signals())
 
     companion object {
         fun new(result: Assessment) = LocalResultPage().apply {
             arguments = Bundle().apply {
                 putString("type", result.type.name)
+                putLong("time", System.currentTimeMillis())
                 putStringArrayList("signals", ArrayList(result.signals.map { it.name }))
             }
         }

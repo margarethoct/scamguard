@@ -35,3 +35,16 @@ Suite lengkap pada Pixel 7 lulus 8/8 setelah label tombol pada tes Domain Inspec
 
 ## Status akhir Phase 3
 Phase 3 selesai. Build APK debug dan APK instrumentasi berhasil. Unit test Android 15/15, tes perangkat 8/8, backend 4/4. Enam tes perangkat yang diulang tanpa jaringan juga lulus. Android Lint mencatat 0 error dan 59 peringatan. Perubahan fitur ada pada commit ad23031 di main privat. Dokumentasi mencatat aturan skoring dan strategi migrasi Room. Phase 4 dan 5 menunggu giliran dalam roadmap. Pekerjaan berikutnya adalah kamera dan decoding QR serta Share Intent masuk pada Phase 4.
+
+## Phase 4 — dalam pengerjaan
+Main sinkron dengan origin setelah Phase 3. CameraX 1.5.3 dan ML Kit Barcode Scanning bundled 17.3.0 dipilih untuk preview, analisis frame dan decoding offline. Kotlin/XML, Room, DataStore, AGP, dan alur analisis lokal dipertahankan. Konfigurasi JVM IDE yang sudah ada tetap lokal.
+
+QR milestone ditulis. CameraX mengikat preview dan ImageAnalysis ke lifecycle layar dengan backpressure, permintaan izin, kontrol torch dan penghentian kamera setelah hasil. Model bundled membaca gambar pilihan tanpa akses penyimpanan global. Gambar dibatasi saat decode dan ditampilkan sebagai teks nonklik. Verifikasi perangkat menyusul.
+
+Share Intent masuk dan keluar terhubung. Receiver membatasi ACTION_SEND dengan text/plain dan maksimal 8.000 karakter. Pengguna meninjau input sebelum masuk alat. Bagian hasil menyusun ringkasan dari skor, indikator, waktu, dan rekomendasi, lalu meminta konfirmasi sebelum Sharesheet. Input asli tidak masuk ringkasan.
+
+Build debug dan APK tes berhasil, 20 unit test lulus, Lint 0 error dan 68 peringatan pada putaran pertama. Pixel 7 memverifikasi decoding dua QR dalam gambar besar, gambar kosong, picker dan navigasi ke URL Scanner. Tes Share Activity putaran pertama macet di PRE_ON_CREATE setelah Intent asli dibersihkan. Receiver kini hanya mempertahankan action dan MIME type untuk identitas lifecycle. Payload, ClipData dan URI tidak diteruskan. Suite sedang diulang.
+
+Empat tes perangkat baru lulus setelah perbaikan identitas Intent. Cakupan meliputi decoding multi-QR, picker dan pemulihan halaman, validasi share, serta isi Sharesheet tanpa token fixture. Regresi backend 4/4. Pengujian kamera dan mode pesawat masih menunggu hasil.
+
+Regresi lengkap lulus 12/12 pada Pixel 7. Build akhir dan unit test lulus. Laporan Phase 4 mencatat arsitektur, pembatasan data, dan perbaikan ActivityScenario. Verifikasi tambahan kamera dan offline belum selesai saat milestone ini dicatat.

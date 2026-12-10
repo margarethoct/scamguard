@@ -1,0 +1,33 @@
+<resources>
+    <string name="qr_instructions">Scan a QR code or choose an image. Review its contents before acting.</string>
+    <string name="qr_start">Start camera</string>
+    <string name="qr_stop">Stop camera</string>
+    <string name="qr_rescan">Scan again</string>
+    <string name="qr_starting">Starting camera…</string>
+    <string name="qr_scanning">Scanning. Center the QR code inside the frame.</string>
+    <string name="qr_paused">Camera paused.</string>
+    <string name="qr_idle">Choose how to scan a QR code.</string>
+    <string name="qr_reading">Reading image…</string>
+    <string name="qr_no_code">No readable QR code found. Try a clearer image.</string>
+    <string name="qr_unsupported">This code does not contain supported text. Keep scanning or choose an image.</string>
+    <string name="qr_invalid_image">This image could not be read. Choose a supported image below 50,000 pixels per side.</string>
+    <string name="qr_camera_denied">Camera access is required for live scanning. You can still choose an image.</string>
+    <string name="qr_camera_unavailable">Camera unavailable. Try again or choose an image.</string>
+    <string name="qr_picker_unavailable">Image picker unavailable on this device.</string>
+    <string name="qr_torch_on">Turn flashlight on</string>
+    <string name="qr_torch_off">Turn flashlight off</string>
+    <string name="qr_torch_failed">Could not change flashlight state.</string>
+    <string name="qr_settings">Open app permissions</string>
+    <string name="review_url">Review in URL Scanner</string>
+    <string name="review_message">Review in Message Analyzer</string>
+    <string name="review_shared">Review shared text</string>
+    <string name="review_shared_error">Share plain text between 1 and 8,000 characters.</string>
+    <string name="review_shared_missing">Shared text is no longer available. Share it again from the source app.</string>
+    <string name="safe_share_title">Share scan summary</string>
+    <string name="safe_share_continue">Open Android Sharesheet</string>
+    <string name="safe_share_unavailable">No sharing app is available.</string>
+    <plurals name="qr_found">
+        <item quantity="one">%d QR code found. Review the decoded text below.</item>
+        <item quantity="other">%d QR codes found. Review the decoded text below.</item>
+    </plurals>
+</resources>

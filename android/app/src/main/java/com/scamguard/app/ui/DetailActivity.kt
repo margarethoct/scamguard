@@ -13,8 +13,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.Lifecycle
 import com.google.android.material.snackbar.Snackbar
 import com.scamguard.app.R
+import com.scamguard.app.domain.ScanType
 
-class DetailActivity : ShellActivity() {
+open class DetailActivity : ShellActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         shell.nav.isVisible = false
@@ -29,17 +30,33 @@ class DetailActivity : ShellActivity() {
             }
         }
         if (savedInstanceState != null) return
+        val page = initialPage() ?: run { finish(); return }
+        supportFragmentManager.beginTransaction().replace(R.id.page, page).commit()
+    }
+
+    protected open fun initialPage(): Fragment? {
         val page = when (intent.getStringExtra("page")) {
-            "tool" -> ToolPage()
+            "tool" -> if (intent.getStringExtra("item") == Tool.QR.name) QrPage() else ToolPage()
             "result" -> ResultPage()
             "article" -> ArticlePage()
             "saved" -> LocalResultPage()
             "about" -> AboutPage()
-            else -> { finish(); return }
+            else -> return null
         }
         page.arguments = Bundle(intent.extras)
-        supportFragmentManager.beginTransaction().replace(R.id.page, page).commit()
+        return page
     }
+
+    fun review(type: ScanType, text: String) {
+        ViewModelProvider(this)[ScanSession::class.java].nextInput = text
+        push(ToolPage().apply {
+            arguments = Bundle().apply {
+                putString("item", type.name)
+                putBoolean("prefill", true)
+            }
+        })
+    }
+
     fun push(page: Fragment) {
         supportFragmentManager.beginTransaction().replace(R.id.page, page).addToBackStack(null).commit()
     }

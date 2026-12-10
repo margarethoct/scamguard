@@ -1,0 +1,34 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="18dp" android:background="@drawable/bg_panel">
+    <FrameLayout android:id="@+id/preview_box" android:layout_width="match_parent"
+        android:layout_height="240dp" android:visibility="gone" android:background="@color/brand_navy"
+        android:importantForAccessibility="noHideDescendants">
+        <androidx.camera.view.PreviewView android:id="@+id/preview" android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+        <View android:layout_width="176dp" android:layout_height="176dp"
+            android:layout_gravity="center" android:background="@drawable/qr_guide" />
+    </FrameLayout>
+    <TextView android:id="@+id/qr_status" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        android:textAppearance="@style/Text.Sg.Body" android:accessibilityLiveRegion="polite" />
+    <ProgressBar android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp"
+        android:layout_marginTop="8dp" android:visibility="gone" android:importantForAccessibility="no" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/camera"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+        android:text="@string/qr_start" android:textAllCaps="false" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/choose"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+        android:text="@string/gallery" android:textAllCaps="false" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/torch"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+        android:text="@string/qr_torch_on" android:textAllCaps="false" android:visibility="gone" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/camera_settings"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
+        android:text="@string/qr_settings" android:textAllCaps="false" android:visibility="gone" />
+    <LinearLayout android:id="@+id/qr_results" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical" />
+</LinearLayout>

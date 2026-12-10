@@ -5,19 +5,16 @@ import com.scamguard.app.domain.ScanType
 import android.text.InputFilter
 import android.text.InputType
 import android.view.WindowManager
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModel
 import com.google.android.material.textfield.TextInputLayout
 import com.scamguard.app.R
-import com.scamguard.app.databinding.GalleryPanelBinding
 import com.scamguard.app.databinding.InputPanelBinding
 
 // Lives only as long as the tool screen, including configuration changes.
 class ToolDraft : ViewModel() {
     var text = ""
-    var imageSelected = false
 }
 
 class ToolPage : UiPage() {
@@ -26,29 +23,15 @@ class ToolPage : UiPage() {
     private val session by lazy { ViewModelProvider(requireActivity())[ScanSession::class.java] }
     private val model by lazy { ViewModelProvider(requireActivity())[ScanModel::class.java] }
     private val local get() = tool == Tool.URL || tool == Tool.MESSAGE || tool == Tool.PASSWORD
-    private val chooseImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        if (uri != null) {
-            draft.imageSelected = true
-            view?.findViewById<android.widget.TextView>(R.id.selected)?.setText(R.string.image_selected)
-        }
-    }
-
     override fun render() {
         heading(tool.title, tool.description)
-        if (tool == Tool.QR) {
-            val b = GalleryPanelBinding.inflate(layoutInflater, column, false)
-            b.selected.setText(if (draft.imageSelected) R.string.image_selected else R.string.image_none)
-            b.choose.setOnClickListener { chooseImage.launch("image/*") }
-            add(b.root)
-        } else {
-            form()
-        }
+        form()
         if (!local) {
             section(R.string.availability)
             note(R.string.unavailable_title, tool.pending, R.drawable.ic_info)
         }
-        if (tool == Tool.QR) action(R.string.view_result) { detail("result", tool.name) }
     }
+
     private fun form() {
         val b = InputPanelBinding.inflate(layoutInflater, column, false)
         val hint = when (tool) {
@@ -64,6 +47,7 @@ class ToolPage : UiPage() {
         }
         b.field.hint = getString(hint)
         b.entry.inputType = InputType.TYPE_CLASS_TEXT or type or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+        b.entry.imeOptions = b.entry.imeOptions or android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
         b.entry.minLines = if (tool == Tool.MESSAGE) 3 else 1
         b.entry.maxLines = if (tool == Tool.MESSAGE) 8 else 1
         val limit = when (tool) {
@@ -75,11 +59,10 @@ class ToolPage : UiPage() {
         b.entry.filters = arrayOf(InputFilter.LengthFilter(limit))
         if (tool == Tool.PASSWORD) {
             b.field.endIconMode = TextInputLayout.END_ICON_PASSWORD_TOGGLE
-            b.entry.imeOptions = b.entry.imeOptions or android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
         } else {
-            if (requireArguments().getBoolean("extracted")) {
-                session.nextUrl?.let { draft.text = it }
-                session.nextUrl = null
+            if (requireArguments().getBoolean("prefill")) {
+                session.nextInput?.let { draft.text = it }
+                session.nextInput = null
             }
             b.entry.setText(draft.text)
         }
