@@ -175,7 +175,7 @@ class LocalResultPage : UiPage() {
         }
         fun advisory() {
             val button = com.scamguard.app.databinding.ActionButtonBinding.inflate(layoutInflater, panel, false).root
-            button.text = "Advisory provided by Google"
+            button.setText(R.string.google_advisory)
             button.setOnClickListener {
                 try {
                     startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://developers.google.com/safe-browsing/v4/advisory")))
@@ -206,7 +206,7 @@ class LocalResultPage : UiPage() {
                 remote.state.collect { state ->
                     panel.removeAllViews()
                     online?.isEnabled = state != CheckState.Loading && remote.attempts < 2
-                    if (state is CheckState.UrlOrDomain) online?.text = "Retry online check"
+                    if (state is CheckState.UrlOrDomain) online?.setText(R.string.retry_online_check)
                     externalLines(state, result.score, password, domain).forEach(::line)
                     val checked = (state as? CheckState.UrlOrDomain)?.result as? ExternalResult.Checked
                     if (checked?.data?.reputation?.status == "THREAT_FOUND") advisory()

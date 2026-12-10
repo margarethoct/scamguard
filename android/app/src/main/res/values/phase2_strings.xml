@@ -113,7 +113,14 @@
     <string name="step">%1$d of 2</string>
     <string name="onboarding">Introduction</string>
     <string name="settings_sub">Choose how ScamGuard looks and handles your data.</string>
-    <string name="input_limit">Up to %1$d characters</string>
+    <string name="saved_scan_activity">Saved scan activity</string>
+    <string name="loading_scan_activity">Loading scan activity…</string>
+    <string name="loading_history">Loading history…</string>
+    <string name="no_matching_assessments">No matching assessments</string>
+    <string name="history_summary_privacy">History shows saved assessments without the original input.</string>
+    <string name="history_show_more">Show more</string>
+    <string name="google_advisory">Advisory provided by Google</string>
+    <string name="retry_online_check">Retry online check</string>
     <string name="pending_label">PLANNED</string>
     <string name="scope_head">Available in this version</string>
     <string name="scope_body">Prepare inputs and explore each tool. Security analysis will be added in a future release.</string>

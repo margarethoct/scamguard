@@ -81,8 +81,8 @@ class HubPage : UiPage() {
         }
         val stats = InfoCardBinding.inflate(layoutInflater, column, false)
         stats.icon.setImageResource(R.drawable.ic_result)
-        stats.label.text = "Saved scan activity"
-        stats.detail.text = "Loading scan activity…"
+        stats.label.setText(R.string.saved_scan_activity)
+        stats.detail.setText(R.string.loading_scan_activity)
         add(stats.root, 16)
         section(R.string.recent)
         val recent = container()
@@ -148,15 +148,18 @@ class HubPage : UiPage() {
             if (items == null || items.isEmpty()) {
                 val b = InfoCardBinding.inflate(layoutInflater, list, false)
                 b.icon.setImageResource(R.drawable.ic_history)
-                b.label.text = if (items == null) "Loading history…" else if (scans.records.value.isNullOrEmpty())
-                    getString(R.string.history_empty) else "No matching assessments"
-                b.detail.text = "History shows saved assessments without the original input."
+                b.label.setText(when {
+                    items == null -> R.string.loading_history
+                    scans.records.value.isNullOrEmpty() -> R.string.history_empty
+                    else -> R.string.no_matching_assessments
+                })
+                b.detail.setText(R.string.history_summary_privacy)
                 add(b.root, 12, list)
             } else {
                 shown.forEach { recordRow(it, list) }
                 if (items.size > shown.size) {
                     val button = com.scamguard.app.databinding.ActionButtonBinding.inflate(layoutInflater, list, false).root
-                    button.text = "Show more"
+                    button.setText(R.string.history_show_more)
                     button.setOnClickListener { visible += 40; show() }
                     add(button, 8, list)
                 }
