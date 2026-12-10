@@ -21,3 +21,14 @@ Phase 1 selesai. Implementasi Phase 2 dan regresi Pixel 7 selesai, menunggu revi
 Verifikasi akhir menghasilkan 14 tes lulus, lint 0 error dan 49 warning. Audit npm nol kerentanan. Laporan lengkap ada di phase-2.md. Screenshot berada di screenshots/phase-2/. Tidak ada blocker build. Pengujian perangkat selain Pixel 7 dan TalkBack tetap menjadi batas pemeriksaan. Langkah berikutnya adalah review visual pengguna.
 
 File gradle-daemon-jvm.properties yang dibuat Android Studio sebelum kelanjutan sesi tetap menjadi konfigurasi lokal belum dilacak.
+
+## Phase 3 — dalam pengerjaan
+Phase 2 telah diterima untuk melanjutkan. Pemeriksaan awal menemukan main sinkron dengan origin dan satu file konfigurasi JVM IDE belum dilacak. Room 2.7.2 dan KSP ditambahkan untuk menyimpan hasil lokal. Kotlin/XML, AGP dan DataStore dipertahankan.
+
+Mesin analisis lokal URL, pesan Indonesia/Inggris, dan password telah ditulis. Skor menggunakan bobot indikator, dibatasi 100, dan tidak membuat permintaan eksternal. Pengujian dan integrasi UI menyusul.
+
+Room, detail hasil, Dashboard/History reaktif, filter dan CRUD riwayat, serta sembilan panduan offline telah ditulis. Riwayat tidak memuat bahan input asli. Verifikasi build dan perangkat sedang berlangsung.
+
+Milestone build dan penyimpanan terverifikasi. Build debug serta APK tes berhasil. Unit test 15 lulus dan Lint 0 error dengan 59 warning. Tes Room pada Pixel 7 lulus untuk baca ulang dari file, bintang, hapus, serta penolakan penyimpanan password dan pemindaian saat riwayat dimatikan. Alur pesan ke URL serta riwayat lulus. Regresi keseluruhan dan pengujian tanpa jaringan dicatat saat selesai.
+
+Suite lengkap pada Pixel 7 lulus 8/8 setelah label tombol pada tes Domain Inspector diperbaiki. Regresi backend lulus 4/4. Build dan pemeriksaan keamanan index selesai. Suite tambahan offline masih berjalan.

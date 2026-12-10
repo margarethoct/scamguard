@@ -1,0 +1,32 @@
+<resources>
+    <string name="guide_social_0">Recognize social engineering</string>
+    <string name="guide_social_1">Spot pressure, secrecy and impersonation</string>
+    <string name="guide_social_2">Verify the person independently</string>
+    <string name="guide_social_3">Pause when someone creates urgency or asks for secrecy. Contact the person or organization using a number or address you found independently. Ask a trusted person before sending money or sharing sensitive information.</string>
+    <string name="guide_social_4">FTC · Signs of a scam</string>
+    <string name="guide_texts_0">Spot WhatsApp and SMS scams</string>
+    <string name="guide_texts_1">Handle suspicious messages safely</string>
+    <string name="guide_texts_2">Use a separate channel</string>
+    <string name="guide_texts_3">Avoid replying to unexpected requests for money, codes or account details. If a familiar contact asks for money, call them through a saved number. Report unsolicited messages with the reporting controls in your messaging app.</string>
+    <string name="guide_texts_4">FTC · Spot and report spam texts</string>
+    <string name="guide_mfa_0">Use two-factor authentication</string>
+    <string name="guide_mfa_1">Add a second step to account sign-in</string>
+    <string name="guide_mfa_2">Turn it on in account settings</string>
+    <string name="guide_mfa_3">Open the security settings for your account and enable multifactor authentication. Use a security key or passkey when supported. Store recovery codes somewhere private and reject unexpected sign-in prompts.</string>
+    <string name="guide_mfa_4">CISA · Multifactor authentication</string>
+    <string name="guide_websites_0">Identify fake websites</string>
+    <string name="guide_websites_1">Check the address before entering data</string>
+    <string name="guide_websites_2">Find the official domain</string>
+    <string name="guide_websites_3">Compare the full hostname with the organization’s official address. Be alert to lookalike spelling and links that hide their destination. Open the official app, use a trusted bookmark, or type a known address before signing in.</string>
+    <string name="guide_websites_4">FTC · Recognize phishing</string>
+    <string name="guide_recovery_0">Recover a compromised account</string>
+    <string name="guide_recovery_1">Restore access and remove unauthorized sessions</string>
+    <string name="guide_recovery_2">Secure your sign-in</string>
+    <string name="guide_recovery_3">Use the provider’s official recovery process. After regaining access, change the password, sign out other sessions and review recovery contacts and forwarding rules. Enable multifactor authentication and notify contacts if the account sent messages.</string>
+    <string name="guide_recovery_4">FTC · Recover a hacked account</string>
+    <string name="guide_response_0">Prevent and respond to scams</string>
+    <string name="guide_response_1">Act quickly after sending money or information</string>
+    <string name="guide_response_2">Contact your payment provider</string>
+    <string name="guide_response_3">If you sent money, contact your bank or payment service promptly and ask whether it can reverse the transaction. Save records of the interaction and report the scam through the appropriate local authority or platform. Change exposed passwords.</string>
+    <string name="guide_response_4">FTC · What to do if you were scammed</string>
+</resources>

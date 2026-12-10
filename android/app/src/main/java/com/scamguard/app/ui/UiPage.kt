@@ -52,10 +52,16 @@ abstract class UiPage : Fragment(R.layout.page_scroll) {
         add(b.root, 8)
     }
     protected fun row(title: Int, detail: Int, icon: Int, open: () -> Unit) {
-        val b = ItemRowBinding.inflate(layoutInflater, column, false)
-        b.label.setText(title); b.detail.setText(detail); b.icon.setImageResource(icon)
+        row(getString(title), getString(detail), icon, column, open)
+    }
+
+    protected fun row(title: String, detail: String, icon: Int, parent: LinearLayout, open: () -> Unit) {
+        val b = ItemRowBinding.inflate(layoutInflater, parent, false)
+        b.label.text = title
+        b.detail.text = detail
+        b.icon.setImageResource(icon)
         b.root.setOnClickListener { open() }
-        add(b.root, 6)
+        add(b.root, 6, parent)
     }
     protected fun feature(kicker: Int, title: Int, body: Int, action: Int, open: () -> Unit) {
         val b = FeatureCardBinding.inflate(layoutInflater, column, false)
@@ -63,11 +69,14 @@ abstract class UiPage : Fragment(R.layout.page_scroll) {
         b.root.setOnClickListener { open() }
         add(b.root)
     }
-    protected fun action(label: Int, onClick: () -> Unit) {
+    protected fun action(label: Int, onClick: () -> Unit) = action(getString(label), onClick)
+
+    protected fun action(label: CharSequence, onClick: () -> Unit): com.google.android.material.button.MaterialButton {
         val button = ActionButtonBinding.inflate(layoutInflater, column, false).root
-        button.setText(label)
+        button.text = label
         button.setOnClickListener { onClick() }
         column.addView(button, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(12) })
+        return button
     }
     protected fun body(text: String) {
         val label = BodyTextBinding.inflate(layoutInflater, column, false).root

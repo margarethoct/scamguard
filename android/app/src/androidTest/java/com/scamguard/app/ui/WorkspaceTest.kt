@@ -48,7 +48,7 @@ class WorkspaceTest {
     private fun withWorkspace(appearance: Appearance, welcomed: Boolean = true, block: (ActivityScenario<MainActivity>) -> Unit) {
         val original = runBlocking { repo.values.first() }
         try {
-            runBlocking { repo.appearance(appearance); repo.welcome(welcomed) }
+            runBlocking { repo.appearance(appearance); repo.welcome(welcomed); repo.history(false) }
             inst.runOnMainSync { AppCompatDelegate.setDefaultNightMode(appearance.nightMode) }
             ActivityScenario.launch(MainActivity::class.java).use(block)
         } finally {
@@ -76,8 +76,8 @@ class WorkspaceTest {
             screen(tool.title); snapshot(prefix + tool.name.lowercase())
             if (tool == Tool.URL) {
                 onView(withId(R.id.entry)).perform(replaceText("https://example.org"), closeSoftKeyboard())
-                tap(R.string.review_avail)
-                screen(R.string.result_empty); snapshot(prefix + "result")
+                tap(R.string.analyze_local)
+                screen(R.string.result); snapshot(prefix + "result")
                 tap(R.string.back_tool)
                 screen(R.string.url)
             }
@@ -109,7 +109,7 @@ class WorkspaceTest {
             Tool.DOMAIN to R.string.domain_invalid, Tool.PASSWORD to R.string.password_invalid)
         for ((tool, error) in errors) {
             tap(tool.title)
-            tap(R.string.review_avail)
+            tap(if (tool == Tool.DOMAIN) R.string.review_avail else R.string.analyze_local)
             onView(withText(error)).check(matches(isDisplayed()))
             Espresso.closeSoftKeyboard()
             pressBack()
@@ -134,8 +134,8 @@ class WorkspaceTest {
     @Test fun passwordClearsOnLeavingAndHistoryRemainsEmpty() = withWorkspace(Appearance.SYSTEM) {
         tap(R.string.password)
         onView(withId(R.id.entry)).perform(replaceText("sample-input"), closeSoftKeyboard())
-        tap(R.string.review_avail)
-        screen(R.string.result_empty)
+        tap(R.string.analyze_local)
+        screen(R.string.result)
         tap(R.string.back_tool)
         onView(withId(R.id.entry)).check(matches(withText("")))
         pressBack()

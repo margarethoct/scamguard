@@ -1,6 +1,7 @@
 package com.scamguard.app.ui
 
-import android.os.Bundle
+import com.scamguard.app.domain.LocalAnalysis
+import com.scamguard.app.domain.ScanType
 import android.text.InputFilter
 import android.text.InputType
 import android.view.WindowManager
@@ -22,6 +23,9 @@ class ToolDraft : ViewModel() {
 class ToolPage : UiPage() {
     private val tool get() = Tool.valueOf(requireArguments().getString("item")!!)
     private val draft: ToolDraft by lazy { ViewModelProvider(this)[ToolDraft::class.java] }
+    private val session by lazy { ViewModelProvider(requireActivity())[ScanSession::class.java] }
+    private val model by lazy { ViewModelProvider(requireActivity())[ScanModel::class.java] }
+    private val local get() = tool == Tool.URL || tool == Tool.MESSAGE || tool == Tool.PASSWORD
     private val chooseImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) {
             draft.imageSelected = true
@@ -39,8 +43,10 @@ class ToolPage : UiPage() {
         } else {
             form()
         }
-        section(R.string.availability)
-        note(R.string.unavailable_title, tool.pending, R.drawable.ic_info)
+        if (!local) {
+            section(R.string.availability)
+            note(R.string.unavailable_title, tool.pending, R.drawable.ic_info)
+        }
         if (tool == Tool.QR) action(R.string.view_result) { detail("result", tool.name) }
     }
     private fun form() {
@@ -70,24 +76,55 @@ class ToolPage : UiPage() {
         if (tool == Tool.PASSWORD) {
             b.field.endIconMode = TextInputLayout.END_ICON_PASSWORD_TOGGLE
             b.entry.imeOptions = b.entry.imeOptions or android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
-        } else b.entry.setText(draft.text)
+        } else {
+            if (requireArguments().getBoolean("extracted")) {
+                session.nextUrl?.let { draft.text = it }
+                session.nextUrl = null
+            }
+            b.entry.setText(draft.text)
+        }
         b.entry.doAfterTextChanged {
             if (tool != Tool.PASSWORD) draft.text = it.toString()
             b.field.error = null
         }
         b.submit.setOnClickListener {
-            val error = tool.validationError(b.entry.text?.toString().orEmpty())
-            if (error == null) detail("result", tool.name)
-            else {
+            val input = b.entry.text?.toString().orEmpty()
+            val error = tool.validationError(input)
+            if (error != null) {
                 b.field.error = getString(error)
                 b.entry.requestFocus()
+                return@setOnClickListener
             }
+            val assessment = if (local) model.analyze(ScanType.valueOf(tool.name), input) else null
+            if (assessment == null) {
+                detail("result", tool.name)
+                return@setOnClickListener
+            }
+            if (tool == Tool.MESSAGE) session.links = LocalAnalysis.links(input)
+            androidx.core.view.WindowInsetsControllerCompat(requireActivity().window, b.entry)
+                .hide(androidx.core.view.WindowInsetsCompat.Type.ime())
+            b.submit.isEnabled = false
+            model.save(assessment)
+            (requireActivity() as DetailActivity).push(LocalResultPage.new(assessment))
         }
+        if (local) b.submit.setText(R.string.analyze_local)
         add(b.root)
+        if (tool == Tool.PASSWORD) action(R.string.generate_password) {
+            b.entry.setText(LocalAnalysis.generatePassword())
+        }
     }
-    override fun onPause() {
+    override fun onStop() {
+        clearPassword()
+        super.onStop()
+    }
+
+    override fun onDestroyView() {
+        clearPassword()
+        super.onDestroyView()
+    }
+
+    private fun clearPassword() {
         if (tool == Tool.PASSWORD) view?.findViewById<android.widget.EditText>(R.id.entry)?.text?.clear()
-        super.onPause()
     }
     override fun onResume() {
         super.onResume()

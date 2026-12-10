@@ -2,6 +2,7 @@ import java.net.URI
 
 plugins {
     id("com.android.application")
+    id("com.google.devtools.ksp") version "2.3.3"
 }
 
 android {
@@ -42,7 +43,12 @@ android {
     }
 }
 
+ksp { arg("room.schemaLocation", file("schemas").path) }
+
 dependencies {
+    implementation("androidx.room:room-runtime:2.7.2")
+    implementation("androidx.room:room-ktx:2.7.2")
+    ksp("androidx.room:room-compiler:2.7.2")
     implementation("androidx.datastore:datastore-preferences:1.1.7")
     implementation("androidx.core:core-splashscreen:1.0.1")
     implementation("androidx.core:core-ktx:1.16.0")

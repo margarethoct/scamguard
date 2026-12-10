@@ -1,0 +1,8 @@
+<resources>
+    <string name="analyze_local">Analyze on device</string>
+    <string name="generate_password">Generate password</string>
+    <string name="inspect_extracted_link">Inspect link %1$d</string>
+    <string name="delete_scan">Delete</string>
+    <string name="history_error">Could not access local scan history.</string>
+    <string name="clear_scan_history">Clear scan history</string>
+</resources>

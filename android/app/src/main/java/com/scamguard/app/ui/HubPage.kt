@@ -13,17 +13,30 @@ import com.scamguard.app.databinding.PrivacyPanelBinding
 import com.scamguard.app.databinding.ThemePanelBinding
 import com.scamguard.app.databinding.ToolTileBinding
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import androidx.core.widget.doAfterTextChanged
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
+import com.scamguard.app.databinding.InfoCardBinding
+import com.scamguard.app.databinding.InputPanelBinding
+import com.scamguard.app.domain.ScanType
+import com.scamguard.app.domain.Risk
+import com.scamguard.app.data.ScanRecord
 
 class HubPage : UiPage() {
     val tab get() = requireArguments().getInt("tab")
     private val prefs: PreferencesModel by lazy { ViewModelProvider(requireActivity())[PreferencesModel::class.java] }
+    private val scans by lazy { ViewModelProvider(requireActivity())[ScanModel::class.java] }
+
     override fun render() {
-        when (tab) {
-            R.id.nav_history -> {
-                heading(R.string.history_title, R.string.history_sub)
-                note(R.string.history_empty, R.string.history_desc, R.drawable.ic_history)
-                action(R.string.explore_tools) { (requireActivity() as MainActivity).home() }
+        observe {
+            scans.errors.receiveAsFlow().collect {
+                Snackbar.make(column, R.string.history_error, Snackbar.LENGTH_LONG).show()
             }
+        }
+        when (tab) {
+            R.id.nav_history -> history()
             R.id.nav_learn -> {
                 heading(R.string.learn_title, R.string.learn_sub)
                 feature(R.string.guide, R.string.article1, R.string.article1_sub, R.string.education_cta) {
@@ -66,13 +79,119 @@ class HubPage : UiPage() {
                 add(strip, 6)
             }
         }
+        val stats = InfoCardBinding.inflate(layoutInflater, column, false)
+        stats.icon.setImageResource(R.drawable.ic_result)
+        stats.label.text = "Saved scan activity"
+        stats.detail.text = "Loading scan activity…"
+        add(stats.root, 16)
         section(R.string.recent)
-        row(R.string.no_scans, R.string.no_scans_body, R.drawable.ic_history) {
-            (requireActivity() as MainActivity).selectHistory()
+        val recent = container()
+        observe {
+            scans.records.collect { records ->
+                if (records == null) return@collect
+                stats.detail.text = buildString {
+                    append("Total: ${records.size}")
+                    Risk.entries.forEach { risk ->
+                        append("  ·  ${risk.label}: ${records.count { it.risk == risk.name }}")
+                    }
+                }
+                recent.removeAllViews()
+                if (records.isEmpty()) {
+                    row(getString(R.string.no_scans), "Saved assessments will appear here.",
+                        R.drawable.ic_history, recent) { (requireActivity() as MainActivity).selectHistory() }
+                } else records.take(3).forEach { recordRow(it, recent) }
+            }
         }
         section(R.string.tip_title)
         row(R.string.article1_guidance, R.string.tip, R.drawable.ic_learn) { detail("article", "PHISHING") }
     }
+    private fun history() {
+        heading(R.string.history_title, R.string.history_sub)
+        val search = InputPanelBinding.inflate(layoutInflater, column, false)
+        search.field.hint = "Search type, risk, or indicator"
+        search.entry.maxLines = 1
+        search.entry.setText(scans.filter.value.search)
+        search.entry.doAfterTextChanged { value -> scans.filter.update { it.copy(search = value.toString()) } }
+        search.submit.visibility = android.view.View.GONE
+        search.root.getChildAt(0).visibility = android.view.View.GONE
+        add(search.root)
+        val types = listOf(null) + ScanType.entries.filter { it != ScanType.PASSWORD }
+        val risks = listOf(null) + Risk.entries
+        val typeButton = action("Scan type") {
+            choose("Scan type", types.map { it?.let { type -> getString(Tool.valueOf(type.name).title) } ?: "All types" },
+                types.indexOf(scans.filter.value.type)) { selection ->
+                scans.filter.update { it.copy(type = types[selection]) }
+            }
+        }
+        val riskButton = action("Risk level") {
+            choose("Risk level", risks.map { it?.label ?: "All levels" }, risks.indexOf(scans.filter.value.risk)) { selection ->
+                scans.filter.update { it.copy(risk = risks[selection]) }
+            }
+        }
+        val sort = action("Newest first") {
+            scans.filter.update { it.copy(newest = !it.newest) }
+        }
+        observe {
+            scans.filter.collect { filter ->
+                typeButton.text = filter.type?.let { getString(Tool.valueOf(it.name).title) } ?: "All scan types"
+                riskButton.text = filter.risk?.let { "${it.label} risk" } ?: "All risk levels"
+                sort.text = if (filter.newest) "Newest first" else "Oldest first"
+            }
+        }
+        val list = container()
+        var visible = 40
+        var current: List<ScanRecord>? = null
+        fun show() {
+            list.removeAllViews()
+            val items = current
+            val shown = items.orEmpty().take(visible)
+            if (items == null || items.isEmpty()) {
+                val b = InfoCardBinding.inflate(layoutInflater, list, false)
+                b.icon.setImageResource(R.drawable.ic_history)
+                b.label.text = if (items == null) "Loading history…" else if (scans.records.value.isNullOrEmpty())
+                    getString(R.string.history_empty) else "No matching assessments"
+                b.detail.text = "History shows saved assessments without the original input."
+                add(b.root, 12, list)
+            } else {
+                shown.forEach { recordRow(it, list) }
+                if (items.size > shown.size) {
+                    val button = com.scamguard.app.databinding.ActionButtonBinding.inflate(layoutInflater, list, false).root
+                    button.text = "Show more"
+                    button.setOnClickListener { visible += 40; show() }
+                    add(button, 8, list)
+                }
+            }
+        }
+        show()
+        observe { scans.filtered.collect { current = it; visible = 40; show() } }
+        action(R.string.clear_scan_history) { confirmHistoryClear(requireContext(), scans::clear) }
+    }
+
+    private fun choose(title: String, choices: List<String>, current: Int, use: (Int) -> Unit) {
+        MaterialAlertDialogBuilder(requireContext()).setTitle(title)
+            .setSingleChoiceItems(choices.toTypedArray(), current) { dialog, index ->
+                use(index)
+                dialog.dismiss()
+            }.setNegativeButton(android.R.string.cancel, null).show()
+    }
+
+    private fun container() = LinearLayout(requireContext()).apply {
+        orientation = LinearLayout.VERTICAL
+        add(this)
+    }
+
+    private fun recordRow(record: ScanRecord, parent: LinearLayout) {
+        row(record.displayTitle(requireContext()), record.displaySummary(), R.drawable.ic_result, parent) {
+            DetailActivity.saved(requireContext(), record.id)
+        }
+    }
+
+    private fun observe(block: suspend () -> Unit) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { block() }
+        }
+    }
+
     private fun settings() {
         heading(R.string.settings_title, R.string.settings_sub)
         section(R.string.appearance)
@@ -95,6 +214,7 @@ class HubPage : UiPage() {
                 }
             }
         }
+        action(R.string.clear_scan_history) { confirmHistoryClear(requireContext(), scans::clear) }
         section(R.string.service_section)
         row(R.string.service_title, R.string.connection_sub, R.drawable.ic_wifi) {
             startActivity(Intent(requireContext(), ConnectionActivity::class.java))

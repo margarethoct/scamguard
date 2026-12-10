@@ -13,7 +13,19 @@ enum class Guide(val title: Int, val subtitle: Int, val heading: Int, val body: 
     PASSWORDS(R.string.article2, R.string.article2_sub, R.string.article2_guidance, R.string.article2_body,
         R.string.article2_source, R.drawable.ic_password, "https://www.cisa.gov/secure-our-world/use-strong-passwords"),
     QR(R.string.article3, R.string.article3_sub, R.string.article3_guidance, R.string.article3_body,
-        R.string.article3_source, R.drawable.ic_qr, "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information")
+        R.string.article3_source, R.drawable.ic_qr, "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information"),
+    SOCIAL(R.string.guide_social_0, R.string.guide_social_1, R.string.guide_social_2, R.string.guide_social_3, R.string.guide_social_4, R.drawable.ic_learn,
+        "https://consumer.ftc.gov/consumer-alerts/2025/03/what-are-signs-scam"),
+    TEXTS(R.string.guide_texts_0, R.string.guide_texts_1, R.string.guide_texts_2, R.string.guide_texts_3, R.string.guide_texts_4, R.drawable.ic_learn,
+        "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages"),
+    MFA(R.string.guide_mfa_0, R.string.guide_mfa_1, R.string.guide_mfa_2, R.string.guide_mfa_3, R.string.guide_mfa_4, R.drawable.ic_learn,
+        "https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-MFA-Tip-Sheet.pdf"),
+    WEBSITES(R.string.guide_websites_0, R.string.guide_websites_1, R.string.guide_websites_2, R.string.guide_websites_3, R.string.guide_websites_4, R.drawable.ic_learn,
+        "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams"),
+    RECOVERY(R.string.guide_recovery_0, R.string.guide_recovery_1, R.string.guide_recovery_2, R.string.guide_recovery_3, R.string.guide_recovery_4, R.drawable.ic_learn,
+        "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"),
+    RESPONSE(R.string.guide_response_0, R.string.guide_response_1, R.string.guide_response_2, R.string.guide_response_3, R.string.guide_response_4, R.drawable.ic_learn,
+        "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed")
 }
 
 class ArticlePage : UiPage() {
