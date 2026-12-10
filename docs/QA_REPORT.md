@@ -2,7 +2,7 @@
 
 ## Lingkungan dan metode
 
-- Workspace lokal ScamGuard, versi aplikasi 0.1.0. Baseline API terverifikasi pada commit `1b8d4de`. Laporan ini mencakup perubahan QA yang dikemas pada APK dengan hash di [build-and-lint.txt](evidence/build-and-lint.txt).
+- Workspace lokal ScamGuard, versi aplikasi 0.1.0. Baseline API terverifikasi pada commit `1b8d4de`. Build QA awal tercatat di [build-and-lint.txt](evidence/build-and-lint.txt). Hash APK yang berlaku setelah finalisasi ada di [bukti build akhir](evidence/final-build-and-apk.txt).
 - MacBook Air Apple Silicon, macOS 27.0.1, Node.js 20.20.2, JDK 25 bundel Android Studio, Gradle 9.3.1 dan AGP 9.1.1.
 - Pixel 7 AVD ARM64, Android 17 API 37.2, emulator 37.3.10.0. Pemeriksaan dilakukan pada build debug, melalui UI, ADB, JUnit, AndroidX Test, Espresso, Logcat dan debugger JDWP.
 - Fixture memakai domain publik contoh, URL uji resmi Google, QR sintetis, dan password demo. Mock hanya dipakai dalam tes. Hasil provider langsung tercatat terpisah.
@@ -20,7 +20,7 @@
 | Pengambilan bukti Espresso | 8 | 8 | 0 | 0 |
 | **Total eksekusi yang dipilih** | **82** | **81** | **0** | **1** |
 
-Perhitungan ini mencakup pengulangan. Tes fallback dilewati pada putaran online dan lulus pada putaran tersendiri dengan backend dihentikan serta mode pesawat. Tidak ada kasus otomatis yang terblokir pada rangkaian akhir. Skenario manual terbatas dicatat di bagian akhir. Cakupan baris kode belum diukur. Android Lint melaporkan **0 error dan 72 warning**, terutama sumber daya, versi dependensi, dan lokalisasi.
+Perhitungan ini mencakup pengulangan. Tes fallback dilewati pada putaran online dan lulus pada putaran tersendiri dengan backend dihentikan serta mode pesawat. Tidak ada kasus otomatis yang terblokir pada rangkaian akhir. Skenario manual terbatas dicatat di bagian akhir. Cakupan baris kode belum diukur. Android Lint pada baseline melaporkan **0 error dan 72 warning**, terutama sumber daya, versi dependensi, dan lokalisasi.
 
 - [JUnit, AndroidX, Espresso, dan rerun perangkat](evidence/android-tests.txt)
 - [TAP backend dan audit npm](evidence/backend-tests.txt)
@@ -87,15 +87,26 @@ Walkthrough layar light dan dark lulus. Preferensi mengikuti sistem diuji melalu
 
 Debug APK terpasang dan telah menjalani regresi di Pixel 7. APK release berhasil dibuat tanpa tanda tangan dan belum dikonfigurasi untuk lingkungan produksi. Untuk demo, gunakan debug dengan backend lokal. [Bukti UI dan hasil tes](evidence/)
 
-## Putusan QA
+## Finalisasi setelah d085e76
 
-Alur aplikasi utama dapat didemonstrasikan pada APK debug, dengan alternatif pemindaian gambar yang menguji decoder sungguhan dan review URL pada Pixel 7. Tidak ada kegagalan kritis yang teramati dalam suite akhir dan audit terarah. Ada batas verifikasi yang mencegah klaim QA penuh.
+Build debug, release unsigned, dan instrumentasi berhasil. Unit Android 28 lulus, 0 gagal, 0 dilewati. Lint akhir 0 error dan 63 warning. Aturan backup API 26–30 dipaketkan pada kedua APK. Android 12+ tetap memakai aturan modern. Resource teks Dashboard, History, dan hasil online diperbaiki tanpa perubahan naskah antarmuka. [Tinjauan lint](evidence/lint-final-review.md) · [Build dan audit APK](evidence/final-build-and-apk.txt)
 
-- Decoding QR dari feed kamera live masih terblokir. CameraX membuka preview dan melepas perangkat. Dua percobaan menempatkan gambar QR di kamera virtual tidak membuat kode terbaca. Percobaan menyalakan salinan Pixel 7 dengan input gambar dihentikan emulator karena instance AVD lain masih aktif. Kamera fisik dan torch belum tersedia untuk tes ini.
-- Kondisi perangkat tanpa sensor kamera belum diuji langsung. Penolakan izin diuji dan memperlihatkan alternatif galeri. Review kode mengonfirmasi jalur Camera unavailable.
-- Jalur picker otomatis menggunakan callback terkontrol; decode gambar dan navigasi review dijalankan sungguhan di emulator. Sesi penuh TalkBack dan output suara masih tertunda. Sistem sempat mengaktifkan touch exploration, namun keterikatan layanan dan fokus sepanjang alur belum diverifikasi.
-- Pengujian perangkat API minimum, tablet fisik dan TLS yang sudah dideploy ke backend produksi belum dilakukan. Build release unsigned tetap artefak verifikasi lokal.
+Audit memeriksa pola credential, file sensitif, dan kecocokan persis dengan key aktif pada isi APK serta Git. Pemeriksaan tidak menemukan key atau credential yang cocok. Password publik untuk pengujian dan label seperti “Password Analyzer” adalah bagian dari kasus uji dan antarmuka. Audit ini mencakup signature yang diperiksa dan file yang dapat dibaca.
 
-Untuk melengkapi bukti kamera, buka QR Scanner di perangkat Android fisik, izinkan kamera, lalu arahkan ke kode QR contoh yang berisi https://example.org/. Rekam status berhasil, review yang tampil, dan tombol **Review in URL Scanner**. Untuk TalkBack, aktifkan pembaca layar dan rekam urutan fokus saat membuka QR Scanner, membaca status, serta kembali ke Dashboard. Gunakan rekaman pengujian asli dan data contoh saja.
+### Verifikasi perangkat
 
-Phase 6 masih memuat verifikasi perangkat yang tertunda. Phase 7 belum dimulai.
+- **Passed.** Penolakan izin kamera mempertahankan aksi Choose image. Pixel 7 QA dengan kamera depan dan belakang dimatikan menampilkan Camera unavailable, mempertahankan aksi Choose image, dan tidak membuka klien kamera ScamGuard. [Penolakan izin](evidence/qr-permission-denied.png) · [Kamera tidak tersedia](evidence/qr-no-camera.png)
+- **Passed untuk fokus Back.** TalkBack terikat, touch exploration aktif, dan bingkai fokus muncul pada tombol Back. Percobaan swipe, shortcut keyboard, dan eksplorasi sentuh belum memverifikasi urutan fokus penuh atau keluaran suara. Pengaturan accessibility emulator utama dipulihkan. [Fokus TalkBack](evidence/talkback-back-focus.png)
+- **Passed pada verifikasi sebelumnya.** Pengujian UI tema terang dan gelap, skala font QR 150%, label risiko tekstual, dan pemeriksaan kontras pasangan warna terpilih. Fallback decode QR dari gambar memakai callback picker terkontrol dan decoder sungguhan. [QR pada skala font 150%](evidence/qr-font-150.png)
+
+- **Passed untuk decoding.** Android Emulator memakai kamera belakang mode imagefile dengan [fixture QR](evidence/qr-camera-fixture.png) yang hanya memuat URL publik example.org. CameraX dan ML Kit menampilkan URL dari feed live, beserta aksi Review in URL Scanner. Putaran sebelumnya gagal mendeteksi fixture yang terpotong dan sempat terblokir oleh System UI emulator. [Hasil decode](evidence/qr-virtual-camera-decoded.png) · [Fixture lama di preview](evidence/qr-virtual-camera-cropped.png)
+- **Passed untuk perilaku torch pada kamera virtual tanpa flash.** Saat feed imagefile menampilkan preview aktif, aksi flashlight tidak ditampilkan. Profil front-only emulated mengiklankan flash, sehingga percobaan itu gagal memenuhi prasyarat skenario tanpa flash. [Preview kamera virtual](evidence/qr-virtual-camera-cropped.png)
+- **Unverified.** Kamera dan torch pada perangkat Android fisik, urutan fokus penuh dan audio TalkBack, pemulihan backup pada perangkat API 26–30, tablet fisik, dan TLS produksi. APK release tetap unsigned.
+
+- **Passed untuk pelepasan kamera dan navigasi hasil.** CameraService mencatat DISCONNECT dan daftar klien aktif kosong setelah decode. Review in URL Scanner membawa URL yang sama ke kolom input. Pengecekan pertama keliru memasukkan peristiwa historis sebagai klien aktif. Uji ulang membaca bagian klien aktif secara terpisah. [Pemeriksaan perangkat](evidence/final-device-checks.txt) · [Review URL](evidence/qr-virtual-camera-url-review.png)
+
+### Hasil regresi terarah dan keputusan
+
+Tiga tes UI untuk History serta tema terang dan gelap lulus. Tes hybrid pertama dilewati karena opt-in belum diberikan. Dua percobaan berikutnya gagal pada pemilihan root dialog persetujuan Espresso. Setelah matcher mengarah langsung ke dialog, tes hybrid dengan integrasi langsung RDAP dan Safe Browsing lulus. [Regresi akhir](evidence/final-targeted-tests.txt)
+
+**Phase 6 completed with documented limitations.** Pemeriksaan akhir tidak menemukan masalah aplikasi kritis atau credential yang cocok dengan pola audit. Cakupan fisik dan TalkBack penuh tetap terbuka sebagai keterbatasan verifikasi. APK debug siap untuk demo di emulator. Phase 7 siap dimulai setelah instruksi pengguna.

@@ -1,0 +1,30 @@
+Final build: assembleDebug, assembleRelease, assembleDebugAndroidTest, testDebugUnitTest, lintDebug
+BUILD SUCCESSFUL in 7m 56s
+Unit Android: 28 passed, 0 failed, 0 skipped. Lint: 0 errors, 63 warnings.
+
+Active backend key absent from reachable Git blobs and staged blobs.
+debug: 1049 entries checked. SHA-256: c244baf85bdd2059894b194c7688062dde766c4c49d14292024badf27ca1d456
+release: 1045 entries checked. SHA-256: 3f993a19ed615dff0b761d326efe1b96dded0c371073e741e0c6da3a5bb35d52
+backend/.env
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+        A: http://schemas.android.com/apk/res/android:allowBackup(0x01010280)=false
+        A: http://schemas.android.com/apk/res/android:fullBackupContent(0x010104eb)=@0x7f130001
+        A: http://schemas.android.com/apk/res/android:usesCleartextTraffic(0x010104ec)=false
+        A: http://schemas.android.com/apk/res/android:dataExtractionRules(0x0101063e)=@0x7f130000
+E: full-backup-content (line=1)
+    E: exclude (line=2)
+      A: domain="database" (Raw: "database")
+    E: exclude (line=3)
+      A: path="datastore/" (Raw: "datastore/")
+    E: cloud-backup (line=2)
+          A: domain="database" (Raw: "database")
+          A: path="datastore/" (Raw: "datastore/")
+    E: device-transfer (line=6)
+          A: domain="database" (Raw: "database")
+          A: path="datastore/" (Raw: "datastore/")
+        A: http://schemas.android.com/apk/res/android:allowBackup(0x01010280)=false
+        A: http://schemas.android.com/apk/res/android:fullBackupContent(0x010104eb)=@0x7f130001
+        A: http://schemas.android.com/apk/res/android:usesCleartextTraffic(0x010104ec)=false
+        A: http://schemas.android.com/apk/res/android:dataExtractionRules(0x0101063e)=@0x7f130000
+
+Scope: active key comparison, credential signatures, sensitive paths, and compiled backup policy. The release APK is unsigned.

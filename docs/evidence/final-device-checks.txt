@@ -1,0 +1,13 @@
+Final device verification — Pixel 7 QA, Android API 37.2
+
+Active Camera Clients: []
+12-11 01:18:42 : DISCONNECT device 10 client for package com.scamguard.app (PID 2826)
+PASS: CameraX imagefile stream decoded the author-controlled example.org URL and released the active camera client.
+PASS: Review in URL Scanner forwarded the decoded URL.
+
+PASS: denied via Android permission dialog; choose image remains enabled.
+PASS: both cameras disabled; unavailable state, gallery fallback and no active camera client.
+
+Touch exploration: 1
+     Bound services:{Service[label=TalkBack, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE], capabilities=251, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}
+TalkBack visual focus observed on Back. Full focus order and audio remain unverified.

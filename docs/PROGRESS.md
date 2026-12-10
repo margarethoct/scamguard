@@ -80,7 +80,29 @@ Audit awal menemukan pencarian History memakai skor lokal saat layar menampilkan
 
 Regresi final build menghasilkan APK debug dan release unsigned. Suite Android mencatat 28 unit lulus dan 17 perangkat lulus dengan satu tes khusus offline dilewati pada putaran online. Tes tersebut lulus ketika backend dihentikan. Mode pesawat lulus 10/10 dan pengambilan bukti lulus 8/8. Backend 17/17 termasuk SIGTERM. Audit npm 0 kerentanan dan OSV tidak melaporkan advisori untuk 135 modul Maven runtime release.
 
-## Phase 6 — regresi lulus, verifikasi perangkat masih tertunda
+## Phase 6 — baseline QA pada d085e76
 Hasil tercatat di QA_REPORT.md, ACADEMIC_REQUIREMENTS.md dan docs/evidence/. Total 81 eksekusi tes lulus, 0 gagal, 1 dilewati pada putaran online dan diluluskan pada putaran offline. APK debug dapat dipasang pada Pixel 7, release unsigned dihasilkan untuk verifikasi. Cold start emulator 754–808 ms dan empat request hybrid loopback 267–501 ms. Audit arsip APK tidak menemukan key aktif. JDWP mencapai breakpoint LocalAnalysis.url. Preview dan pelepasan kamera terverifikasi. Decoding kamera langsung, torch fisik, perangkat tanpa kamera dan sesi penuh TalkBack masih tertunda. Build debug tersedia di android/app/build/outputs/apk/debug/app-debug.apk. Phase 7 belum dimulai.
 
 Perbaikan Android dan tes terkait dicatat pada `02cf984`. Tes penghentian backend dicatat pada `b8f8ac9`.
+
+Finalisasi meninjau 72 temuan lint. Aturan backup API 26–30 dan resource teks untuk Dashboard, History serta hasil online telah diperbarui. Build dan verifikasi perangkat sedang berjalan.
+
+Build debug, release unsigned, dan APK instrumentasi berhasil. Unit Android 28/28. Lint akhir mencatat 0 error dan 63 warning setelah perbaikan. Tinjauan kategori ada di docs/evidence/lint-final-review.md. Pengujian perangkat lanjutan masih berjalan.
+
+Pixel 7 QA dengan kedua kamera dinonaktifkan lulus: pilihan galeri tersedia dan CameraService tidak memiliki klien ScamGuard. Dialog penolakan izin kamera juga lulus. Fixture streaming pertama terpotong di preview; percobaan dengan fixture lebih kecil sedang berjalan.
+
+TalkBack terikat dan touch exploration aktif di Pixel 7. Fokus visual tombol Back sudah tertangkap. Verifikasi perpindahan fokus dan pengumuman audio masih terpisah.
+
+Regresi hybrid memperlihatkan masalah pemilihan root dialog di Espresso. Tes kini membatasi matcher tombol Check pada dialog persetujuan dan akan dijalankan ulang.
+
+Input QR sintetis dari kamera virtual berhasil didekode setelah fixture diperkecil dan emulator QA dijalankan terisolasi. Bukti memperlihatkan URL example.org dan aksi review. Pemeriksaan CameraService sedang diulang untuk memisahkan klien aktif dari riwayat CONNECT/DISCONNECT.
+
+Build APK instrumentasi berhasil setelah perbaikan matcher. Regresi hybrid live lulus 1/1 dengan Safe Browsing dan RDAP. Tes History, light dan dark sebelumnya lulus 3/3.
+
+CameraService mencatat DISCONNECT setelah decode dan daftar klien aktif kosong. Preview virtual tanpa flash tidak menampilkan aksi flashlight.
+
+## Phase 6 — completed with documented limitations
+
+Build debug, release unsigned, dan APK instrumentasi berhasil. Unit 28/28, tiga tes UI terarah lulus, dan regresi hybrid live lulus setelah perbaikan matcher dialog. Lint 0 error dan 63 warning dari 72 pada baseline. Audit ZIP dan Git tidak menemukan key aktif atau credential yang cocok. Frontend mencakup aturan backup untuk Android 8–11 dan resource label yang ditandai lint. Commit implementasi `0f76a2c` dan perbaikan tes `12cbc90`.
+
+Pixel 7 menyelesaikan decode dari kamera virtual, review URL, pengecekan klien kamera setelah decode, penolakan izin, dan fallback kamera atau torch yang tidak tersedia pada konfigurasi virtual yang diuji. TalkBack terverifikasi sampai fokus Back. Urutan fokus penuh dan audio, pengujian kamera serta torch fisik, dan verifikasi cadangan pada Android 8–11 masih terbuka. Laporan dan bukti ada di QA_REPORT.md, ACADEMIC_REQUIREMENTS.md, dan docs/evidence/. Phase 7 siap menjadi tahap berikutnya dan belum dimulai.

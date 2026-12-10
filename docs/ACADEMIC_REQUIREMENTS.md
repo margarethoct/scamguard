@@ -15,3 +15,7 @@ Proyek memakai Android native Kotlin/XML dengan backend Express. Pada demo, guna
 | IT Security case study | LocalAnalysis dan HybridRisk memakai indikator yang dapat dijelaskan. Backend memeriksa reputasi dengan prefix hash dan RDAP. Android memeriksa kebocoran dengan range API. Riwayat menyimpan ringkasan. | Perlihatkan indeks lokal dan gabungan dari URL contoh, jelaskan keterbatasan no-match, lalu tunjukkan bahwa Share preview tidak memuat URL atau token. |
 
 Rangkaian demo untuk acuan maksimal 15 menit dapat memakai tiga bagian. Gunakan 2 menit untuk tujuan dan arsitektur, 8 menit untuk URL/QR, riwayat, privasi dan Intents, lalu 5 menit untuk tes, debugging, keterbatasan dan penutup. [Laporan QA](QA_REPORT.md)
+
+Finalisasi Phase 6 memperluas perlindungan backup hingga Android 8–11. Untuk studi keamanan, tampilkan manifest APK dan pengecualian database serta DataStore pada [bukti build akhir](evidence/final-build-and-apk.txt). Untuk penilaian pengujian, gunakan [tinjauan lint](evidence/lint-final-review.md) dan status emulator pada [laporan QA](QA_REPORT.md).
+
+Pemeriksaan UI tambahan mencakup status tanpa kamera, penolakan izin, dan fokus TalkBack pada kontrol Back di QR Scanner. Untuk demo QR yang konsisten, siapkan gambar yang mengodekan https://example.org/ dan gunakan Choose image. Cakupan lengkap beserta kasus yang belum terverifikasi tercantum pada [laporan QA](QA_REPORT.md).

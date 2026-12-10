@@ -1,0 +1,9 @@
+Finalization after d085e76 — Pixel 7 emulator
+
+PASS  Android JVM unit tests: 28 / 28.
+PASS  Espresso: historySearchFiltersSortsAndRequiresConfirmationBeforeClearing.
+PASS  Espresso: lightModeWalkthrough.
+PASS  Espresso: darkModeWalkthrough.
+SKIP  Hybrid test initially omitted the verifyOnline opt-in.
+FAIL  Two targeted hybrid attempts with opt-in timed out selecting the consent button via the base activity root.
+PASS  After targeting the consent dialog explicitly, the test APK built and the hybrid test passed with verifyOnline and verifySafeBrowsing both enabled. It verified RDAP, Safe Browsing NO_MATCH, Room COMPLETE and a 0/100 Low combined risk for example.org.
