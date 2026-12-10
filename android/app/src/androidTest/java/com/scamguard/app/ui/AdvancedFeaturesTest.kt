@@ -85,6 +85,7 @@ class AdvancedFeaturesTest {
                 awaitText("https://example.org/qr")
                 scenario.recreate()
                 awaitText("https://example.org/qr")
+                QaEvidence.capture("image-based-qr")
                 onView(withText(R.string.review_url)).perform(scrollTo(), click())
                 onView(withId(R.id.entry)).check(matches(withText("https://example.org/qr")))
             }
