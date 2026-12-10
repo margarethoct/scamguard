@@ -13,7 +13,7 @@ const routes = new Map([
 ]);
 type RequestEvent = { event: "request"; route: string; status: number; durationMs: number };
 
-export function createApp(limit = 120, services: Services = {
+export function createApp(limit: number | null = 120, services: Services = {
   reputation: new SafeBrowsing(readSafeBrowsingKey()),
   rdap: new Rdap()
 }, report?: (event: RequestEvent) => void) {
@@ -33,7 +33,7 @@ export function createApp(limit = 120, services: Services = {
     res.set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'");
     next();
   });
-  app.use("/api/v1", rateLimit({
+  if (limit !== null) app.use("/api/v1", rateLimit({
     windowMs: 60_000, limit, standardHeaders: "draft-7", legacyHeaders: false,
     message: { error: "RATE_LIMITED" }
   }));

@@ -25,3 +25,8 @@ coverage/
 *.log
 *.iml
 captures/
+
+# Cloudflare local state
+.wrangler/
+.dev.vars
+.dev.vars.*

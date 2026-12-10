@@ -126,3 +126,9 @@ Suite penuh tidak diulang. APK instrumentasi dan tes bukti QR gambar lulus, tes 
 ## Phase 7 — finalisasi dokumentasi selesai
 
 README Inggris, dokumentasi teknis, panduan Indonesia, materi ujian, 19 tangkapan layar, diagram SVG/PNG dan handover tersedia. APK debug yang sudah terverifikasi dipakai kembali dengan hash yang sama. Paket lokal memiliki manifest per file. Kamera dan torch fisik, TalkBack menyeluruh, restore backup Android 8–11, serta TLS produksi tetap menjadi keterbatasan terdokumentasi. PPT dan video menunggu tahap berikutnya.
+
+## Phase 8 — persiapan deployment
+
+Dokumentasi resmi Workers Free telah diperiksa. Wrangler terpasang dan akun belum terautentikasi. Adapter backend mempertahankan route dan provider yang ada, dengan rate limiter edge serta kuota global melalui SQLite Durable Object. Pengujian lokal dan otorisasi Cloudflare masih berlangsung.
+
+Worker lolos dry run Wrangler, backend 17/17, dan runtime lokal memverifikasi health, RDAP, validasi, batas body, HTTP 429 serta kuota global. Deployment publik dan APK release menunggu otorisasi Cloudflare.

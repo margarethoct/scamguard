@@ -1,0 +1,17 @@
+{
+  "name": "scamguard",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "ratelimits": [
+    { "name": "CLIENT_LIMIT", "namespace_id": "8001", "simple": { "limit": 120, "period": 60 } },
+    { "name": "LOOKUP_LIMIT", "namespace_id": "8002", "simple": { "limit": 12, "period": 60 } }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "PROVIDER_QUOTA", "class_name": "ProviderQuota" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ProviderQuota"] }]
+}
