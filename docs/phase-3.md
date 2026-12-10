@@ -32,3 +32,5 @@ Pemindaian QR, Share Intent masuk, reputasi URL, RDAP dan Pwned Passwords tetap 
 Build APK debug dan APK instrumentasi berhasil. Lima belas unit test Android, delapan tes instrumentasi Pixel 7, dan empat tes backend lulus. Lint menghasilkan 0 error dan 59 peringatan, terutama resource, versi dependensi dan lokalisasi. Pemeriksaan index dan riwayat tidak menemukan file terlarang atau pola kredensial.
 
 Build pertama Room/KSP ditolak oleh pemeriksaan source set Kotlin pada AGP. Registrasi source set KSP diizinkan melalui properti Gradle tanpa upgrade AGP. Tes Room menggunakan penutupan eksplisit karena RoomDatabase tidak mendukung Closeable.use pada konfigurasi ini. Regresi UI menemukan tes validasi Domain Inspector memakai label tombol yang salah. Setelah memperbaiki ekspektasi, semua tes instrumentasi lulus.
+
+Enam tes UI diulang dalam mode pesawat. ADB mengonfirmasi tidak ada jaringan default aktif. Alur analisis pesan dan URL, password, riwayat, onboarding, edukasi, navigasi, serta preferensi lulus dalam kondisi tersebut. Koneksi emulator dipulihkan setelah tes.
