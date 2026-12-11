@@ -144,3 +144,16 @@ Pixel 7 menjalankan APK release bertanda tangan dengan backend lokal dihentikan.
 Worker Free aktif di `https://scamguard.scamguard-app.workers.dev/`. Tidak ada langganan berbayar yang dilaporkan sebelum deployment dan tidak ada aktivasi billing. Safe Browsing v5, RDAP, HTTPS dan kuota global terverifikasi langsung. Pixel 7 menjalankan release bertanda tangan saat backend lokal berhenti. Tiga tes online, satu tes offline, 28 unit Android dan 17 tes backend lulus. Local backend development dan emulator utama dipulihkan.
 
 Paket `outputs/ScamGuard-Distribution/` berisi APK, checksum, petunjuk pemasangan, panduan penggunaan, dan batasan. Kunci release terenkripsi tersimpan di luar repo dengan passphrase di macOS Keychain. Keterbatasan pengujian dan perbedaan antara limiter edge lokal dan kuota global yang diuji di cloud tercatat dalam laporan QA.
+
+## Pembaruan pasca-Phase 8 — Stage A
+UAT fisik dari pengguna menemukan pengecualian password di ScanRepository, level risiko tampil sebagai body text dan aturan pesan belum mencakup solicitasi investasi serta intimidasi langsung. Backend produksi dipertahankan. Studi kelayakan membandingkan model pretrained yang lebih besar dan classifier lokal linear ringkas yang dapat dilatih dengan fixture sintetis tanpa data pribadi.
+
+Stage B — ringkasan password ditambahkan melalui migrasi Room 2→3, status breach memperbarui baris yang sama, dan hasil memakai heading 28 sp tebal serta warna tema. Tes build menunggu Stage C.
+
+Stage C — normalisasi dan aturan bilingual kontekstual serta classifier logistik lokal ditambahkan. Model dan data sintetis dibuat di workspace tanpa data pribadi atau dependensi runtime. Integrasi berjalan di Dispatchers.Default. Evaluasi akhir masih berlangsung.
+
+Stage D — 48 fixture held-out: F1 baseline 0,486, aturan baru 0,818, classifier tunggal 0,667 dan hybrid 0,920. Hybrid mengurangi false negatives dibanding aturan baru (6→1) dengan satu tambahan false positive (2→3). Model dipertahankan dengan gate kontekstual dan fallback. Evaluasi sintetis tidak mengukur performa populasi nyata.
+
+Stage E — build release dan APK instrumentasi berhasil, dengan 33 unit test lulus. APK 0.2.0 memakai sertifikat release 0.1.0. Pixel 7 mengonfirmasi update tanpa uninstall, riwayat URL versi sebelumnya, tema gelap, dan preferensi riwayat. Regresi perangkat dan bukti layar sedang diselesaikan.
+
+Stage E — selesai. Enam tes offline, tiga tes online, dan pengujian profil tambahan lulus pada Pixel 7. Scan History menampilkan ringkasan password generik dari alur aplikasi. Enam tangkapan layar, model card, dan bukti audit tersedia. Distribusi 0.2.0 menyertakan APK bertanda tangan dan checksum. APK 0.1.0 tetap tersedia. Ponsel fisik dan runtime Android 8 belum diuji untuk pembaruan ini.

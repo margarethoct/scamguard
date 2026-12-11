@@ -1,0 +1,6 @@
+<resources>
+    <color name="result_low">#86EFAC</color>
+    <color name="result_medium">#FDE68A</color>
+    <color name="result_high">#FCA5A5</color>
+    <color name="result_unknown">#CBD5E1</color>
+</resources>

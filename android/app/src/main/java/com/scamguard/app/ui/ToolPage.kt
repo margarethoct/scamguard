@@ -6,6 +6,8 @@ import android.text.InputFilter
 import android.text.InputType
 import android.view.WindowManager
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModel
 import com.google.android.material.textfield.TextInputLayout
@@ -68,6 +70,7 @@ class ToolPage : UiPage() {
             b.field.error = null
         }
         fun submit(breach: Boolean) {
+            if (!b.submit.isEnabled) return
             val input = b.entry.text?.toString().orEmpty()
             val error = tool.validationError(input)
             if (error != null) {
@@ -75,17 +78,23 @@ class ToolPage : UiPage() {
                 b.entry.requestFocus()
                 return
             }
-            val assessment = model.analyze(ScanType.valueOf(tool.name), input) ?: return
-            if (tool == Tool.MESSAGE) session.links = LocalAnalysis.links(input)
-            androidx.core.view.WindowInsetsControllerCompat(requireActivity().window, b.entry)
-                .hide(androidx.core.view.WindowInsetsCompat.Type.ime())
             b.submit.isEnabled = false
-            val row = model.save(assessment)
-            if (tool == Tool.URL || tool == Tool.DOMAIN) {
-                session.online = OnlineInput(input.trim().substringBefore('#'), tool == Tool.DOMAIN, row)
+            viewLifecycleOwner.lifecycleScope.launch {
+                val assessment = model.analyze(ScanType.valueOf(tool.name), input)
+                if (assessment == null || !viewLifecycleOwner.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+                    b.submit.isEnabled = true
+                    return@launch
+                }
+                if (tool == Tool.MESSAGE) session.links = LocalAnalysis.links(input)
+                androidx.core.view.WindowInsetsControllerCompat(requireActivity().window, b.entry)
+                    .hide(androidx.core.view.WindowInsetsCompat.Type.ime())
+                val row = model.save(assessment)
+                if (tool == Tool.URL || tool == Tool.DOMAIN) {
+                    session.online = OnlineInput(input.trim().substringBefore('#'), tool == Tool.DOMAIN, row)
+                }
+                if (breach) session.breach = BreachInput(BreachQuery.forPassword(input), row)
+                (requireActivity() as DetailActivity).push(LocalResultPage.new(assessment))
             }
-            if (breach) session.breach = BreachQuery.forPassword(input)
-            (requireActivity() as DetailActivity).push(LocalResultPage.new(assessment))
         }
         b.submit.setOnClickListener { submit(false) }
         b.submit.setText(if (tool == Tool.DOMAIN) R.string.review_avail else R.string.analyze_local)

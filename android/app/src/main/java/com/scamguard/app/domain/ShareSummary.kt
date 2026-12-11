@@ -19,10 +19,12 @@ data class ShareSummary(
         appendLine("ScamGuard · $tool")
         if (type == ScanType.PASSWORD) {
             appendLine("Estimated strength: ${100 - score}/100")
-            appendLine("Breach check not performed.")
         } else if (type != ScanType.DOMAIN) {
             appendLine("Risk level: ${risk.label}")
-            appendLine("Risk index: $score/100")
+            if (risk != Risk.UNKNOWN) appendLine("Risk index: $score/100")
+            if (type == ScanType.MESSAGE && Signal.INTIMIDATION in indicators) {
+                appendLine("Safety warning: Potential violence or intimidation.")
+            }
             if (type == ScanType.URL) {
                 appendLine("Google Safe Browsing: " + (reputation?.replace('_', ' ') ?: "Check not performed"))
                 if (threats.isNotEmpty()) {
@@ -36,7 +38,7 @@ data class ShareSummary(
         if (indicators.isEmpty()) appendLine("• No configured indicators matched.")
         indicators.forEach { appendLine("• ${it.explanation}") }
         appendLine("Recommendation: ${recommendation(type)}")
-        append("Local assessment based on configured rules.")
+        append("On-device assessment. Verify important requests independently.")
     }
 
     companion object {

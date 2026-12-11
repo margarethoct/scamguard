@@ -11,6 +11,8 @@ import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
+class BreachInput(val query: BreachQuery, val row: Deferred<Long?>)
+
 class OnlineInput(val value: String, val domain: Boolean, val row: Deferred<Long?>)
 
 sealed interface CheckState {
@@ -39,11 +41,13 @@ class ExternalCheckModel : ViewModel() {
         }
     }
 
-    fun runBreach(query: BreachQuery) {
+    fun runBreach(input: BreachInput, save: suspend (Long, BreachResult) -> Unit) {
         if (state.value != CheckState.Idle) return
         state.value = CheckState.Loading
         viewModelScope.launch {
-            state.value = CheckState.Password(BreachRepository().check(query))
+            val result = BreachRepository().check(input.query)
+            input.row.await()?.let { save(it, result) }
+            state.value = CheckState.Password(result)
         }
     }
 }

@@ -57,7 +57,7 @@
     <string name="system_sub">Match your device</string>
     <string name="privacy">Privacy</string>
     <string name="history_pref">Save scan history</string>
-    <string name="history_pref_sub">Save URL and message assessment summaries on this device.</string>
+    <string name="history_pref_sub">Save assessment summaries on this device.</string>
     <string name="service_section">Service</string>
     <string name="about">About &amp; privacy</string>
     <string name="about_sub">Version, data use and limitations</string>

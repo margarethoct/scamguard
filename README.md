@@ -12,7 +12,7 @@ ScamGuard supports digital security risk assessment. It cannot guarantee safety.
 
 - **Dashboard and education** with saved scan activity and practical security guidance.
 - **URL Scanner** with local signals and optional Safe Browsing v5 and RDAP checks.
-- **Message Analyzer** with English and Indonesian patterns and links the user can review individually.
+- **Message Analyzer** with bilingual contextual rules, a bundled on-device classifier, separate intimidation alerts, and links the user can review individually.
 - **QR Scanner** with CameraX preview and image selection. ML Kit decodes on the device and presents the text for review.
 - **Password Analyzer** with a local assessment, a 24-character generator, and an optional Pwned Passwords lookup.
 - **Domain Inspector** with optional RDAP registration lookup, including explicit unavailable states.
@@ -60,10 +60,12 @@ Open `android/` in Android Studio, sync Gradle, select Pixel 7, and run the debu
 
 The final QA baseline includes 28 Android JVM cases, 18 Android device cases, and 17 backend cases. Targeted reruns verified the updated consent dialog and live hybrid flow. The final lint result was 0 errors and 63 reviewed warnings. [QA report](docs/QA_REPORT.md) · [Evidence](docs/evidence/README.md)
 
-Passwords are processed locally and excluded from History. An explicit Pwned Passwords check sends a five-character SHA-1 prefix. An optional online URL check sends the URL, including any query, to the backend. Avoid private links. Provider requests use HTTPS, and the backend keeps the Google key server-side. [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY_POLICY.md)
+Passwords are processed locally. When History is enabled, only a generic strength and breach summary can be saved. An explicit Pwned Passwords check sends a five-character SHA-1 prefix. An optional online URL check sends the URL, including any query, to the backend. Avoid private links. Provider requests use HTTPS, and the backend keeps the Google key server-side. [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY_POLICY.md)
 
 Live camera QR was verified with a Pixel 7 virtual camera. Physical camera and torch, full TalkBack focus order and audio, backup restore on Android 8–11, and production TLS deployment remain unverified. Provider availability, quota, and data coverage can affect online results.
 
 ## Academic project
 
 Built for **Pemrograman Berbasis Perangkat Bergerak**. See the [academic mapping](docs/ACADEMIC_REQUIREMENTS.md), [presentation materials](docs/PRESENTATION_MATERIALS.md), [demo guide](docs/DEMO_GUIDE.md), [project handover](docs/PROJECT_HANDOVER.md), and [final deliverables](docs/DELIVERABLES.md).
+
+[On-device model and evaluation](docs/AI_MESSAGE_ANALYZER.md)

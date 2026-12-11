@@ -37,7 +37,7 @@ class OnlinePhaseTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val context = instrumentation.targetContext
 
-    @Test fun migrationPreservesExistingRowAndNewProviderFields() = runBlocking {
+    @Test fun migrationPreservesExistingRowAndSummaryDefaults() = runBlocking {
         val name = "migration-${UUID.randomUUID()}.db"
         try {
             context.openOrCreateDatabase(name, 0, null).use { prior: SQLiteDatabase ->
@@ -48,7 +48,7 @@ class OnlinePhaseTest {
                 prior.version = 1
             }
             val database = Room.databaseBuilder(context, ScanDatabase::class.java, name)
-                .addMigrations(ScanDatabase.MIGRATION_1_2).build()
+                .addMigrations(ScanDatabase.MIGRATION_1_2, ScanDatabase.MIGRATION_2_3).build()
             try {
                 val saved = database.scans().get(1)!!
                 assertEquals(15, saved.score)
@@ -56,6 +56,9 @@ class OnlinePhaseTest {
                 assertTrue(saved.starred)
                 assertEquals("NOT_PERFORMED", saved.reputation)
                 assertNull(saved.combined)
+                assertEquals("NOT_PERFORMED", saved.breachStatus)
+                assertNull(saved.breachCount)
+                assertEquals("LEGACY", saved.messageMethod)
             } finally {
                 database.close()
             }

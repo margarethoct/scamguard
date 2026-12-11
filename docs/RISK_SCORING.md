@@ -34,3 +34,7 @@ Password rules add 35 for fewer than 15 Unicode code points, 65 for a common-pas
 Coverage is COMPLETE when a usable reputation response and RDAP AVAILABLE are both present. Either usable source alone gives PARTIAL. With neither, coverage is LOCAL_ONLY. RDAP age and registration fields are context and add no points. Example `https://example.org/` scored 0 locally and remained 0 Low when live Google returned NO_MATCH. A hypothetical reputation match with local 30 gives 95 High.
 
 Legitimate brands, translated terms and URL structures can trigger false positives. Novel requests, shortened destinations, unlisted phishing URLs and unsupported language can produce false negatives. Verify important requests independently, even with a low index.
+
+## Message analysis 0.2.0
+
+The contextual rules add investment solicitation (20), exceptional returns (40), conditional payment (30), relationship-linked payment (35), and blackmail (40). A job fee label and intimidation count as contextual indicators with zero additional fraud points. Negated or educational clauses are excluded where recognized. The classifier can add one 25-point solicitation indicator when there is a relevant cue and the rule score is below 25. URL, password and hybrid URL score thresholds are unchanged. Inconclusive and safety-only results omit the fraud index. A threat is handled as a safety concern regardless of fraud score. [Full model and evaluation](AI_MESSAGE_ANALYZER.md)

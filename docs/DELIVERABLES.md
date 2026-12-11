@@ -16,3 +16,7 @@ The APK is signed with the Android debug certificate. The emulator debug base UR
 ## Phase 8 distribution
 
 `outputs/ScamGuard-Distribution/` contains the signed cloud release APK, SHA-256 and Indonesian user documentation. The Phase 7 folder remains the local development and academic handover archive. [Installation](INSTALLATION.md)
+
+## Release 0.2.0
+
+`outputs/ScamGuard-0.2.0-Distribution/` contains the 0.2.0 signed APK, checksum, Indonesian update instructions and a release summary. The earlier signed APK remains in `outputs/ScamGuard-Distribution/`. Both APKs use the same signing certificate. See [verification](QA_REPORT.md#release-020--pembaruan-uat).

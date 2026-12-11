@@ -23,3 +23,5 @@ Jika waktu cukup, gunakan **Look up domain** untuk menunjukkan RDAP sendiri atau
 ## Opsi demo release
 
 APK release dapat dipasang pada perangkat atau emulator terpisah dan langsung memakai Worker melalui HTTPS. Untuk alur hazard rendah gunakan `https://example.com/`. Backend lokal hanya diperlukan untuk langkah yang memakai APK debug. Bila registry atau reputasi tidak tersedia, tampilkan analisis lokal dan status provider dari aplikasi.
+
+Untuk tampilan terbaru, masukkan `Depo skrg dijamin cuan` dan jelaskan kategori investasi. Ulangi dengan pesan normal atau latihan keamanan untuk menunjukkan Inconclusive. Gunakan screenshot yang tersedia untuk peringatan ancaman atau detail password. [Evaluasi](AI_MESSAGE_ANALYZER.md)

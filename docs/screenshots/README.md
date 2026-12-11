@@ -24,3 +24,14 @@ These are actual Pixel 7 emulator captures. The final screenshot set reuses veri
 | Android Share Intent | [Review shared text](phase-7/android-share-intent.png) |
 
 The image-based QR screenshot was taken in Espresso after the real decoder consumed a synthetic image. Espresso supplied the picker result. For safe reproduction, use the [QR fixture](../evidence/qr-camera-fixture.png) containing an example.org address. Phase 6 hybrid and theme evidence comes from the same app source used in the final debug APK.
+
+## Release 0.2.0
+
+Signed release on Pixel 7 with synthetic inputs. The two inconclusive screens use identical text. Password History uses a generic title and strength score. The saved-detail picture uses a controlled breach count from the test.
+
+| Screen | Capture |
+| --- | --- |
+| Inconclusive message result | [Light](v0.2.0/inconclusive-light.png) · [Dark](v0.2.0/inconclusive-dark.png) |
+| Investment solicitation | [High Risk](v0.2.0/investment.png) |
+| Direct threat | [Potential Safety Threat](v0.2.0/safety-threat.png) |
+| Password summary | [History](v0.2.0/password-history.png) · [Saved detail](v0.2.0/password-history-detail.png) |

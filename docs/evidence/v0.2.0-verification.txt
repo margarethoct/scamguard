@@ -1,0 +1,44 @@
+ScamGuard 0.2.0 / 11 December 2026
+Source baseline 5f25d83. Device evidence uses an isolated ARM64 Pixel 7 emulator, API 37.
+
+Gradle assembleRelease, assembleReleaseAndroidTest and testReleaseUnitTest = passed
+Release JUnit = 33 passed, 0 failed
+Offline AndroidX = 6 passed, 0 failed. The default network was absent before and after.
+Offline cases = packaged model and repeated inference, theme and accessible risk headings,
+password summary details, history privacy, Room migration, offline URL behavior.
+Online AndroidX = 3 passed, 0 failed
+Online cases = release HTTPS health, live RDAP and Safe Browsing v5, direct Pwned Passwords.
+Production HTTPS health = ok. Safe Browsing and RDAP reported CONFIGURED.
+
+Upgrade = installed 0.1.0, saved a public example URL assessment, enabled history and chose
+Dark mode. Installed 0.2.0 with adb install -r. Reopened the same scan and verified both
+preferences. No app uninstall or clear-data between releases.
+Password flow = created a new scan and observed a generic Password Analysis entry.
+Screenshot detail = actual saved-password UI with breach count injected by the test.
+Screenshot rerun = first capture failed with the test app context. The target context
+produced the final captures and the six offline tests then passed.
+Startup recovery = emulator System UI showed an ANR on first boot. Dismissing the
+dialog restored the display for the release checks.
+
+Device analysis benchmark = 240 iterations after 60 warmups, includes one 8,000-character
+input among four. Model load 1.04 ms. Hybrid p50 0.183 ms and p95 26.8 ms.
+Separate profiling pass = 1 passed. Load 1.41 ms; p50 0.145 ms and p95 19.2 ms.
+Workload CPU 1,394 ms at process level. PSS 32,234 to 35,269 KiB in the test process.
+Cold start = 419 ms. Whole-app PSS 42,001 KiB after cold start and 57,414 KiB after
+a password and history flow. PSS totals do not isolate the model.
+
+Release package com.scamguard.app. Minimum API 26. ABI arm64-v8a, armeabi-v7a, x86, x86_64.
+Previous version 0.1.0 (1) = 29,834,182 bytes. Current 0.2.0 (2) = 29,854,742 bytes.
+Release size increase = 20,560 bytes (+0.069%). Model asset = 7,066 bytes.
+Both APKs verified v2/v3 with the same signer. The model asset matches source, and
+the APK contains the existing Cloudflare origin.
+Signed APK SHA-256 = 0af2ed8a081c973f86d52f42831bafc143926d83b2c2ac6ae7e7e0841462b624
+Audit = 1,049 APK ZIP entries and Git history/index checked for the configured Google
+key, common credential patterns and prohibited paths. No matches.
+
+Unverified = installation and sustained performance on physical Android 8 hardware,
+full TalkBack and performance under sustained real memory pressure.
+
+Background process reclaim = passed. The emulator process was stopped after the app moved
+to the background. Relaunch by Activity Intent reopened the saved password summary.
+The UI_HIDDEN trim callback command was unsupported on this emulator.

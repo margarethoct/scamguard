@@ -11,7 +11,6 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.scamguard.app.BuildConfig
-import com.scamguard.app.data.BreachQuery
 import com.scamguard.app.data.ExternalResult
 import com.scamguard.app.domain.HybridRisk
 import com.scamguard.app.databinding.BodyTextBinding
@@ -30,6 +29,8 @@ import com.scamguard.app.R
 import com.scamguard.app.data.ScanRecord
 import com.scamguard.app.domain.Assessment
 import com.scamguard.app.domain.Risk
+import com.scamguard.app.domain.MessageCategory
+import com.scamguard.app.domain.MessageMethod
 import com.scamguard.app.domain.ScanType
 import com.scamguard.app.domain.Signal
 import kotlinx.coroutines.CancellationException
@@ -40,7 +41,7 @@ class ScanSession : ViewModel() {
     var nextInput: String? = null
     var incoming: IncomingText? = null
     var online: OnlineInput? = null
-    var breach: BreachQuery? = null
+    var breach: BreachInput? = null
 }
 
 class LocalResultPage : UiPage() {
@@ -56,7 +57,7 @@ class LocalResultPage : UiPage() {
     override fun render() {
         session.online?.let { remote.input = it }
         session.online = null
-        session.breach?.let(remote::runBreach)
+        session.breach?.let { remote.runBreach(it, model::saveBreach) }
         session.breach = null
         heading(R.string.result)
         if (requireArguments().containsKey("record")) {
@@ -80,7 +81,7 @@ class LocalResultPage : UiPage() {
             val signals = args.getStringArrayList("signals").orEmpty().mapNotNull { name ->
                 Signal.entries.find { it.name == name }
             }
-            display(Assessment(type, signals))
+            display(Assessment(type, signals, readMethod(args.getString("messageMethod"))))
         }
     }
 
@@ -89,26 +90,59 @@ class LocalResultPage : UiPage() {
         val score = record?.score ?: result.score
         val risk = record?.let { Risk.valueOf(it.risk) } ?: result.risk
         body(getString(R.string.result_for, getString(tool.title)))
-        if (record != null) body(record.displaySummary())
         if (result.type == ScanType.PASSWORD) {
-            val strength = when (risk) {
-                Risk.HIGH -> "Weak"
-                Risk.MEDIUM -> "Fair"
-                else -> "Strong"
-            }
-            body("Estimated strength: $strength · ${100 - score}/100")
+            statusHeading("Password strength: ${risk.passwordStrength()}", risk)
+            body("Estimated strength: ${100 - score}/100")
             body("This estimate is based on length, variety and predictable patterns.")
         } else if (result.type != ScanType.DOMAIN) {
+            val safetyOnly = result.type == ScanType.MESSAGE && result.score == 0 && Signal.INTIMIDATION in result.signals
+            val status = if (safetyOnly) {
+                statusHeading("Potential Safety Threat", Risk.HIGH)
+            } else statusHeading("${risk.label} Risk", risk)
+            if (result.type == ScanType.URL && record == null) {
+                viewLifecycleOwner.lifecycleScope.launch {
+                    viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                        remote.state.collect { state ->
+                            val checked = (state as? CheckState.UrlOrDomain)?.result as? ExternalResult.Checked
+                            val level = checked?.data?.let {
+                                HybridRisk.evaluate(score, it.reputation?.status, it.rdap?.status).risk
+                            } ?: risk
+                            setStatus(status, "${level.label} Risk", level)
+                        }
+                    }
+                }
+            }
             if (result.type == ScanType.URL) body("Local risk index · $score/100 · ${result.risk.label} risk")
-            else body("${risk.label} risk · $score/100")
-            body("This score is a local indicator index. It does not estimate the probability of phishing.")
+            else if (risk != Risk.UNKNOWN) body("Local risk index · $score/100")
+            if (risk != Risk.UNKNOWN || result.type == ScanType.URL) {
+                body("This score is a local indicator index. It does not estimate the probability of phishing.")
+            }
             if (result.type == ScanType.URL) {
                 val transport = if (Signal.HTTP in result.signals) "HTTP" else "HTTPS"
                 body("$transport · Local transport assessment")
             }
         }
-        if (result.type != ScanType.DOMAIN && result.signals.isEmpty()) body("No configured warning indicators matched.")
-        else result.signals.forEach { body("+${it.points} · ${it.explanation}") }
+        if (record != null) body(record.displaySummary())
+        if (result.type != ScanType.DOMAIN && result.signals.isEmpty() && (record == null || result.type != ScanType.PASSWORD)) body("No configured warning indicators matched.")
+        else result.signals.forEach { signal ->
+            body(if (signal.points == 0) signal.explanation else "+${signal.points} · ${signal.explanation}")
+        }
+        if (result.type == ScanType.MESSAGE) {
+            section(R.string.detected_message_categories)
+            MessageCategory.from(result.signals).forEach { category ->
+                body(category.label)
+                body(category.advice)
+            }
+            val method = when (result.messageMethod) {
+                MessageMethod.HYBRID -> "On-device classifier and contextual rules"
+                MessageMethod.RULES -> "On-device contextual rules"
+                MessageMethod.LEGACY -> "Saved local analysis"
+            }
+            body("Analysis: $method. Subtle or unfamiliar patterns can be missed. Message analysis does not contact an external service.")
+            if (Signal.INTIMIDATION in result.signals && result.score == 0) {
+                body("Fraud assessment is inconclusive. The safety warning is separate.")
+            }
+        }
 
         body(ShareSummary.recommendation(result.type))
         if (result.type in setOf(ScanType.URL, ScanType.DOMAIN, ScanType.PASSWORD)) showExternal(result, record)
@@ -164,6 +198,28 @@ class LocalResultPage : UiPage() {
         }
     }
 
+    private fun setStatus(view: android.widget.TextView, label: String, risk: Risk) {
+        view.text = label
+        val color = when (risk) {
+            Risk.LOW -> R.color.result_low
+            Risk.MEDIUM -> R.color.result_medium
+            Risk.HIGH -> R.color.result_high
+            Risk.UNKNOWN -> R.color.result_unknown
+        }
+        view.setTextColor(ContextCompat.getColor(requireContext(), color))
+    }
+
+    private fun statusHeading(label: String, risk: Risk): android.widget.TextView {
+        val view = BodyTextBinding.inflate(layoutInflater, column, false).root
+        view.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 28f)
+        view.setTypeface(view.typeface, android.graphics.Typeface.BOLD)
+        androidx.core.view.ViewCompat.setAccessibilityHeading(view, true)
+        view.accessibilityLiveRegion = android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE
+        setStatus(view, label, risk)
+        add(view, 12)
+        return view
+    }
+
     private fun showExternal(result: Assessment, record: ScanRecord?) {
         val panel = LinearLayout(requireContext()).apply { orientation = LinearLayout.VERTICAL }
         add(panel, 8)
@@ -186,6 +242,15 @@ class LocalResultPage : UiPage() {
             add(button, 4, panel)
         }
         if (record != null) {
+            if (result.type == ScanType.PASSWORD) {
+                line(when (record.breachStatus) {
+                    "FOUND" -> "Pwned Passwords · Breach detected (${record.breachCount ?: 0} occurrences)."
+                    "NOT_FOUND" -> "Pwned Passwords · Not found in known breaches."
+                    "UNAVAILABLE" -> "Pwned Passwords · Check unavailable."
+                    else -> "Pwned Passwords · Check not performed."
+                })
+                return
+            }
             if (result.type == ScanType.URL) {
                 line("Saved Google Safe Browsing result · " + statusLabel(record.reputation))
                 if (record.threats.isNotBlank()) line("Threat types: " + record.threats.replace(',', ' '))
@@ -246,12 +311,16 @@ class LocalResultPage : UiPage() {
             }.show()
     }
 
-    private fun ScanRecord.result() = Assessment(ScanType.valueOf(type), signals())
+    private fun readMethod(value: String?) =
+        MessageMethod.entries.firstOrNull { it.name == value } ?: MessageMethod.LEGACY
+
+    private fun ScanRecord.result() = Assessment(ScanType.valueOf(type), signals(), readMethod(messageMethod))
 
     companion object {
         fun new(result: Assessment) = LocalResultPage().apply {
             arguments = Bundle().apply {
                 putString("type", result.type.name)
+                putString("messageMethod", result.messageMethod.name)
                 putLong("time", System.currentTimeMillis())
                 putStringArrayList("signals", ArrayList(result.signals.map { it.name }))
             }

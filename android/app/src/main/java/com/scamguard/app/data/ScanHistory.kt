@@ -34,7 +34,10 @@ data class ScanRecord(
     @ColumnInfo(defaultValue = "'NOT_PERFORMED'") val rdap: String = "NOT_PERFORMED",
     @ColumnInfo(defaultValue = "'LOCAL_ONLY'") val completeness: String = "LOCAL_ONLY",
     @ColumnInfo(defaultValue = "''") val threats: String = "",
-    val combined: Int? = null
+    val combined: Int? = null,
+    @ColumnInfo(defaultValue = "'NOT_PERFORMED'") val breachStatus: String = "NOT_PERFORMED",
+    val breachCount: Long? = null,
+    @ColumnInfo(defaultValue = "'LEGACY'") val messageMethod: String = "LEGACY"
 ) {
     fun signals() = indicators.split(',').mapNotNull { name -> Signal.entries.find { it.name == name } }
 }
@@ -51,16 +54,25 @@ interface ScanDao {
     @Query("UPDATE scans SET risk = :risk, reputation = :reputation, rdap = :rdap, completeness = :completeness, threats = :threats, combined = :combined WHERE id = :id")
     suspend fun updateExternal(id: Long, risk: String, reputation: String, rdap: String,
         completeness: String, threats: String, combined: Int?)
+    @Query("UPDATE scans SET breachStatus = :status, breachCount = :count WHERE id = :id AND type = 'PASSWORD'")
+    suspend fun updateBreach(id: Long, status: String, count: Long?)
     @Query("DELETE FROM scans WHERE id = :id")
     suspend fun delete(id: Long)
     @Query("DELETE FROM scans")
     suspend fun clear()
 }
 
-@Database(entities = [ScanRecord::class], version = 2, exportSchema = true)
+@Database(entities = [ScanRecord::class], version = 3, exportSchema = true)
 abstract class ScanDatabase : RoomDatabase() {
     abstract fun scans(): ScanDao
     companion object {
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE scans ADD COLUMN breachStatus TEXT NOT NULL DEFAULT 'NOT_PERFORMED'")
+                db.execSQL("ALTER TABLE scans ADD COLUMN breachCount INTEGER")
+                db.execSQL("ALTER TABLE scans ADD COLUMN messageMethod TEXT NOT NULL DEFAULT 'LEGACY'")
+            }
+        }
         val MIGRATION_1_2 = object : Migration(1, 2) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE scans ADD COLUMN reputation TEXT NOT NULL DEFAULT 'NOT_PERFORMED'")
@@ -77,10 +89,21 @@ class ScanRepository(private val dao: ScanDao, private val preferences: Preferen
     private val writes = Mutex()
     val records = dao.observe()
     suspend fun save(result: Assessment): Long? = writes.withLock {
-        if (!preferences.values.first().history || result.type == ScanType.PASSWORD) return@withLock null
+        if (!preferences.values.first().history) return@withLock null
         dao.insert(ScanRecord(createdAt = System.currentTimeMillis(), type = result.type.name,
-            risk = result.risk.name, score = result.score, indicators = result.signals.joinToString(",") { it.name }))
+            risk = result.risk.name, score = result.score, indicators = if (result.type == ScanType.PASSWORD) "" else result.signals.joinToString(",") { it.name },
+            messageMethod = result.messageMethod.name))
     }
+    suspend fun updateBreach(id: Long, result: BreachResult) = writes.withLock {
+        if (!preferences.values.first().history) return@withLock
+        val status = when (result) {
+            is BreachResult.Found -> "FOUND"
+            BreachResult.NotFound -> "NOT_FOUND"
+            BreachResult.Unavailable -> "UNAVAILABLE"
+        }
+        dao.updateBreach(id, status, (result as? BreachResult.Found)?.count)
+    }
+
     suspend fun updateExternal(id: Long, result: ExternalResult) = writes.withLock {
         if (!preferences.values.first().history) return@withLock
         val record = dao.get(id) ?: return@withLock
@@ -107,7 +130,7 @@ class ScanRepository(private val dao: ScanDao, private val preferences: Preferen
         fun from(context: Context): ScanRepository = instance ?: synchronized(this) {
             val app = context.applicationContext
             instance ?: ScanRepository(
-                Room.databaseBuilder(app, ScanDatabase::class.java, "scan-history.db").addMigrations(ScanDatabase.MIGRATION_1_2).build().scans(),
+                Room.databaseBuilder(app, ScanDatabase::class.java, "scan-history.db").addMigrations(ScanDatabase.MIGRATION_1_2, ScanDatabase.MIGRATION_2_3).build().scans(),
                 PreferenceRepository(app)
             ).also { instance = it }
         }

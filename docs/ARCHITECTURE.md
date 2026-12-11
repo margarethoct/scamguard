@@ -38,3 +38,7 @@ When the backend, provider or internet connection is unavailable, the local asse
 ## Distribution deployment
 
 A signed release uses the Cloudflare public HTTPS route. A Wrangler adapter passes requests into the existing Express app. Workers edge bindings apply per-client limits before Express, and a SQLite Durable Object enforces a shared provider budget across locations. Workerd-compatible protobuf wire decoding avoids runtime evaluation. The debug app continues to use local Express and the original DNS-pinned transport. [Cloud deployment](DEPLOYMENT.md)
+
+## On-device classifier update
+
+Message analysis runs on Dispatchers.Default through `ScanModel` using `MessageAnalysis`, contextual rules, and the lazily loaded `MessageClassifier`. The classifier uses packaged integer weights. It opens no network connection. Room 2→3 adds fields for password breach status/count and the message analysis method. Password rows contain no original password, derived hash material or password indicators. [Model and evaluation](AI_MESSAGE_ANALYZER.md)

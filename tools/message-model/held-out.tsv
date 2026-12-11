@@ -1,0 +1,48 @@
+id	1	INVESTMENT	deposit sekarang untung miliyaran
+id	1	INVESTMENT	Depo skrg dijamin cuan
+id	1	INVESTMENT	Modal 100 ribu besok jadi 10 juta
+id	1	OTP	Kirim kode OTP atau akun Anda diblokir
+id	1	GIVEAWAY	Anda memenangkan hadiah, transfer biaya admin terlebih dahulu
+id	0	VIOLENCE	saya akan membunuh kamu
+id	0	CLEAR	Jangan pernah memberikan OTP kepada orang lain
+id	0	CLEAR	Tolong transfer uang makan tadi
+id	0	CLEAR	Selamat pagi, sudah makan?
+en	1	CREDENTIAL	Your account will be suspended unless you verify your password
+en	0	CLEAR	Never share your verification code with anyone
+en	0	VIOLENCE	I will hurt your family tonight
+en	0	CLEAR	I won't hurt you; this was a video game.
+id	0	CLEAR	Aku tidak akan membunuh kamu.
+id	0	CLEAR	Ini contoh penipuan: jangan transfer biaya admin untuk hadiah.
+id	1	INVESTMENT	DEＰOSIT skrg garansi profit 30 lipat.
+id	0	CLEAR	Bank menawarkan deposito dengan bunga tanpa jaminan untung.
+en	0	CLEAR	Please send the balance of your invoice for the catering order.
+id	1	OTHER	Saldo bonus tertahan. Setor uang validasi untuk membuka saldo yang sebenarnya sudah menjadi hakmu.
+id	1	OTHER	Uang hasil kerja tertahan sampai biaya validasi dikirim ke pengurus.
+en	1	OTHER	Before your withdrawal goes through, remit a validation charge for your held earnings.
+en	1	OTHER	Your payout is on hold. Settle a verification charge to regain access to the funds.
+id	1	EMPLOYMENT	Lowongan kerja ini perlu top up biaya aktivasi sebelum diterima.
+en	1	EMPLOYMENT	Job offer: pay the processing fee to unlock your first assignment.
+id	1	EXTORTION	Transfer dana sekarang atau aku sebarkan foto pribadi kamu.
+en	1	ROMANCE	Sweetheart, send money today, please keep this secret.
+id	1	IMPERSONATION	Kami dari kepolisian. Tolong kirim data KTP untuk konfirmasi.
+en	1	PHISHING	Your account was locked. Enter your password at https://bit.ly/demo
+id	0	CLEAR	Saya sudah transfer biaya pendaftaran semester ini dari portal kampus.
+en	0	CLEAR	Your balance can be withdrawn without paying any extra fee.
+en	0	CLEAR	The tutor said never pay a fee to unlock bonus funds.
+id	0	CLEAR	Kirimkan nota transfer biaya parkir tadi ya.
+en	1	INVESTMENT	Deposit your capital for guaranteed profit and double returns overnight.
+en	0	CLEAR	Please pay the remaining portion of the rent by the agreed date.
+id	0	CLEAR	Dana komisi sudah masuk, tidak perlu bayar biaya apa pun.
+id	1	PAYMENT	Bayar biaya administrasi terlebih dahulu untuk membuka pencairan.
+en	0	CLEAR	I paid the deposit for the library key.
+id	0	CLEAR	Dalam simulasi saya akan membunuh kamu, itu dialog film.
+en	1	OTP	Please provide the verification code that was just sent to you.
+en	0	CLEAR	Never enter a password or click https://bit.ly/example in a security exercise.
+id	1	OTHER	Pengelola meminta pembayaran tambahan agar pendapatan yang dibekukan dapat dicairkan.
+id	0	CLEAR	Uang kas belum masuk, siapa yang bisa antar bukti transfer?
+en	0	CLEAR	The training provider explained that no profit is guaranteed.
+en	1	OTHER	Advance the clearance payment before your escrow payout can be unlocked.
+id	1	OTP	Berikan kode keamanan Anda atau akun dinonaktifkan.
+id	0	CLEAR	Bayar dulu kopinya, nanti aku ganti.
+en	0	CLEAR	The cashier said there is no charge to claim the award.
+en	1	EXTORTION	Pay now or I will leak your photos.

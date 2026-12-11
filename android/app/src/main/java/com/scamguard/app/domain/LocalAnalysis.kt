@@ -5,6 +5,8 @@ import java.net.URI
 import java.security.SecureRandom
 import java.util.Locale
 
+enum class MessageMethod { LEGACY, RULES, HYBRID }
+
 enum class ScanType { URL, MESSAGE, PASSWORD, DOMAIN }
 
 enum class Risk(val label: String) {
@@ -38,6 +40,14 @@ enum class Signal(val points: Int, val explanation: String) {
     INSTITUTION(15, "The message claims to represent an institution. Its identity needs independent verification."),
     PERSONAL(25, "The message asks for personal or financial information."),
     LINK(25, "At least one link has meaningful local URL risk indicators."),
+    INVESTMENT_OFFER(20, "The message asks for funds or capital as part of an investment offer."),
+    EXAGGERATED_RETURN(40, "The offer promises unusually large, rapid, or guaranteed returns."),
+    PAYMENT_PRESSURE(30, "Payment is requested before a prize, opportunity, or service is released."),
+    JOB_FEE(0, "A job or task offer requires a payment or top-up."),
+    ROMANCE_PAYMENT(35, "A relationship appeal is paired with a request for money."),
+    BLACKMAIL(40, "The sender threatens to expose or harm someone to obtain compliance."),
+    INTIMIDATION(0, "The message contains language consistent with a direct threat or intimidation."),
+    LEARNED_SOLICITATION(25, "An on-device classifier matched a suspicious solicitation pattern. Verify the request independently."),
     SHORT_PASSWORD(35, "Use at least 15 characters for a password used on its own."),
     COMMON_PASSWORD(65, "Avoid common passwords and predictable words."),
     REPEATED(30, "Avoid repeated characters or repeated blocks."),
@@ -45,9 +55,9 @@ enum class Signal(val points: Int, val explanation: String) {
     LIMITED_VARIETY(10, "Use a longer passphrase or a generated password to improve variety.")
 }
 
-data class Assessment(val type: ScanType, val signals: List<Signal>) {
+data class Assessment(val type: ScanType, val signals: List<Signal>, val messageMethod: MessageMethod = MessageMethod.LEGACY) {
     val score: Int get() = signals.sumOf(Signal::points).coerceAtMost(100)
-    val risk: Risk get() = if (type == ScanType.DOMAIN || type == ScanType.MESSAGE && signals.isEmpty()) Risk.UNKNOWN else Risk.classify(score)
+    val risk: Risk get() = if (type == ScanType.DOMAIN || type == ScanType.MESSAGE && score == 0) Risk.UNKNOWN else Risk.classify(score)
 }
 
 object LocalAnalysis {
@@ -58,18 +68,6 @@ object LocalAnalysis {
     private val urlTerms = Regex("""(?:^|[^a-z])(?:login|signin|verify|verification|secure|account|update|billing|otp|password|verifikasi|hadiah|rekening)(?:[^a-z]|$)""")
     private val ipv4 = Regex("""(?:[0-9]{1,3}\.){3}[0-9]{1,3}""")
     private val webLink = Regex("""(?i)https?://[^\s<>"\p{Cf}]+|(?<![\w@])www\.[^\s<>"\p{Cf}]+""")
-    private val rules = listOf(
-        Signal.URGENCY to """\b(urgent|immediately|act now|limited time|within \d+ (hours?|minutes?)|segera|secepatnya|hari ini juga|batas waktu)\b""",
-        Signal.PRIZE to """\b(prize|claim (your |the )?reward|lottery|giveaway|hadiah|undian|menang|klaim hadiah)\b""",
-        Signal.BLOCKED to """\b(account.{0,28}(suspend|lock|blocked|closed)|akun.{0,28}(blokir|ditutup|dinonaktifkan))""",
-        Signal.OTP to """\b(send|share|provide|enter|verify|kirim|berikan|masukkan|sebutkan|bagikan)\b.{0,55}\b(otp|one.time (code|password)|verification code|kode verifikasi)\b""",
-        Signal.PASSWORD to """\b(send|share|provide|enter|confirm|kirim|berikan|masukkan|sebutkan|bagikan)\b.{0,55}\b(password|passcode|kata sandi|pin)\b""",
-        Signal.TRANSFER to """\b(wire money|send money|bank transfer|transfer (uang|dana|ke)|kirim (uang|dana)|bayar sekarang|payment required)\b""",
-        Signal.PRESSURE to """\b(keep (it |this )?secret|do not tell|don.t tell|do not contact|jangan (beri tahu|hubungi|ceritakan)|rahasia|percaya saya)\b""",
-        Signal.INSTITUTION to """\b(this is (your bank|the police|customer support)|from (your bank|the tax office)|kami dari|atas nama|petugas (bank|pajak|polisi)|layanan pelanggan)\b""",
-        Signal.PERSONAL to """\b(send|share|provide|confirm|verify|kirim|berikan|masukkan|unggah|konfirmasi)\b.{0,60}\b(ktp|nik|passport|paspor|ssn|card number|nomor kartu|nomor rekening|tanggal lahir|date of birth)\b"""
-    ).map { (signal, pattern) -> signal to Regex(pattern, setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)) }
-
     fun url(input: String): Assessment? {
         val value = input.trim()
         if (value.length !in 1..2048 || value.any { it.isWhitespace() || it.isISOControl() }) return null
@@ -113,10 +111,7 @@ object LocalAnalysis {
         if (link.startsWith("www.", ignoreCase = true)) "https://$link" else link
     }.filter { url(it) != null }.distinct().take(12).toList()
 
-    fun message(input: String): Assessment {
-        val signals = rules.filter { (_, pattern) -> pattern.containsMatchIn(input) }.map { it.first }
-        return Assessment(ScanType.MESSAGE, if (links(input).any { (url(it)?.score ?: 0) >= 20 }) signals + Signal.LINK else signals)
-    }
+    fun message(input: String): Assessment = MessageAnalysis().analyze(input)
 
     fun password(input: String): Assessment {
         val normalized = input.lowercase(Locale.ROOT)

@@ -130,3 +130,19 @@ Rerun Phase 7 di atas terpisah dari baseline. Tidak ada kasus otomatis unik baru
 Build release final berhasil dan signature v2/v3 terverifikasi. Sebanyak 28 unit test Android dan 17 tes backend lulus. Pixel 7 dengan APK release menuntaskan tiga tes online dan satu tes offline dengan backend lokal dihentikan. Kasus online mencakup koneksi HTTPS, Domain Inspector, hybrid Safe Browsing dan RDAP, penyimpanan hasil gabungan ke Room, serta Pwned Passwords langsung dari perangkat.
 
 Endpoint publik mengembalikan HTTP 400 dan 413 secara tepat. Kuota global terverifikasi di cloud dengan fixture .invalid. Percobaan publik terbatas belum menampilkan HTTP 429 dari limiter edge. HTTP 429 terverifikasi di workerd lokal. Registry .org sempat memberi rate limit dan kasus .com berhasil. Angka CPU dan memori adalah sampel agregat awal. [Bukti Phase 8](evidence/phase-8-verification.txt) · [Metrik Cloudflare](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/)
+
+## Release 0.2.0 — pembaruan UAT
+
+| Pemeriksaan | Status | Bukti |
+| --- | --- | --- |
+| Build Kotlin/XML release dan APK instrumentasi | Passed | Gradle berhasil. 33 unit test release lulus, termasuk variasi pesan dan fallback model. |
+| Kualitas model dan hybrid | Passed pada fixture | Hybrid meraih akurasi 91,7% dan F1 0,920 pada 48 pesan sintetis held-out. Baseline 60,4% dan 0,486. Misclassification tetap ada. |
+| Regresi offline | Passed | Enam tes Pixel 7 saat jaringan default none. Cakupan model terkemas dengan analisis berulang, heading aksesibel light/dark, peringatan intimidasi, riwayat password, migrasi, dan batas retry URL. |
+| Regresi online | Passed | Tiga tes Pixel 7 dengan release bertanda tangan mencakup HTTPS Cloudflare, Safe Browsing v5, RDAP, dan Pwned Passwords. |
+| Update dengan data lama | Passed | 0.1.0 → 0.2.0 memakai install -r. Pixel 7 mempertahankan entri URL lama yang dibuka kembali, tema gelap, serta preferensi riwayat. Android package dan sertifikat sama. |
+| Alur password dari UI | Passed | Pemeriksaan baru tampil sebagai Password Analysis. Detail menampilkan kekuatan dan status breach. Badge dashboard memisahkan pemeriksaan password dari risiko phishing/URL. |
+| Rerun pengambilan bukti | Passed | Pengambilan gambar pertama gagal karena folder uji diminta dari konteks APK instrumentasi. Konteks target memperbaikinya, dan keenam tes offline kemudian lulus dengan pengambilan bukti diaktifkan. |
+| Lingkungan emulator | Recovered | Dialog System UI tidak merespons menutupi aplikasi saat boot pertama clone. Dialog ditutup dan UI dapat diuji. |
+| Perangkat fisik dan Android 8.0 | Unverified | Manifest mempertahankan minSdk 26 dan empat ABI. Pembaruan pada ponsel fisik pengguna, performa di bawah tekanan memori perangkat lama, dan pengujian UI penuh dengan TalkBack tidak diulang. |
+
+[Ringkasan verifikasi](evidence/v0.2.0-verification.txt) · [Evaluasi model](AI_MESSAGE_ANALYZER.md) · [Tangkapan layar](screenshots/README.md#release-020)

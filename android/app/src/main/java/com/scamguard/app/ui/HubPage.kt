@@ -90,9 +90,11 @@ class HubPage : UiPage() {
             scans.records.collect { records ->
                 if (records == null) return@collect
                 stats.detail.text = buildString {
-                    append("Total: ${records.size}")
+                    val assessments = records.filter { it.type != ScanType.PASSWORD.name && it.type != ScanType.DOMAIN.name }
+                    append("Total: ${records.size}  ·  Risk scans: ${assessments.size}")
+                    append("  ·  Password analyses: ${records.count { it.type == ScanType.PASSWORD.name }}")
                     Risk.entries.forEach { risk ->
-                        append("  ·  ${risk.label}: ${records.count { it.risk == risk.name }}")
+                        append("  ·  ${risk.label}: ${assessments.count { it.risk == risk.name }}")
                     }
                 }
                 recent.removeAllViews()
@@ -115,7 +117,7 @@ class HubPage : UiPage() {
         search.submit.visibility = android.view.View.GONE
         search.root.getChildAt(0).visibility = android.view.View.GONE
         add(search.root)
-        val types = listOf(null) + ScanType.entries.filter { it != ScanType.PASSWORD }
+        val types = listOf(null) + ScanType.entries
         val risks = listOf(null) + Risk.entries
         val typeButton = action("Scan type") {
             choose("Scan type", types.map { it?.let { type -> getString(Tool.valueOf(type.name).title) } ?: "All types" },

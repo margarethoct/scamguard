@@ -38,3 +38,7 @@ ScamGuard memberi cara praktis untuk meninjau sinyal risiko dengan penjelasan da
 ## Distribusi Phase 8
 
 Untuk demo dengan APK release, gunakan HTTPS Cloudflare Workers dan fixture `https://example.com/`. APK release sudah diverifikasi dengan server lokal dimatikan. APK debug dari Phase 7 tetap berguna untuk demo pengembangan lokal. Pilih versi sebelum demo karena sertifikat debug dan release berbeda. [Cara instalasi](INSTALLATION.md) · [Bukti QA](QA_REPORT.md)
+
+## Pembaruan 0.2.0
+
+Contoh aman untuk menjelaskan classifier adalah penawaran investasi dengan bahasa informal atau biaya pencairan sintetis yang disiapkan di [evaluasi model](AI_MESSAGE_ANALYZER.md). Tunjukkan perbedaan peringatan keselamatan dan klasifikasi penipuan. Riwayat password hanya menyimpan ringkasan kekuatan serta status breach jika pengguna mengaktifkan History. Jelaskan hasil F1 pada fixture sebagai eksperimen terbatas.

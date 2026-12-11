@@ -22,3 +22,5 @@ Finalisasi Phase 6 memperluas perlindungan backup hingga Android 8–11. Untuk s
 Pemeriksaan UI tambahan mencakup status tanpa kamera, penolakan izin, dan fokus TalkBack pada kontrol Back di QR Scanner. Untuk demo QR yang konsisten, siapkan gambar yang mengodekan https://example.org/ dan gunakan Choose image. Cakupan lengkap beserta kasus yang belum terverifikasi tercantum pada [laporan QA](QA_REPORT.md).
 
 Bahan presentasi terperinci dan daftar demonstrasi tersedia di [materi presentasi](PRESENTATION_MATERIALS.md) dan [panduan demo](DEMO_GUIDE.md).
+
+Pembaruan 0.2.0 menambah demonstrasi analisis pesan on-device, migrasi Room 2→3, dan heading semantik light/dark. Pilih fixture dan bukti dari [laporan model](AI_MESSAGE_ANALYZER.md) serta [QA](QA_REPORT.md).

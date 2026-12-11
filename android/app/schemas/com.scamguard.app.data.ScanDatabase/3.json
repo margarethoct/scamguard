@@ -1,0 +1,141 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 3,
+    "identityHash": "720efe2c366cda7d01685eb572fe9e24",
+    "entities": [
+      {
+        "tableName": "scans",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `createdAt` INTEGER NOT NULL, `type` TEXT NOT NULL, `risk` TEXT NOT NULL, `score` INTEGER NOT NULL, `indicators` TEXT NOT NULL, `starred` INTEGER NOT NULL, `reputation` TEXT NOT NULL DEFAULT 'NOT_PERFORMED', `rdap` TEXT NOT NULL DEFAULT 'NOT_PERFORMED', `completeness` TEXT NOT NULL DEFAULT 'LOCAL_ONLY', `threats` TEXT NOT NULL DEFAULT '', `combined` INTEGER, `breachStatus` TEXT NOT NULL DEFAULT 'NOT_PERFORMED', `breachCount` INTEGER, `messageMethod` TEXT NOT NULL DEFAULT 'LEGACY')",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "risk",
+            "columnName": "risk",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "score",
+            "columnName": "score",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "indicators",
+            "columnName": "indicators",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "starred",
+            "columnName": "starred",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reputation",
+            "columnName": "reputation",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'NOT_PERFORMED'"
+          },
+          {
+            "fieldPath": "rdap",
+            "columnName": "rdap",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'NOT_PERFORMED'"
+          },
+          {
+            "fieldPath": "completeness",
+            "columnName": "completeness",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'LOCAL_ONLY'"
+          },
+          {
+            "fieldPath": "threats",
+            "columnName": "threats",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "''"
+          },
+          {
+            "fieldPath": "combined",
+            "columnName": "combined",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "breachStatus",
+            "columnName": "breachStatus",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'NOT_PERFORMED'"
+          },
+          {
+            "fieldPath": "breachCount",
+            "columnName": "breachCount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "messageMethod",
+            "columnName": "messageMethod",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'LEGACY'"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_scans_createdAt",
+            "unique": false,
+            "columnNames": [
+              "createdAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_scans_createdAt` ON `${TABLE_NAME}` (`createdAt`)"
+          },
+          {
+            "name": "index_scans_type_risk_createdAt",
+            "unique": false,
+            "columnNames": [
+              "type",
+              "risk",
+              "createdAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_scans_type_risk_createdAt` ON `${TABLE_NAME}` (`type`, `risk`, `createdAt`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '720efe2c366cda7d01685eb572fe9e24')"
+    ]
+  }
+}
