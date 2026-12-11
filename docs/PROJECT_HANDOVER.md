@@ -34,7 +34,7 @@ Relevant commits include `1b8d4de` for live Safe Browsing v5, `0f76a2c` for Andr
 
 ## Phase 8 distribution
 
-The current release APK is in `outputs/ScamGuard-Distribution/`. The package includes a checksum and Indonesian guides. The Worker uses `https://scamguard.scamguard-app.workers.dev/` and the branch preserves the Phase 7 debug package. Use `./gradlew :app:assembleRelease` with Android Studio's JBR. Align and sign with Android Build Tools `zipalign -P 16` and `apksigner` using the same release key for updates. The owner-only PKCS#12 keystore is at `~/.scamguard-signing/release.p12`. Its passphrase is stored in macOS Keychain. Protect both when migrating to another Mac.
+The current signed APK is `outputs/ScamGuard-0.2.1-Distribution/ScamGuard-v0.2.1-release.apk`. The 0.2.0 folder holds the rollback copy. The package includes a checksum and Indonesian guides. The Worker uses `https://scamguard.scamguard-app.workers.dev/` and the branch preserves the Phase 7 debug package. Use `./gradlew :app:assembleRelease` with Android Studio's JBR. Align and sign with Android Build Tools `zipalign -P 16` and `apksigner` using the same release key for updates. The owner-only PKCS#12 keystore is at `~/.scamguard-signing/release.p12`. Its passphrase is stored in macOS Keychain. Protect both when migrating to another Mac.
 
 For device tests, select the release target with `-PscamguardTestBuildType=release`, sign the matching test APK, and use a separate test device. The opt-in `verifyDomain` argument lets the online test use `example.com`. The release tests do not request debug-only local network access. [Deployment](DEPLOYMENT.md) · [QA](QA_REPORT.md)
 

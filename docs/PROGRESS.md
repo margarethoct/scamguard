@@ -157,3 +157,13 @@ Stage D — 48 fixture held-out: F1 baseline 0,486, aturan baru 0,818, classifie
 Stage E — build release dan APK instrumentasi berhasil, dengan 33 unit test lulus. APK 0.2.0 memakai sertifikat release 0.1.0. Pixel 7 mengonfirmasi update tanpa uninstall, riwayat URL versi sebelumnya, tema gelap, dan preferensi riwayat. Regresi perangkat dan bukti layar sedang diselesaikan.
 
 Stage E — selesai. Enam tes offline, tiga tes online, dan pengujian profil tambahan lulus pada Pixel 7. Scan History menampilkan ringkasan password generik dari alur aplikasi. Enam tangkapan layar, model card, dan bukti audit tersedia. Distribusi 0.2.0 menyertakan APK bertanda tangan dan checksum. APK 0.1.0 tetap tersedia. Ponsel fisik dan runtime Android 8 belum diuji untuk pembaruan ini.
+
+## Rilis 0.2.1 — investigasi UAT perangkat fisik
+
+Pengguna melaporkan tiga perbaikan 0.2.0 tidak terlihat di perangkat fisik. Audit terhadap kedua APK distribusi menemukan bahwa DEX 0.2.0 memuat classifier, scanner history password dan teks peringatan intimidasi. Resource level risiko memiliki varian tema terang dan gelap. Hash distribusi sesuai dan sertifikat 0.1.0 serta 0.2.0 sama. Verifikasi runtime melalui UI release sedang berjalan.
+
+APK terpasang pada clone upgrade Pixel 7 memiliki SHA-256 yang sama dengan file distribusi 0.2.0. Alur UI 0.2.0 menambahkan Password Analysis, menampilkan heading light/dark, dan menghasilkan semua klasifikasi yang diharapkan. Probe tambahan menghasilkan 25 poin dari indikator classifier. About 0.2.1 membaca versi dan build dari PackageManager. Clean build release dengan cache build nonaktif berhasil dan 33 unit test lulus. Pengujian fresh install dan distribusi final masih berlangsung.
+
+Upgrade distribusi 0.1.0 → 0.2.0 → 0.2.1 pada Pixel 7 mempertahankan riwayat dan preferensi. UI 0.2.1 menampilkan versi/build aktual dan memberikan hasil yang sama pada fixture pesan. Tes tambahan memeriksa heading, kontras tema, dan berkas Room/WAL setelah scan password dummy. Kedua tes lulus. Clone upgrade dihentikan dan pengujian baru berjalan pada clone terpisah.
+
+Investigasi 0.2.1 selesai. Instalasi baru dan upgrade dari APK distribusi lulus pada dua clone Pixel 7, termasuk pengecekan offline. Perilaku yang dilaporkan pada ponsel belum dapat direproduksi di emulator. Paket final bernama `ScamGuard-v0.2.1-release.apk`, versi 0.2.1 build 3, dengan checksum dan release notes. Clone uji, artefak build yang bisa dibuat ulang, dan APK lama 0.1.0 sudah dibersihkan. Rilis 0.2.0 menjadi satu-satunya salinan rollback release. Panduan diagnosis ponsel ada di QA_REPORT.md.

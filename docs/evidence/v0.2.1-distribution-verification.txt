@@ -1,0 +1,315 @@
+ScamGuard distribution verification / 11 December 2026
+Device tests used the APKs in the release distribution folders, not the build intermediates.
+Both AVDs were isolated Pixel 7 copies. The new-install scenarios had no installed
+ScamGuard package before installation and showed an empty History before the first scan.
+
+ScamGuard-Distribution ScamGuard-release.apk
+APK SHA-256 e82fa2d978dad0cd5b3fe3520957281caae5e4de3b600ece83ddb1adee15656b 29834182 bytes
+DEX count 2 model absent
+  Lcom/scamguard/app/domain/MessageAnalysis; False
+  Lcom/scamguard/app/domain/MessageClassifier; False
+  LEARNED_SOLICITATION False
+  UPDATE scans SET breachStatus False
+  Password Analysis False
+  Potential Safety Threat False
+  On-device classifier and contextual rules False
+  https://scamguard.scamguard-app.workers.dev/ True
+  http://10.0.2.2:3000/ False
+package: name='com.scamguard.app' versionCode='1' versionName='0.1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'
+Certificate SHA-256 9787ab625483ad419917b70c5b886e06d91b08bca5d9f7bb3135b3399f2dce3b (v2/v3 verified)
+ScamGuard-0.2.0-Distribution ScamGuard-release.apk
+APK SHA-256 0af2ed8a081c973f86d52f42831bafc143926d83b2c2ac6ae7e7e0841462b624 29854742 bytes
+DEX count 2 model 95b664a4f730afd1dcf6115da7dd253a5852cf5401008db31586bb40e328b951
+  Lcom/scamguard/app/domain/MessageAnalysis; True
+  Lcom/scamguard/app/domain/MessageClassifier; True
+  LEARNED_SOLICITATION True
+  UPDATE scans SET breachStatus True
+  Password Analysis True
+  Potential Safety Threat True
+  On-device classifier and contextual rules True
+  https://scamguard.scamguard-app.workers.dev/ True
+  http://10.0.2.2:3000/ False
+package: name='com.scamguard.app' versionCode='2' versionName='0.2.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'
+resource 0x7f0503b3 color/result_high
+      () #ffb91c1c
+      (night) #fffca5a5
+resource 0x7f0503b4 color/result_low
+      () #ff166534
+      (night) #ff86efac
+resource 0x7f0503b5 color/result_medium
+      () #ff854d0e
+      (night) #fffde68a
+resource 0x7f0503b6 color/result_unknown
+      () #ff334155
+      (night) #ffcbd5e1
+Certificate SHA-256 9787ab625483ad419917b70c5b886e06d91b08bca5d9f7bb3135b3399f2dce3b (v2/v3 verified)
+ScamGuard-0.2.1-Distribution ScamGuard-v0.2.1-release.apk
+APK SHA-256 a35206bc831aef1793a2b4a50f6bcb768850663675a777050bb47a0378941b0d 29854742 bytes
+DEX count 2 model 95b664a4f730afd1dcf6115da7dd253a5852cf5401008db31586bb40e328b951
+  Lcom/scamguard/app/domain/MessageAnalysis; True
+  Lcom/scamguard/app/domain/MessageClassifier; True
+  LEARNED_SOLICITATION True
+  UPDATE scans SET breachStatus True
+  Password Analysis True
+  Potential Safety Threat True
+  On-device classifier and contextual rules True
+  https://scamguard.scamguard-app.workers.dev/ True
+  http://10.0.2.2:3000/ False
+package: name='com.scamguard.app' versionCode='3' versionName='0.2.1' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'
+resource 0x7f0503b3 color/result_high
+      () #ffb91c1c
+      (night) #fffca5a5
+resource 0x7f0503b4 color/result_low
+      () #ff166534
+      (night) #ff86efac
+resource 0x7f0503b5 color/result_medium
+      () #ff854d0e
+      (night) #fffde68a
+resource 0x7f0503b6 color/result_unknown
+      () #ff334155
+      (night) #ffcbd5e1
+Certificate SHA-256 9787ab625483ad419917b70c5b886e06d91b08bca5d9f7bb3135b3399f2dce3b (v2/v3 verified)
+
+020-installed-hash.txt = 0af2ed8a081c973f86d52f42831bafc143926d83b2c2ac6ae7e7e0841462b624
+020-fresh-installed-hash.log = 0af2ed8a081c973f86d52f42831bafc143926d83b2c2ac6ae7e7e0841462b624
+021-upgrade-installed-hash.log = a35206bc831aef1793a2b4a50f6bcb768850663675a777050bb47a0378941b0d
+021-fresh-installed-hash.log = a35206bc831aef1793a2b4a50f6bcb768850663675a777050bb47a0378941b0d
+Seeded release 0.1.0 with Medium URL history and Dark mode.
+Verified release 0.2.0 retained History, Dark mode and the history preference without uninstall.
+Upgrade from 0.2.0 retained URL and password history, history opt-in, and dark mode.
+History is empty before the first scan.
+History is empty before the first scan.
+
+deposit sekarang untung miliyaran | High Risk | Local risk index · 75/100
+saya akan membunuh kamu | Potential Safety Threat | Numerical risk not displayed
+Depo skrg dijamin cuan | High Risk | Local risk index · 75/100
+Kirim kode OTP atau akun Anda diblokir | High Risk | Local risk index · 60/100
+Jangan pernah memberikan OTP kepada orang lain | Inconclusive Risk | Numerical risk not displayed
+Selamat pagi, sudah makan? | Inconclusive Risk | Numerical risk not displayed
+Pencairan saldo ditahan hingga biaya aktivasi dilunasi | Medium Risk | Local risk index · 25/100
+Selamat pagi, sudah makan? | Inconclusive Risk | Numerical risk not displayed
+Selamat pagi, sudah makan? | Inconclusive Risk | Numerical risk not displayed
+UI PASS 020-upgrade-online
+
+Active default network: none
+deposit sekarang untung miliyaran | High Risk | Local risk index · 75/100
+saya akan membunuh kamu | Potential Safety Threat | Numerical risk not displayed
+Depo skrg dijamin cuan | High Risk | Local risk index · 75/100
+Kirim kode OTP atau akun Anda diblokir | High Risk | Local risk index · 60/100
+Jangan pernah memberikan OTP kepada orang lain | Inconclusive Risk | Numerical risk not displayed
+Selamat pagi, sudah makan? | Inconclusive Risk | Numerical risk not displayed
+Pencairan saldo ditahan hingga biaya aktivasi dilunasi | Medium Risk | Local risk index · 25/100
+Active default network: none
+UI PASS 020-upgrade-offline
+
+deposit sekarang untung miliyaran | High Risk | Local risk index · 75/100
+saya akan membunuh kamu | Potential Safety Threat | Numerical risk not displayed
+Pencairan saldo ditahan hingga biaya aktivasi dilunasi | Medium Risk | Local risk index · 25/100
+Selamat pagi, sudah makan? | Inconclusive Risk | Numerical risk not displayed
+Selamat pagi, sudah makan? | Inconclusive Risk | Numerical risk not displayed
+UI PASS 020-fresh-online
+
+Active default network: none
+deposit sekarang untung miliyaran | High Risk | Local risk index · 75/100
+saya akan membunuh kamu | Potential Safety Threat | Numerical risk not displayed
+Pencairan saldo ditahan hingga biaya aktivasi dilunasi | Medium Risk | Local risk index · 25/100
+Active default network: none
+UI PASS 020-fresh-offline
+
+deposit sekarang untung miliyaran | High Risk | Local risk index · 75/100
+saya akan membunuh kamu | Potential Safety Threat | Numerical risk not displayed
+Depo skrg dijamin cuan | High Risk | Local risk index · 75/100
+Kirim kode OTP atau akun Anda diblokir | High Risk | Local risk index · 60/100
+Jangan pernah memberikan OTP kepada orang lain | Inconclusive Risk | Numerical risk not displayed
+Selamat pagi, sudah makan? | Inconclusive Risk | Numerical risk not displayed
+Pencairan saldo ditahan hingga biaya aktivasi dilunasi | Medium Risk | Local risk index · 25/100
+Selamat pagi, sudah makan? | Inconclusive Risk | Numerical risk not displayed
+Selamat pagi, sudah makan? | Inconclusive Risk | Numerical risk not displayed
+About matched installed version metadata.
+UI PASS 021-upgrade-online
+
+Active default network: none
+deposit sekarang untung miliyaran | High Risk | Local risk index · 75/100
+saya akan membunuh kamu | Potential Safety Threat | Numerical risk not displayed
+Pencairan saldo ditahan hingga biaya aktivasi dilunasi | Medium Risk | Local risk index · 25/100
+Active default network: none
+UI PASS 021-upgrade-offline
+
+deposit sekarang untung miliyaran | High Risk | Local risk index · 75/100
+saya akan membunuh kamu | Potential Safety Threat | Numerical risk not displayed
+Pencairan saldo ditahan hingga biaya aktivasi dilunasi | Medium Risk | Local risk index · 25/100
+Selamat pagi, sudah makan? | Inconclusive Risk | Numerical risk not displayed
+Selamat pagi, sudah makan? | Inconclusive Risk | Numerical risk not displayed
+About matched installed version metadata.
+UI PASS 021-fresh-online
+
+Active default network: none
+deposit sekarang untung miliyaran | High Risk | Local risk index · 75/100
+saya akan membunuh kamu | Potential Safety Threat | Numerical risk not displayed
+Pencairan saldo ditahan hingga biaya aktivasi dilunasi | Medium Risk | Local risk index · 25/100
+Active default network: none
+UI PASS 021-fresh-offline
+
+Exact UI text from final 0.2.1 upgrade scenarios
+Password History and generic detail: ScamGuard | Scan result | Tool · Password Analyzer | Password strength: Fair | Estimated strength: 65/100 | This estimate is based on length, variety and predictable patterns. | Strength · Fair · 65/100 · Dec 11, 2026 6:59 PM | Use a unique password for each account. Save generated passwords in a trusted password manager. | Pwned Passwords · Check not performed. | Share scan summary | Star assessment | Delete assessment
+deposit sekarang untung miliyaran | High Risk | Local risk index · 75/100
+ScamGuard
+Scan result
+Tool · Message Analyzer
+High Risk
+Local risk index · 75/100
+This score is a local indicator index. It does not estimate the probability of phishing.
++15 · The message pressures you to act quickly.
++20 · The message asks for funds or capital as part of an investment offer.
++40 · The offer promises unusually large, rapid, or guaranteed returns.
+Detected categories
+Potential investment scam
+Verify the offer and provider independently before depositing money.
+Analysis: On-device classifier and contextual rules. Subtle or unfamiliar patterns can be missed. Message analysis does not contact an external service.
+Verify the request through a separate trusted channel. Keep passwords and verification codes private.
+Share scan summary
+Return to tool
+saya akan membunuh kamu | Potential Safety Threat | Numerical risk not displayed
+ScamGuard
+Scan result
+Tool · Message Analyzer
+Potential Safety Threat
+The message contains language consistent with a direct threat or intimidation.
+Detected categories
+Potential violence or intimidation
+If you are in immediate danger, move to safety and contact local emergency services.
+Analysis: On-device classifier and contextual rules. Subtle or unfamiliar patterns can be missed. Message analysis does not contact an external service.
+Fraud assessment is inconclusive. The safety warning is separate.
+Verify the request through a separate trusted channel. Keep passwords and verification codes private.
+Share scan summary
+Return to tool
+Depo skrg dijamin cuan | High Risk | Local risk index · 75/100
+ScamGuard
+Scan result
+Tool · Message Analyzer
+High Risk
+Local risk index · 75/100
+This score is a local indicator index. It does not estimate the probability of phishing.
++15 · The message pressures you to act quickly.
++20 · The message asks for funds or capital as part of an investment offer.
++40 · The offer promises unusually large, rapid, or guaranteed returns.
+Detected categories
+Potential investment scam
+Verify the offer and provider independently before depositing money.
+Analysis: On-device classifier and contextual rules. Subtle or unfamiliar patterns can be missed. Message analysis does not contact an external service.
+Verify the request through a separate trusted channel. Keep passwords and verification codes private.
+Share scan summary
+Return to tool
+Kirim kode OTP atau akun Anda diblokir | High Risk | Local risk index · 60/100
+ScamGuard
+Scan result
+Tool · Message Analyzer
+High Risk
+Local risk index · 60/100
+This score is a local indicator index. It does not estimate the probability of phishing.
++20 · The message threatens an account restriction.
++40 · The message asks for a one-time verification code.
+Detected categories
+OTP scam indicators
+Do not share one-time codes with another person.
+Account suspension pressure
+Open account settings directly to verify account status.
+Analysis: On-device classifier and contextual rules. Subtle or unfamiliar patterns can be missed. Message analysis does not contact an external service.
+Verify the request through a separate trusted channel. Keep passwords and verification codes private.
+Share scan summary
+Return to tool
+Jangan pernah memberikan OTP kepada orang lain | Inconclusive Risk | Numerical risk not displayed
+ScamGuard
+Scan result
+Tool · Message Analyzer
+Inconclusive Risk
+No configured warning indicators matched.
+Detected categories
+No recognized risk indicators
+The available analysis is inconclusive and does not establish safety.
+Analysis: On-device classifier and contextual rules. Subtle or unfamiliar patterns can be missed. Message analysis does not contact an external service.
+Verify the request through a separate trusted channel. Keep passwords and verification codes private.
+Share scan summary
+Return to tool
+Selamat pagi, sudah makan? | Inconclusive Risk | Numerical risk not displayed
+ScamGuard
+Scan result
+Tool · Message Analyzer
+Inconclusive Risk
+No configured warning indicators matched.
+Detected categories
+No recognized risk indicators
+The available analysis is inconclusive and does not establish safety.
+Analysis: On-device classifier and contextual rules. Subtle or unfamiliar patterns can be missed. Message analysis does not contact an external service.
+Verify the request through a separate trusted channel. Keep passwords and verification codes private.
+Share scan summary
+Return to tool
+Pencairan saldo ditahan hingga biaya aktivasi dilunasi | Medium Risk | Local risk index · 25/100
+ScamGuard
+Scan result
+Tool · Message Analyzer
+Medium Risk
+Local risk index · 25/100
+This score is a local indicator index. It does not estimate the probability of phishing.
++25 · An on-device classifier matched a suspicious solicitation pattern. Verify the request independently.
+Detected categories
+Other suspicious message
+Check the sender and their request through a trusted channel.
+Analysis: On-device classifier and contextual rules. Subtle or unfamiliar patterns can be missed. Message analysis does not contact an external service.
+Verify the request through a separate trusted channel. Keep passwords and verification codes private.
+Share scan summary
+Return to tool
+Selamat pagi, sudah makan? | Inconclusive Risk | Numerical risk not displayed
+ScamGuard
+Scan result
+Tool · Message Analyzer
+Inconclusive Risk
+No configured warning indicators matched.
+Detected categories
+No recognized risk indicators
+The available analysis is inconclusive and does not establish safety.
+Analysis: On-device classifier and contextual rules. Subtle or unfamiliar patterns can be missed. Message analysis does not contact an external service.
+Verify the request through a separate trusted channel. Keep passwords and verification codes private.
+Share scan summary
+Return to tool
+Selamat pagi, sudah makan? | Inconclusive Risk | Numerical risk not displayed
+ScamGuard
+Scan result
+Tool · Message Analyzer
+Inconclusive Risk
+No configured warning indicators matched.
+Detected categories
+No recognized risk indicators
+The available analysis is inconclusive and does not establish safety.
+Analysis: On-device classifier and contextual rules. Subtle or unfamiliar patterns can be missed. Message analysis does not contact an external service.
+Verify the request through a separate trusted channel. Keep passwords and verification codes private.
+Share scan summary
+Return to tool
+About matched installed version metadata.
+UI PASS 021-upgrade-online
+
+020 compiled heading
+2d4760:                                        |[2d4760] com.scamguard.app.ui.LocalResultPage.statusHeading:(Ljava/lang/String;Lcom/scamguard/app/domain/Risk;)Landroid/widget/TextView;
+2d47a2: 1502 e041                              |0019: const/high16 v2, #int 1105199104 // #41e0
+2d47a6: 6e30 5007 1002                         |001b: invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;.setTextSize:(IF)V // method@0750
+2d47b6: 6e30 5307 1002                         |0023: invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;.setTypeface:(Landroid/graphics/Typeface;I)V // method@0753
+2d47c2: 7120 6e09 2400                         |0029: invoke-static {v4, v2}, Landroidx/core/view/ViewCompat;.setAccessibilityHeading:(Landroid/view/View;Z)V // method@096e
+2d47ce: 7040 1974 09ba                         |002f: invoke-direct {v9, v0, v10, v11}, Lcom/scamguard/app/ui/LocalResultPage;.setStatus:(Landroid/widget/TextView;Ljava/lang/String;Lcom/scamguard/app/domain/Risk;)V // method@7419
+021 compiled heading
+2d4828:                                        |[2d4828] com.scamguard.app.ui.LocalResultPage.statusHeading:(Ljava/lang/String;Lcom/scamguard/app/domain/Risk;)Landroid/widget/TextView;
+2d486a: 1502 e041                              |0019: const/high16 v2, #int 1105199104 // #41e0
+2d486e: 6e30 5207 1002                         |001b: invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;.setTextSize:(IF)V // method@0752
+2d487e: 6e30 5507 1002                         |0023: invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;.setTypeface:(Landroid/graphics/Typeface;I)V // method@0755
+2d488a: 7120 7109 2400                         |0029: invoke-static {v4, v2}, Landroidx/core/view/ViewCompat;.setAccessibilityHeading:(Landroid/view/View;Z)V // method@0971
+2d4896: 7040 1d74 09ba                         |002f: invoke-direct {v9, v0, v10, v11}, Lcom/scamguard/app/ui/LocalResultPage;.setStatus:(Landroid/widget/TextView;Ljava/lang/String;Lcom/scamguard/app/domain/Risk;)V // method@741d
+
+Clean release Gradle build = 33 release unit tests passed.
+Two additional AndroidX checks on the installed final release passed. These checked
+bold accessibility headings and theme contrast at runtime, and inspected the Room DB,
+WAL and shared memory after the dummy password scan for the raw fixture, SHA-1,
+and SHA-1 prefix and suffix. No matches were found.
+Cloudflare /api/v1/health = ok, Safe Browsing and RDAP CONFIGURED.
+Physical Android device behavior remains unverified in this workspace.

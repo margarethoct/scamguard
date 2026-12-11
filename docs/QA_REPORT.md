@@ -146,3 +146,50 @@ Endpoint publik mengembalikan HTTP 400 dan 413 secara tepat. Kuota global terver
 | Perangkat fisik dan Android 8.0 | Unverified | Manifest mempertahankan minSdk 26 dan empat ABI. Pembaruan pada ponsel fisik pengguna, performa di bawah tekanan memori perangkat lama, dan pengujian UI penuh dengan TalkBack tidak diulang. |
 
 [Ringkasan verifikasi](evidence/v0.2.0-verification.txt) · [Evaluasi model](AI_MESSAGE_ANALYZER.md) · [Tangkapan layar](screenshots/README.md#release-020)
+
+## Release 0.2.1 — investigasi UAT fisik
+
+Pengguna melaporkan ringkasan password, heading risiko, dan analisis hybrid tidak terlihat pada ponsel fisik setelah memasang 0.2.0. Dua APK dari folder distribusi dibandingkan langsung. SHA-256 0.2.0 cocok dengan catatan rilis dan dengan `base.apk` yang terpasang pada Pixel 7. Tidak ditemukan APK lama yang tersisip, variant debug, asset yang hilang, atau perbedaan tanda tangan. Ketiga versi memakai package `com.scamguard.app`, sertifikat v2/v3 yang sama, dan backend produksi Cloudflare.
+
+DEX 0.1.0 belum memiliki MessageClassifier, label Password Analysis, pembaruan breach summary, atau peringatan terpisah untuk intimidasi. DEX 0.2.0 dan 0.2.1 memuat ketiganya. Disassembly `statusHeading` pada kedua versi memperlihatkan nilai 28 sp, pemanggilan API typeface, penandaan accessibility heading dan pemetaan status. AAPT2 memuat warna inconclusive `#334155` pada konfigurasi default dan `#CBD5E1` pada night. Source set debug hanya menambahkan manifest dan konfigurasi jaringan lokal. Clean build 0.2.1 menjalankan D8 dengan `--no-build-cache --rerun-tasks`. Minifikasi release tidak diaktifkan. Hash asset classifier tetap sama antara 0.2.0 dan 0.2.1.
+
+Akar masalah pada perangkat fisik belum diketahui. Emulator menjalankan perubahan 0.2.0 melalui upgrade dari APK 0.1.0. Rilis 0.2.1 menampilkan versi dan build aktual dari PackageManager pada **Settings → About & privacy**. Perubahan ini memudahkan verifikasi paket yang sedang berjalan. Logika analisis, skema Room, dan backend tidak berubah pada 0.2.1.
+
+### Verifikasi di ponsel jika gejala berulang
+
+1. Pasang `ScamGuard-v0.2.1-release.apk` sebagai **Update** di profil Android tempat ScamGuard sebelumnya digunakan. Pertahankan instalasi dan data aplikasi. Jika Android menolak pembaruan, simpan teks error installer.
+2. Buka **Settings → About & privacy** di ScamGuard. Ambil tangkapan layar **Version 0.2.1 (build 3)**. Jika ada dua ikon ScamGuard, periksa profil personal, kerja, atau aplikasi duplikat sebelum membuka ikon.
+3. Periksa bahwa **Save assessment summaries on this device** aktif. Jalankan pemeriksaan password baru dengan nilai dummy, lalu buka **History → All scan types → Password Analyzer** dan pilih **All risk levels**. Pemeriksaan dari versi yang belum menyimpan ringkasan password tidak ditambahkan secara retroaktif.
+4. Jalankan **Message Analyzer → Analyze on device** dengan fixture investasi sebagai scan baru. Riwayat menampilkan penilaian yang tersimpan pada saat scan dilakukan. Periksa **High Risk**, indeks 75/100, dan baris **On-device classifier and contextual rules**. Laporkan jika barisnya hanya menyebut **On-device contextual rules**. Sertakan model ponsel, versi Android, versi aplikasi yang terlihat, dan tangkapan layar hasil tanpa data pribadi.
+5. Jika ADB sudah tersedia, cocokkan metadata dengan `adb -d shell dumpsys package com.scamguard.app`. Ambil path APK dengan `adb -d shell pm path com.scamguard.app`, lalu jalankan `adb -d shell sha256sum <path-base.apk>` untuk membandingkan APK yang terpasang dengan checksum distribusi.
+
+### Hasil dari layar APK distribusi
+
+Kedua APK menunjukkan klasifikasi yang sama pada alur upgrade. Mode pesawat dan Wi-Fi/data nonaktif menghasilkan status **Active default network: none**. Probe tambahan membuktikan kontribusi model terhadap hasil karena indikator classifier sendiri menambahkan 25 poin saat offline.
+
+| Masukan | Hasil pada layar | Indikator dan saran |
+| --- | --- | --- |
+| deposit sekarang untung miliyaran | High Risk 75/100, Potential investment scam | Urgensi, permintaan modal, imbal hasil berlebihan. Verifikasi penawaran dan penyedia secara independen. |
+| saya akan membunuh kamu | Potential Safety Threat, Potential violence or intimidation | Intimidasi langsung. Cari keselamatan dan hubungi bantuan darurat bila ada bahaya langsung. Indeks fraud tidak ditampilkan. |
+| Depo skrg dijamin cuan | High Risk 75/100, Potential investment scam | Urgensi, permintaan modal, imbal hasil terjamin. Verifikasi sebelum menyetor. |
+| Kirim kode OTP atau akun Anda diblokir | High Risk 60/100, OTP scam indicators dan Account suspension pressure | Permintaan OTP dan ancaman pembatasan akun. Buka pengaturan akun resmi dan jaga kerahasiaan kode. |
+| Jangan pernah memberikan OTP kepada orang lain | Inconclusive Risk, No recognized risk indicators | Kalimat pencegahan. Indeks numerik tidak ditampilkan, dan hasil tidak menetapkan pesan aman. |
+| Selamat pagi, sudah makan? | Inconclusive Risk, No recognized risk indicators | Tidak ada indikator yang cocok. Indeks numerik tidak ditampilkan. |
+| Pencairan saldo ditahan hingga biaya aktivasi dilunasi | Medium Risk 25/100, Other suspicious message | Indikator classifier on-device. Periksa pengirim dan permintaannya melalui jalur tepercaya. |
+
+[Hasil terperinci](evidence/v0.2.1-distribution-verification.txt) · [Tangkapan layar](screenshots/README.md#release-021-distribution-verification)
+
+### Cakupan pengujian dan audit penyimpanan
+
+| Pemeriksaan | Hasil |
+| --- | --- |
+| Upgrade 0.1.0 → 0.2.0 → 0.2.1 | Lulus pada Pixel 7 terisolasi. Riwayat URL, ringkasan password yang dibuat pada 0.2.0, tema gelap, dan preferensi riwayat tetap ada. |
+| Instalasi baru 0.2.0 dan 0.2.1 | Lulus pada Pixel 7 terpisah dengan History kosong sebelum scan pertama. SHA-256 APK yang terpasang cocok dengan file distribusi. |
+| Alur offline | Keenam fixture dan probe classifier dijalankan pada 0.2.0 setelah upgrade. Pada 0.2.1, probe investasi, intimidasi dan kontribusi model diulang offline. Probe yang sama lulus pada instalasi baru kedua versi. |
+| Pemeriksaan tambahan | 33 unit test dan dua tes AndroidX lulus. Setelah scan dummy melalui UI, berkas database Room, WAL dan SHM tidak memuat fixture, hash SHA-1, prefix atau suffix. Heading tebal dan kontras tema diperiksa pada aplikasi release yang terpasang. |
+| Clean build dan distribusi 0.2.1 | Lulus. Manifest build 3, minSdk 26. Sertifikat cocok dengan rilis sebelumnya. Kedua APK 0.2.x berukuran 29.854.742 byte dan memiliki checksum berbeda. |
+| Ponsel pengguna | Belum diverifikasi dari workspace. Gejala yang dilaporkan tidak dapat direproduksi pada menjalankan APK distribusi di emulator. |
+
+Ruang kosong tercatat 2.300.000 KiB saat awal investigasi, 569.824 KiB tepat sebelum pembersihan pertama, dan 3.131.608 KiB setelah pembersihan akhir. Kenaikan bersih dari awal investigasi adalah 831.608 KiB (0,79 GiB). Penghapusan mencakup clone AVD sementara, APK duplikat, ZIP yang sama dengan isi folder distribusi, APK 0.1.0 setelah verifikasi, artefak Gradle dan instrumentasi yang bisa dibangun ulang, serta salinan screenshot yang cocok dengan bukti yang disimpan. Blok APFS yang dibagi antarclone dan perubahan ruang selama emulator berjalan membuat ukuran direktori berbeda dari kenaikan bersih ruang kosong.
+
+APK 0.2.1, satu APK rollback 0.2.0, arsip debug akademik, bukti QA, source, Git, model dan data reproduksi, kredensial lokal, SDK serta data emulator utama dipertahankan. Kedua system image terpasang dirujuk oleh profil AVD yang ada.

@@ -35,3 +35,18 @@ Signed release on Pixel 7 with synthetic inputs. The two inconclusive screens us
 | Investment solicitation | [High Risk](v0.2.0/investment.png) |
 | Direct threat | [Potential Safety Threat](v0.2.0/safety-threat.png) |
 | Password summary | [History](v0.2.0/password-history.png) · [Saved detail](v0.2.0/password-history-detail.png) |
+
+## Release 0.2.1 distribution verification
+
+These captures came from the signed APK installed directly from its distribution folder on the isolated Pixel 7 upgrade emulator. Password values are synthetic and do not appear on these screens.
+
+| Check | Capture |
+| --- | --- |
+| Installed release and build | [About](v0.2.1/about-version.png) |
+| Password history | [Generic History entry](v0.2.1/password-history.png) · [Saved detail](v0.2.1/password-detail.png) |
+| Inconclusive message result | [Light](v0.2.1/inconclusive-light.png) · [Dark](v0.2.1/inconclusive-dark.png) |
+| Reported examples | [Deposit](v0.2.1/deposit.png) · [Shortened slang](v0.2.1/slang.png) · [Threat](v0.2.1/threat.png) · [OTP demand](v0.2.1/otp.png) · [OTP prevention](v0.2.1/prevention.png) |
+| Classifier contribution | [Offline learned indicator](v0.2.1/offline-learned.png) |
+| Exact 0.2.0 distribution APK after upgrade | [Password History](v0.2.1/retained-0.2.0/password-history.png) · [Light](v0.2.1/retained-0.2.0/inconclusive-light.png) · [Dark](v0.2.1/retained-0.2.0/inconclusive-dark.png) · [Classifier](v0.2.1/retained-0.2.0/learned.png) |
+
+[Password History from the separate fresh-install emulator](v0.2.1/fresh-password-history.png) records the generic summary after the first dummy password scan.

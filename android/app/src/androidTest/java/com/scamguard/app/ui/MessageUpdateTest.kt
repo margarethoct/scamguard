@@ -28,9 +28,11 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.hamcrest.Matchers.containsString
 import org.junit.Assert.*
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import java.security.MessageDigest
 
 @RunWith(AndroidJUnit4::class)
 class MessageUpdateTest {
@@ -76,6 +78,28 @@ class MessageUpdateTest {
                 repository.setEnabled(original)
             }
         }
+    }
+
+    @Test fun installedReleaseHistoryExcludesScannedPasswordAndHash() {
+        val fixture = InstrumentationRegistry.getArguments().getString("verifyReleaseHistory")
+        assumeTrue("Run after scanning a dummy password through the release UI", !fixture.isNullOrEmpty())
+        val sample = checkNotNull(fixture)
+        val records = runBlocking { ScanRepository.from(context).records.first() }
+        val passwordRows = records.filter { it.type == "PASSWORD" }
+        assertTrue("Expected a saved password summary from the UI", passwordRows.isNotEmpty())
+        assertTrue(passwordRows.all { it.indicators.isEmpty() })
+
+        val sha1 = MessageDigest.getInstance("SHA-1").digest(sample.toByteArray())
+            .joinToString("") { "%02x".format(it) }
+        val database = context.getDatabasePath("scan-history.db")
+        assertTrue(database.isFile)
+        val forbidden = listOf(sample.lowercase(), sha1, sha1.take(5), sha1.drop(5))
+        listOf(database, File(database.path + "-wal"), File(database.path + "-shm"))
+            .filter(File::isFile)
+            .forEach { file ->
+                val content = file.readBytes().toString(Charsets.ISO_8859_1).lowercase()
+                assertTrue("Sensitive fixture or SHA-1 component saved to Room", forbidden.none(content::contains))
+            }
     }
 
     @Test fun packagedModelLoadsAndRunsRepeatedlyWithBoundedInput() {

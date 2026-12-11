@@ -2,9 +2,11 @@ package com.scamguard.app.ui
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
+import androidx.core.content.pm.PackageInfoCompat
 import com.google.android.material.snackbar.Snackbar
-import com.scamguard.app.BuildConfig
 import com.scamguard.app.R
 
 enum class Guide(val title: Int, val subtitle: Int, val heading: Int, val body: Int, val source: Int, val icon: Int, val url: String) {
@@ -61,7 +63,15 @@ class ResultPage : UiPage() {
 class AboutPage : UiPage() {
     override fun render() {
         heading(R.string.about)
-        body(getString(R.string.version, BuildConfig.VERSION_NAME))
+        val context = requireContext()
+        val packages = context.packageManager
+        val installed = if (Build.VERSION.SDK_INT >= 33) {
+            packages.getPackageInfo(context.packageName, PackageManager.PackageInfoFlags.of(0))
+        } else {
+            @Suppress("DEPRECATION")
+            packages.getPackageInfo(context.packageName, 0)
+        }
+        body(getString(R.string.version, installed.versionName, PackageInfoCompat.getLongVersionCode(installed)))
         note(R.string.app_name, R.string.about_text, R.drawable.ic_shield)
         note(R.string.privacy, R.string.privacy_text, R.drawable.ic_password)
     }

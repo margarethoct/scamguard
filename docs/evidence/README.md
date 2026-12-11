@@ -13,3 +13,5 @@ Finalisasi setelah baseline d085e76 dirangkum dalam [tinjauan lint](lint-final-r
 ## Release 0.2.0
 
 [Evaluasi held-out](message-model-evaluation.txt) memuat perbandingan empat pendekatan dan hasil per bahasa serta kategori. [Verifikasi release](v0.2.0-verification.txt) merangkum upgrade, regresi dan pemeriksaan APK. [Tangkapan layar baru](../screenshots/README.md#release-020) menggunakan fixture sintetis di Pixel 7.
+
+[Investigasi artefak 0.2.0 dan 0.2.1](v0.2.1-distribution-verification.txt) mencatat hash file distribusi dan APK yang terpasang, metadata dan resource hasil kompilasi, hasil UI, serta tes offline dan kueri penyimpanan.
